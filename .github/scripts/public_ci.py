@@ -62,7 +62,7 @@ def strings(value):
         for item in value:
             yield from strings(item)
 
-def workflow_errors(workflow, approved_environments=()):
+def workflow_errors(workflow, approved_environments=(), workflow_path=None):
     errors = []
     if not isinstance(workflow, dict):
         return ["WORKFLOW_MAPPING"]
@@ -83,13 +83,23 @@ def workflow_errors(workflow, approved_environments=()):
             continue
         if job.get("permissions", {"contents": "read"}) != {"contents": "read"}:
             errors.append("JOB_PERMISSIONS")
-        if job.get("runs-on") != "ubuntu-24.04":
-            errors.append("RUNNER_NOT_APPROVED")
         if "uses" in job:
             errors.append("REUSABLE_WORKFLOW_NEEDS_REVIEW")
         environment = job.get("environment")
         environment = environment.get("name") if isinstance(environment, dict) else environment
         privileged = triggers == {"workflow_dispatch"} and environment in approved_environments
+        native_workflow = workflow_path == "m1-native-smoke.yml"
+        native_qa = (
+            native_workflow
+            and triggers == {"workflow_dispatch"}
+            and environment == "m1-native-qa"
+            and job.get("if") == "github.ref == 'refs/heads/main' && vars.M1_NATIVE_QA_ENABLED == 'true'"
+        )
+        if native_workflow and not native_qa:
+            errors.append("NATIVE_QA_REQUIRES_MANUAL_PROTECTED_MAIN")
+        allowed_runners = {"ubuntu-24.04", "macos-15"} if native_qa else {"ubuntu-24.04"}
+        if job.get("runs-on") not in allowed_runners:
+            errors.append("RUNNER_NOT_APPROVED")
         if any(re.search(r"\bsecrets\s*(?:\.|\[)", value) for value in strings(job)) and not privileged:
             errors.append("SECRETS_REQUIRE_APPROVED_MANUAL_ENVIRONMENT")
         for step in job.get("steps", []):
@@ -119,7 +129,9 @@ def workflow_errors(workflow, approved_environments=()):
             build = re.search(
                 r"(?m)^\s*(?:flutter\s+build\b|(?:\./)?mvnw?\s+(?=[^\n]*(?:package|install|deploy|verify)\b)|(?:\./)?gradlew?\s+(?=[^\n]*(?:assemble|bundle|build|publish)\b)|(?:docker|podman)\s+build\b|npm\s+run\s+build\b)", run
             )
-            if build and not privileged:
+            if "m1_native_smoke.sh" in run and not native_qa:
+                errors.append("NATIVE_SMOKE_REQUIRES_PROTECTED_JOB")
+            if build and not (privileged or native_qa):
                 errors.append("BUILD_REQUIRES_APPROVED_MANUAL_ENVIRONMENT")
     return sorted(set(errors))
 
@@ -268,7 +280,7 @@ def check_repository(root):
     policy = json.loads((root / ".github/ci-policy.json").read_text())
     workflows = sorted((root / ".github/workflows").glob("*.yml")) + sorted((root / ".github/workflows").glob("*.yaml"))
     for path in workflows:
-        issues = workflow_errors(read_yaml(path.read_text()), policy["approved_build_environments"])
+        issues = workflow_errors(read_yaml(path.read_text()), policy["approved_build_environments"], path.name)
         if issues:
             raise CheckFailure("Workflow policy failed: " + path.name + " (" + ",".join(issues) + ")")
     contract = validate_contract(read_yaml((root / "docs/contracts/openapi.yaml").read_text()))

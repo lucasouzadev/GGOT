@@ -125,6 +125,38 @@ class PublicCIRegressions(unittest.TestCase):
         data["jobs"]["checks"]["permissions"] = {"contents": "write"}
         self.assertIn("JOB_PERMISSIONS", workflow_errors(data))
 
+
+class NativeQaPolicyTests(unittest.TestCase):
+    def workflow(self):
+        return {
+            "on": "workflow_dispatch",
+            "permissions": {"contents": "read"},
+            "jobs": {
+                "ios": {
+                    "runs-on": "macos-15",
+                    "environment": "m1-native-qa",
+                    "if": "github.ref == 'refs/heads/main' && vars.M1_NATIVE_QA_ENABLED == 'true'",
+                    "steps": [{"run": "bash .github/scripts/m1_native_smoke.sh ios"}],
+                },
+            },
+        }
+
+    def test_native_qa_allows_only_the_manual_protected_workflow(self):
+        self.assertEqual(workflow_errors(self.workflow(), workflow_path="m1-native-smoke.yml"), [])
+        errors = workflow_errors(self.workflow(), workflow_path="other.yml")
+        self.assertIn("RUNNER_NOT_APPROVED", errors)
+        self.assertIn("NATIVE_SMOKE_REQUIRES_PROTECTED_JOB", errors)
+
+    def test_native_qa_cannot_use_pr_or_remove_the_admin_switch(self):
+        workflow = self.workflow()
+        workflow["on"] = "pull_request"
+        self.assertIn("NATIVE_QA_REQUIRES_MANUAL_PROTECTED_MAIN",
+                      workflow_errors(workflow, workflow_path="m1-native-smoke.yml"))
+        workflow = self.workflow()
+        del workflow["jobs"]["ios"]["if"]
+        self.assertIn("NATIVE_QA_REQUIRES_MANUAL_PROTECTED_MAIN",
+                      workflow_errors(workflow, workflow_path="m1-native-smoke.yml"))
+
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(PublicCIRegressions)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
