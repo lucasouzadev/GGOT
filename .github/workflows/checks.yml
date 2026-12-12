@@ -57,9 +57,12 @@ jobs:
       - name: Lint GitHub Actions definitions
         shell: bash
         run: actionlint -shellcheck= -pyflakes= .github/workflows/*.yml
-      - name: Check the native smoke script syntax
+      - name: Check shell script syntax
         shell: bash
-        run: bash -n .github/scripts/m1_native_smoke.sh
+        run: |
+          for script in .github/scripts/*.sh; do
+            bash -n "$script"
+          done
       - name: Test policy and contract rejection cases
         shell: bash
         run: python .github/scripts/test_public_ci.py
