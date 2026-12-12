@@ -1,0 +1,39 @@
+# M1-T02 — evidências de toolchain e identificadores
+
+## G1
+Pedido atual: marcar tarefas concluídas e continuar após a entrega documental. PR #37 confirmada merged; #10 encerrada após aceite, checkbox do M1 marcado e roadmap atualizado. Superfície desta fatia: ADR/decisões/infra/handoff/changelog/README; nenhuma alteração de código, ambiente, hooks ou banco. [ADR-010](../adr/010-toolchain.md) distingue proposta, aprovação e bloqueio.
+
+Aceite da #11 preservado: versões compatíveis com fontes oficiais, pin completo do kit, SO mínimos, IDs disponíveis e comandos verificados em ambiente isolado. Riscos antes da solução: versões de fontes móveis, checksum não verificado, ID não reservado, processo local quebrado, ausência de Docker/Flutter/Maven e licença pendente. G1 de execução permanece BLOCKED; esta fatia não instala ferramentas.
+
+## G2 — executado
+| Item | Estado | Evidência |
+|---|---|---|
+| Aceite documental e estado Git | PASS | PR #37 merged; base main `f72bdd06b3057a43e9e09872ad1950d1c9615183d754984baacc2b5318c1e44b`; #10 encerrada e marcada no M1 |
+| Pesquisa de versões | PASS documental | Fontes oficiais e releases indicadas no ADR; não é prova de compatibilidade executável |
+| Pin do kit | PASS documental | `3e87fc724d22cf3d01d57b0852778c49f444950b`; árvore, SKILL, INSTALL e instalador localizados, sem instalação |
+| Pareamento Flutter/Dart | PASS documental | Tag 3.50.2 em `7ba05ddf9b7af365a5d690bd7c42718d74a17a75`; changelog fixa Dart 3.14.2 |
+| Mínimos de SO | PASS decisão | Resposta explícita: iOS 15+ e Android 7/API 24 aprovados |
+| IDs/domínio | BLOCKED | `club.ggot.app` candidato; domínio não confirmado e lojas não consultadas para reserva |
+| Java local | FAIL | `java -version` termina com exit `-1073740791`, sem versão nem saída; existe comando, mas não comprova JDK funcional |
+| Flutter, Docker e Maven locais | BLOCKED | `Get-Command` não os localizou no PATH; nenhum SDK/runtime instalado nesta entrega |
+| Toolchain em ambiente isolado | NOT RUN | Sem ambiente completo; não declarar integração comprovada |
+| Doctor, contêiner, wrapper, migração, app/E2E/Maestro | NOT RUN | Sem instalação, scaffold, build ou autorização desta fase |
+| Checksums dos binários | NOT RUN | Alguns digests publicados registrados no ADR; nenhum binário baixado/executado |
+| Licença do produto | BLOCKED para código | Decisão pendente; nenhuma licença atribuída |
+| Revisão independente | BLOCKED | Não executada; auto-revisão documental identificada |
+
+## Comandos realmente executados
+- Consulta de estado e arquivos via GitHub MCP; #10 fechada como completed e checkbox em #4 marcado. #1 e #4 continuam abertos.
+- `Get-Command java,flutter,docker,git -ErrorAction SilentlyContinue`.
+- `java -version` e captura explícita de exit/saída: falha nativa acima.
+- Disponibilidade por `Get-Command flutter/docker/mvn`: false para os três. Isso significa “não encontrado neste PATH”, não ausência comprovada em todo o computador.
+- Consulta direta de metadados Flutter retornou HTTP 404 e Adoptium HTTP 403; fallback para tag/changelog e releases oficiais por MCP permitiu a pesquisa documental, sem comprovar checksum de SDK instalado.
+- PASS: 103 links Markdown internos sem destinos/âncoras quebrados; varredura limitada de padrões de segredo sem ocorrências. OpenAPI preservado byte a byte e revalidado estaticamente sem erros (35 operações, 331 referências). Escopo: oito documentos Markdown, sem arquivos de aplicação ou mudanças de assets/contrato.
+
+## O que falta para concluir #11
+1. Aprovar candidatos de versão e pin, ou ajustar o ADR.
+2. Confirmar um namespace/ID apropriado e sua disponibilidade; o proprietário escolheu manter candidato enquanto domínio não é confirmado.
+3. Providenciar ambiente isolado autorizado e executar comandos reais de versão/doctor/daemon sem builds de aplicação.
+4. Conferir checksums/digests e registrar resultados; resolver eventual revisão e obter aceite.
+
+A tarefa permanece aberta. Próxima #12 (governança) só depois da #11; nenhuma instalação implícita por merge de documentação. Mínimos aprovados não equivalem a aprovação visual ou QA nativo. Os manifestos de integridade da PR #37 são evidência histórica da importação, não inventário dinâmico de alterações documentais posteriores.

@@ -11,3 +11,5 @@ Todos os ADRs abaixo são propostos. Java e plataformas foram aprovados como req
 - [007 — Política de acesso e lifecycle](007-access-lifecycle.md)
 - [008 — Contratos e entrega incremental](008-contracts-release.md)
 - [009 — Recuperação em temporada](009-recovery.md)
+
+- [010 — Toolchain e identificadores](010-toolchain.md) — proposta de versões/pin; SO mínimos aprovados; IDs e validação executável pendentes. As demais propostas mantêm seus estados individuais.
