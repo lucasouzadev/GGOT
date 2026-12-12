@@ -31,3 +31,10 @@
 - OpenAPI 3.1.0 validado estaticamente: 35 operações, 331 referências internas; sem alegar API ativa ou cobertura completa do inventário.
 - Evidências atuais em docs/qa/M1-INTEGRATION-EVIDENCE.md; relatórios anteriores permanecem históricos.
 - Issue #10 aguarda revisão/aceite; próxima #11. Nenhuma implementação, build de aplicação, deploy, release ou merge desta entrega.
+
+## M1-T02 — preparação de toolchain — 2026-12-12
+- PR #37 confirmada mesclada; aceite e encerramento da #10 registrados, checkbox do M1 marcado e próxima tarefa #11 indicada nas issues.
+- ADR-010 propõe versões com fontes oficiais e pin completo do Agent Kit; nenhuma ferramenta instalada.
+- iOS 15+ e Android 7/API 24 aprovados; domínio ainda não confirmado e ID `club.ggot.app` mantido apenas como candidato.
+- Java local falhou; Flutter/Docker/Maven não encontrados no PATH. Validação executável e disponibilidade de IDs pendentes; #11 não concluída.
+- Sem implementação, builds, deploy, atribuição de licença, registro de domínio/IDs ou alterações na main nesta fatia.

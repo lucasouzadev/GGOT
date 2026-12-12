@@ -29,3 +29,9 @@ D17 APPROVED: revisão documental completa, sem implementação. D18 PROPOSED: m
 
 ## M1 — aprovação de 10/12/2026
 D23 APPROVED: mapa de módulos e escopo Bootstrap do M1; Java, Spring Boot, Flutter, PostgreSQL; repo público `lucasouzadev/GGOT`. D06/D07 aceitos somente para esses componentes; versões e libs complementares continuam PROPOSED. D18 aprovado **somente mapa**, não políticas detalhadas. D13 repo definido, domínio/IDs continuam OPEN. D24 APPROVED: elaborar plano e tarefas, sem código. D25 PROPOSED: plano e backlog em tasks/plan.md e tasks/todo.md, sem autorização de upload, commit, criação de branch, build, instalação ou implementação. D09/D10/D21 e policies de Identity aguardam gates correspondentes; licença e versão do kit pendentes. A decisão por repo público não define licença de código aberto. A spec Identity continua proposta.
+
+## Continuidade após integração documental — 12/12/2026
+D26 APPROVED: entrega documental #10 aceita pelo proprietário, PR #37 mesclada e tarefa encerrada; continuidade autorizada para preparar a #11, sem código/builds/deploy. D25 teve plano/backlog e publicação aprovados posteriormente, conforme a conversa e as issues; texto histórico preservado acima.
+D27 APPROVED: mínimos iOS 15+ e Android 7.0/API 24, por resposta explícita nesta retomada.
+D28 OPEN: titularidade do domínio ainda não confirmada; `club.ggot.app` fica somente candidato, sem reserva, disponibilidade comprovada ou site publicado.
+D29 PROPOSED: versões exatas e pin do kit em [ADR-010](adr/010-toolchain.md), compatibilidade apenas documental até prova em ambiente isolado. Não promove bibliotecas, licença, Identity ou instalação a aprovadas.
