@@ -97,6 +97,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C .toolchain/flutter rev-parse HEAD)" = "$GGOT_FLUTTER_SHA"
+          # The official tag is required by Flutter's version discovery in a shallow checkout.
+          git -C .toolchain/flutter fetch --depth=1 origin refs/tags/3.50.2:refs/tags/3.50.2
+          test "$(git -C .toolchain/flutter rev-parse '3.50.2^{commit}')" = "$GGOT_FLUTTER_SHA"
           test "$(git -C .toolchain/agent-kit rev-parse HEAD)" = "$GGOT_KIT_SHA"
           # This bootstraps the SDK CLI, not an application build.
           flutter --disable-analytics
@@ -127,7 +130,8 @@ jobs:
           postgres = (root/'postgres-version.txt').read_text().strip()
           assert '21.0.13.1+2' in java, 'JDK runtime does not match the approved build'
           assert 'Apache Maven 3.9.16' in maven, 'Unexpected Maven version'
-          assert flutter['frameworkVersion'] == '3.50.2', 'Unexpected Flutter version'
+          print('Observed Flutter version metadata:', json.dumps(flutter, indent=2))
+          assert flutter['frameworkVersion'] == '3.50.2', f"Unexpected Flutter version: {flutter['frameworkVersion']!r}"
           assert flutter['frameworkRevision'] == os.environ['GGOT_FLUTTER_SHA'], 'Unexpected Flutter commit'
           assert flutter['dartSdkVersion'].split()[0] == '3.14.2', 'Unexpected bundled Dart'
           assert compose == '5.8.1', 'Unexpected Compose version'
