@@ -48,6 +48,11 @@ class PublicCIRegressions(unittest.TestCase):
         data["jobs"]["checks"]["env"] = {"TOKEN": "$" + "{{ sec" + "rets.TEST_VALUE }}"}
         self.assertIn("SECRETS_REQUIRE_APPROVED_MANUAL_ENVIRONMENT", workflow_errors(data))
 
+    def test_workflow_level_secret_reference_is_rejected(self):
+        data = valid_workflow()
+        data["env"] = {"TOKEN": "$" + "{{ sec" + "rets.TEST_VALUE }}"}
+        self.assertIn("GLOBAL_SECRET_REFERENCE_NOT_ALLOWED", workflow_errors(data))
+
     def test_automatic_build_is_rejected(self):
         data = valid_workflow()
         data["jobs"]["checks"]["steps"].append({"run": "flutter build apk"})

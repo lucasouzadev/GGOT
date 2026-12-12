@@ -71,6 +71,9 @@ def workflow_errors(workflow, approved_environments=()):
         errors.append("UNSAFE_TRIGGER")
     if workflow.get("permissions") != {"contents": "read"}:
         errors.append("ROOT_PERMISSIONS")
+    global_values = {key: value for key, value in workflow.items() if key != "jobs"}
+    if any(re.search(r"\bsecrets\s*(?:\.|\[)", value) for value in strings(global_values)):
+        errors.append("GLOBAL_SECRET_REFERENCE_NOT_ALLOWED")
     jobs = workflow.get("jobs", {})
     if not isinstance(jobs, dict) or not jobs:
         return errors + ["JOBS_REQUIRED"]
