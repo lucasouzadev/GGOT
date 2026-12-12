@@ -1,25 +1,23 @@
-# Handoff — M1-T02 / preparação de toolchain
+# Handoff — M1-T02 / matriz e pin aprovados
 
 ## Objetivo e autorização
-GGOT.club, Java/Spring Boot, Flutter/Dart, PostgreSQL, iOS/Android e V0.4 preservados. Proprietário aceitou a entrega documental e pediu marcar issues e continuar. Autorizado preparar #11 e sua documentação; sem código de produção, builds, deploy, release ou instalação de ferramentas nesta fatia.
+Concluir #11 (toolchain e identificadores) do GGOT.club. Matriz de versões/pin da PR #38 aprovada explicitamente pelo proprietário: “Aprovo”. Mínimos iOS 15+ e Android 7/API 24 já aprovados. Identificador `club.ggot.app` permanece candidato e domínio não confirmado, por escolha do proprietário.
+Aprovação não inclui instalação do kit, código de produção, builds, deploy, release, licença ou alterações de sistema. Nenhuma aprovação adicional foi inferida.
 
-## Estado verificado
-- Main base: `f72bdd06b3057a43e9e09872ad1950d1c9615183d754984baacc2b5318c1e44b`; PR #37 merged pelo proprietário, branch de importação removida no remoto.
-- #10 encerrada como completed; checkbox no marco #4 marcado; #1/#4 abertos, próxima #11.
-- Branch de proposta desta fatia: `docs/m1-toolchain-proposal`; SHA/PR finais nas issues. Merge desta fatia NOT RUN; produção N/A.
-- Fundação documental integrada, 49 caminhos presentes. Manifesto da PR #37 preservado como fotografia de importação; alterações posteriores de decisões/handoff têm histórico próprio.
-- Tarefa #11 em preparação, não concluída; #12 não iniciada.
+## Estado Git e issues
+- Main base verificada: `03ce96919375f2e3377ca783f32685a7ef694e530588ad3dbf8df009abfbcbd8`; PR #38 confirmada merged pelo proprietário.
+- #10 closed/completed e checkbox do M1 marcado; #11 open, com aceite das versões/pin registrado. #1/#4 abertos; #12 não iniciada.
+- Atualização de aprovação na branch documental `docs/m1-toolchain-proposal`; PR/SHA da continuidade nas issues. Merge desta atualização NOT RUN; produção N/A.
 
-## Decisões e proposta
-Mínimos aprovados explicitamente: iOS 15+ e Android 7/API 24. Domínio ainda não confirmado; `club.ggot.app` somente candidato, disponibilidade não comprovada e nenhuma reserva.
-[ADR-010](adr/010-toolchain.md): JDK Temurin 21.0.13.1+2, Spring Boot 4.2.0, Maven 3.9.16, Flutter 3.50.2/Dart 3.14.2, PostgreSQL 18.7, Compose 5.8.1 e Agent Kit `3e87fc724d22cf3d01d57b0852778c49f444950b` são candidatos para revisão, não toolchain instalada/aprovada integralmente.
-Licença do código/assets pendente, sem LICENSE criado. Nenhum domínio, fornecedor, conta ou signing configurado. Gate Identity separado.
+## Decisões
+[ADR-010](adr/010-toolchain.md) e [DECISIONS](DECISIONS.md): Temurin 21.0.13.1+2; Boot 4.2.0; Maven 3.9.16; Flutter 3.50.2/Dart 3.14.2; PostgreSQL 18.7; Compose 5.8.1; kit SHA `3e87fc724d22cf3d01d57b0852778c49f444950b` aprovados para a matriz.
+Isso não comprova runtime, dependências complementares ou SDKs instalados. Sem licença atribuída, domínio, fornecedor, signing ou ID registrado. V0.4 e papel do Java preservados; Identity mantém gate separado.
 
-## G1/G2 e limites
-[Evidências #11](qa/M1-TOOLCHAIN-EVIDENCE.md): fontes/pin e mínimos PASS documental; Java local FAIL (exit -1073740791 sem versão); Flutter/Docker/Maven não encontrados no PATH; ambiente isolado e IDs BLOCKED.
-Doctor, integração entre versões, contêineres, wrapper, app, UI/UX, responsividade, acessibilidade, segurança/performance de aplicação, E2E/Maestro e QA físico NOT RUN.
-Revisão independente BLOCKED. Auto-revisão de documentos não equivale a teste executável. Agent Kit consultado, não instalado; kit auxiliar ausente no perfil seguido manualmente. Não repetir falhas instalando SDKs ou mudando o sistema sem escopo aprovado.
+## Evidências atuais
+[Evidências #11](qa/M1-TOOLCHAIN-EVIDENCE.md): fontes e aprovação PASS documental; inventário somente leitura encontrou JDK 27.0.1.1 funcional no Windows e Ubuntu no WSL. Java 27 não é o Temurin 21 aprovado. Não foram localizados Java/Maven/Flutter/Dart/Docker no PATH do Ubuntu; Windows não localizou Flutter/Maven/Docker nos caminhos conferidos.
+As falhas iniciais de consulta com acesso restrito não comprovam uma instalação Java quebrada. Não se alterou o sistema para obter o inventário.
+G1 de execução BLOCKED por ambiente e IDs. Instalação, downloads/checksums locais, doctor/daemon, integração executável, aplicação, UI/UX, responsividade, acessibilidade, E2E/Maestro e QA físico NOT RUN. Revisão independente BLOCKED.
 
-## Próximo passo exato
-Revisar candidatos da #11, confirmar namespace/ID disponível e providenciar ambiente isolado autorizado para versões/doctor/daemon, sem build de aplicação. Registrar checksums/digests, execução real e aceite antes de encerrar #11.
-Depois, apresentar #12 — governança do kit, dry-run e autorização próprios. Não marcar agrupadores concluídos por terminar uma tarefa. GitHub Issues continua o tracker; plano/backlog histórico preservado.
+## Próximo passo
+Obter autorização de preparação isolada: distribuições oficiais JDK/Maven/Flutter em pasta separada com checksum, ambiente Docker apropriado e consultas de versão/doctor/daemon, sem build ou aplicação. Apresentar previamente qualquer necessidade de alteração global/sistema.
+Confirmar namespace/ID disponível antes de encerrar #11; domínio segue sem confirmação. Depois da #11 completa, apresentar #12 para dry-run/instalação do kit, com escopo próprio. Não marcar #11 concluída só pelo aceite ou merge de documentação. Issues continuam o acompanhamento vivo.

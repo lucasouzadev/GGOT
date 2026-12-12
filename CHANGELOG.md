@@ -38,3 +38,8 @@
 - iOS 15+ e Android 7/API 24 aprovados; domínio ainda não confirmado e ID `club.ggot.app` mantido apenas como candidato.
 - Java local falhou; Flutter/Docker/Maven não encontrados no PATH. Validação executável e disponibilidade de IDs pendentes; #11 não concluída.
 - Sem implementação, builds, deploy, atribuição de licença, registro de domínio/IDs ou alterações na main nesta fatia.
+
+## M1-T02 — aprovação da matriz — 2026-12-12
+- Proprietário aprovou versões/pin da PR #38, já mesclada; D29 e ADR-010 atualizados sem alterar os valores aprovados.
+- Preflight retificado: JDK 27.0.1.1 existente funciona quando chamado diretamente com o acesso necessário; a falha restrita anterior não prova instalação Java quebrada. Ubuntu existente não localizou a toolchain pelo PATH.
+- #11 segue aberta: ambiente com versões aprovadas e identificação disponível ainda pendentes. Sem instalações, downloads, builds, código, mudança de sistema ou licença atribuída.

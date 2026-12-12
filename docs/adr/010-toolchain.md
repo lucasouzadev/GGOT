@@ -1,13 +1,13 @@
 # ADR-010 — Toolchain e identificadores do M1
 
-Estado: PROPOSTA DOCUMENTAL — versões e pin para revisão; mínimos de SO aprovados. Não autoriza instalar ferramentas, gerar aplicação, executar builds ou contratar serviços.
+Estado: MATRIZ E PIN APROVADOS pelo proprietário em 12/12/2026; mínimos de SO aprovados. Identificadores e validação executável permanecem pendentes. Não autoriza instalar ferramentas, gerar aplicação, executar builds ou contratar serviços.
 Relaciona [#11](https://github.com/lucasouzadev/GGOT/issues/11); depende da fundação documental #10, aceita e mesclada pela PR #37.
 
 ## Contexto e decisões preservadas
-Java/Spring Boot, Flutter/Dart, PostgreSQL, iOS/Android e a direção V0.4 permanecem aprovados. Este ADR não altera domínio, arquitetura ou políticas de Identity. Versões exatas e ferramentas complementares estavam pendentes; agora há uma proposta reproduzível, ainda sem prova executável de compatibilidade.
+Java/Spring Boot, Flutter/Dart, PostgreSQL, iOS/Android e a direção V0.4 permanecem aprovados. Este ADR não altera domínio, arquitetura ou políticas de Identity. Versões exatas e ferramentas complementares estavam pendentes; a matriz abaixo foi aprovada na resposta “Aprovo” ao pedido sobre versões e pin da PR #38, ainda sem prova executável de compatibilidade.
 
-## Matriz candidata
-| Componente | Candidato exato | Evidência e critério |
+## Matriz aprovada
+| Componente | Versão aprovada | Evidência e critério |
 |---|---|---|
 | JDK | Eclipse Temurin 21.0.13.1+2, HotSpot | Mantém Java 21 LTS recomendado; release oficial conferida, sem instalar binário |
 | Spring Boot | 4.2.0 | Requisitos oficiais: Java 17–27, Maven 3.6.3+; Java 21 e Maven 3.9.16 pertencem ao intervalo documentado |
@@ -16,11 +16,11 @@ Java/Spring Boot, Flutter/Dart, PostgreSQL, iOS/Android e a direção V0.4 perma
 | Dart | 3.14.2, fornecido pelo Flutter escolhido | Pareamento confirmado no changelog da versão; não instalar Dart separado |
 | PostgreSQL | 18.7 | Linha 18 suportada; manter major explícito. Não precisa adotar a major mais nova para o Bootstrap |
 | Docker Compose | 5.8.1 | Release oficial conferida; Docker Engine/Desktop e backend de virtualização continuam pendentes de preflight |
-| Agent Kit | commit completo `3e87fc724d22cf3d01d57b0852778c49f444950b` | Árvore e instruções de instalação consultadas nesse commit; pin candidato, não instalação aprovada |
+| Agent Kit | commit completo `3e87fc724d22cf3d01d57b0852778c49f444950b` | Árvore e instruções de instalação consultadas nesse commit; pin aprovado, não instalação aprovada |
 
 Compatibilidade acima é documental. Não há evidência de inicialização conjunta, migrações ou integração real. Flyway, JDBC, Spring Security, JUnit e dependências relacionadas devem seguir o BOM escolhido quando a fatia backend for aprovada; não há override ou prova de compatibilidade de todo o ecossistema neste ADR. Spring Modulith continua opcional até prova de fronteiras. Riverpod/Dio e demais pacotes Flutter terão versões/lockfile examinados na fatia mobile; não estão implicitamente aprovados.
 
-Antes de executar, conferir avisos de segurança e disponibilidade dos patches candidatos. Mudança necessária deve ser registrada e revisada; não usar `latest`, branch móvel, intervalos abertos ou atualização automática silenciosa como pin.
+Antes de executar, conferir avisos de segurança e disponibilidade dos patches aprovados. Mudança necessária deve ser registrada e revisada; não usar `latest`, branch móvel, intervalos abertos ou atualização automática silenciosa como pin.
 
 ## Mínimos de plataforma — APPROVED
 O proprietário respondeu “Aprovar esses mínimos”: **iOS 15+ e Android 7.0+ (API 24)**. Correspondem aos mínimos da matriz oficial de Flutter 3.50. Isso não fixa targetSdk/compileSdk, Android SDK/NDK/AGP/Gradle, Xcode, simuladores, signing ou capacidades do app. Esses valores precisam ser conferidos no scaffold futuro e nas regras oficiais então vigentes, sem build ou publicação nesta tarefa.
@@ -43,6 +43,11 @@ Esses valores foram lidos dos metadados de releases, não de downloads locais. V
 
 ## Instalação do kit — futura #12
 O pin foi obtido por consulta ao HEAD e leitura da árvore. `skills/agent-kit/INSTALL.md` existe nesse commit e orienta o dry-run. Não executar instalador remoto nem alterar hooks na #11. A tarefa #12 depende da conclusão da #11 e de autorização de instalação; precisa revisar o dry-run, preservar AGENTS e decidir modo/perfil antes de escrever. Usar um checkout do SHA acima, nunca executar a ponta móvel de main.
+
+## Aprovação e ambiente de validação
+Aprovação registrada cobre as versões e o pin da PR #38. Não resolve o identificador candidato, a licença ou o ambiente e não autoriza instalação do kit, builds ou código de produção.
+Pré-flight somente leitura: Windows contém JDK 27.0.1.1 funcional ao ser chamado diretamente com o acesso necessário; não é o Temurin 21 aprovado. Ubuntu existente no WSL não localizou java/javac/mvn/flutter/dart/docker por `which`. O acesso restrito inicial não permitia concluir que a instalação Java do computador estava quebrada. Não se alteraram PATH, Java existente, virtualização ou pacotes.
+Próxima preparação depende de autorização de ambiente: baixar e conferir distribuições oficiais de JDK 21/Maven/Flutter em pasta separada, preparar um Docker isolado adequado e executar apenas consultas de versão/doctor/daemon. Sem instalação global, alteração de proteção do sistema, execução de aplicação, build, contêiner de produto ou hook do kit. Uma necessidade adicional deve ser apresentada antes de alterar o sistema.
 
 ## G1 e verificação de aceite
 Superfície: decisões, infraestrutura e documentação; sem aplicação, banco ou CI novo. Riscos: supply chain, patch obsoleto, falsa disponibilidade de ID, instalação global/virtualização e licença indefinida. Critérios antes da solução: versões documentadas, pin completo, mínimos explícitos, prova de IDs e comandos reais em ambiente isolado. Rollback: reversão de commit documental na branch.

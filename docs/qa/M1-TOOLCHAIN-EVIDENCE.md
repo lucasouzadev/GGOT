@@ -31,9 +31,18 @@ Aceite da #11 preservado: versões compatíveis com fontes oficiais, pin complet
 - PASS: 103 links Markdown internos sem destinos/âncoras quebrados; varredura limitada de padrões de segredo sem ocorrências. OpenAPI preservado byte a byte e revalidado estaticamente sem erros (35 operações, 331 referências). Escopo: oito documentos Markdown, sem arquivos de aplicação ou mudanças de assets/contrato.
 
 ## O que falta para concluir #11
-1. Aprovar candidatos de versão e pin, ou ajustar o ADR.
+1. Versões e pin aprovados pelo proprietário em 12/12/2026; registrar aprovação na decisão e no acompanhamento.
 2. Confirmar um namespace/ID apropriado e sua disponibilidade; o proprietário escolheu manter candidato enquanto domínio não é confirmado.
 3. Providenciar ambiente isolado autorizado e executar comandos reais de versão/doctor/daemon sem builds de aplicação.
 4. Conferir checksums/digests e registrar resultados; resolver eventual revisão e obter aceite.
 
 A tarefa permanece aberta. Próxima #12 (governança) só depois da #11; nenhuma instalação implícita por merge de documentação. Mínimos aprovados não equivalem a aprovação visual ou QA nativo. Os manifestos de integridade da PR #37 são evidência histórica da importação, não inventário dinâmico de alterações documentais posteriores.
+
+## Registro de aprovação e retificação do preflight
+- PASS decisão: resposta “Aprovo” do proprietário ao pedido sobre versões/pin da PR #38; a PR também foi confirmada merged. Main base desta atualização: `03ce96919375f2e3377ca783f32685a7ef694e530588ad3dbf8df009abfbcbd8`.
+- PASS inventário: consulta direta ao JDK já existente, com acesso de execução apropriado, retornou Java 27.0.1.1, exit 0. Não comprova a versão Temurin 21 aprovada.
+- PASS inventário: `wsl --list --quiet`, em modo somente leitura, retornou Ubuntu. `wsl -d Ubuntu -- /usr/bin/which java javac mvn flutter dart docker` retornou exit 1 sem executáveis encontrados nesse PATH.
+- A falha Java/Wsl inicial em contexto restrito foi uma evidência limitada da execução do agente; não prova defeito da instalação do computador. O histórico não foi apagado, mas a conclusão atual é ambiente aprovado ainda não validado, não “Java global quebrado”.
+- BLOCKED: SDKs aprovados e Docker isolado ainda não preparados; ID segue candidato por decisão do proprietário. Nenhum download, instalação, alteração de PATH, virtualização, pacotes WSL, hooks ou código nesta atualização.
+- NOT RUN: versões aprovadas em conjunto, doctor, daemon e checksums dos downloads; builds/app/E2E/Maestro continuam não executados.
+- Próximo: autorizar preparação isolada do ambiente descrita no ADR; aprovação de versões não foi ampliada silenciosamente para mudanças de sistema ou implementação.
