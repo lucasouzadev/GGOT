@@ -1,0 +1,3 @@
+# OpenAPI preliminar
+
+[openapi.yaml](openapi.yaml) é um recorte inicial em OpenAPI 3.1. Não cobre integralmente o inventário [API](../API.md). Operações restantes, campos administrativos, recibo de exclusão, uploads, exemplos completos, schemas de atualização parcial, erros específicos e contratos de sessão exigem revisão por fatia. Antes do código: validar com ferramenta OpenAPI 3.1 fixada, lint/diff, exemplos/fixtures e testes de contrato contra servidor real. Não gerar cliente definitivo a partir deste rascunho. Reautenticação e precondições normativas em [CONTRACT-RULES](../CONTRACT-RULES.md) e [ACCESS-LIFECYCLE](../ACCESS-LIFECYCLE.md).

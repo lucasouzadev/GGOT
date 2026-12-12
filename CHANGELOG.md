@@ -23,3 +23,11 @@
 - README bilíngue preparado na branch documental, com stack e status de planejamento.
 - Manifesto e handoff atualizados; evidências e limites da checagem de links em docs/qa/M1-RETOMADA.md.
 - Restam 41 originais; ZIP/patch indisponível nesta retomada. Nenhuma implementação, build, instalação, merge, release ou deploy realizado nesta fatia.
+
+## M1-T01 — originais recebidos e integrados — 2026-12-12
+- ZIP aprovado confirmado por SHA-256 e CRC; patch com 41 arquivos conferido contra o ZIP com LF.
+- Importação sem alterações dos 41 documentos ausentes; todos os 49 caminhos do pacote agora presentes na branch documental.
+- README, manifesto e handoff atualizados; adaptações anteriores preservadas e identificadas por hashes.
+- OpenAPI 3.1.0 validado estaticamente: 35 operações, 331 referências internas; sem alegar API ativa ou cobertura completa do inventário.
+- Evidências atuais em docs/qa/M1-INTEGRATION-EVIDENCE.md; relatórios anteriores permanecem históricos.
+- Issue #10 aguarda revisão/aceite; próxima #11. Nenhuma implementação, build de aplicação, deploy, release ou merge desta entrega.

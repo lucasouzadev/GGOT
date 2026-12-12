@@ -1,0 +1,31 @@
+# Registro de decisões
+
+Data: 09/12/2026. APPROVED = explicitamente definido pelo proprietário; PROPOSED = recomendação, não autorização de implementação; OPEN = decisão pendente.
+
+| ID | Decisão | Estado |
+|---|---|---|
+| D01 | Nome de exibição GGOT.club | APPROVED |
+| D02 | Direção V0.4 Soft Retro: blogs antigos, overlay, ícones sem rótulos, cores suaves, sem neon | APPROVED (referência, não pixels finais) |
+| D03 | iOS e Android, produto real/portfólio | APPROVED |
+| D04 | Java no backend | APPROVED |
+| D05 | Agent Kit como base de governança; projeto sem implementação agora | APPROVED (uso da skill e fase documental) |
+| D06 | Java 21, Spring Boot, monólito modular, PostgreSQL | PROPOSED — ADR-001 |
+| D07 | Flutter/Dart, Riverpod, Dio, Drift | PROPOSED — ADR-002 |
+| D08 | IGDB como catálogo, adapter/cache controlado | PROPOSED — ADR-003 |
+| D09 | OIDC com provedor gerenciado, JWT no Spring Security | PROPOSED — ADR-004 |
+| D10 | Monorepo, Docker e GitHub Actions | PROPOSED — ADR-005 |
+| D11 | Voto único por categoria, parcial oculto, empate compartilhado | PROPOSED — ADR-006 |
+| D12 | Host, banco gerenciado, storage, OIDC fornecedor, região e orçamento | OPEN — antes de provisionar |
+| D13 | Nome do repo, domínio/DNS e identificadores de app | OPEN — disponibilidade/titularidade |
+| D14 | Regulamento, elegibilidade, calendário e política de voto/exclusão | OPEN — antes M5 público |
+| D15 | Idade mínima, termos, base legal, retenção e direitos de imagens | OPEN — antes de cadastro público |
+| D16 | SO mínimos e estratégia de distribuição | OPEN — M1/M6 |
+
+Aprovação atual autoriza documentação, não contratação, deploy, upload ao GitHub, migrações reais ou código de produção. Mudança de escopo requer novo brief. ADR aceito deve ser marcado com data e autoridade, e substituído por novo ADR quando alterado.
+
+## M0.1 — 10/12/2026
+
+D17 APPROVED: revisão documental completa, sem implementação. D18 PROPOSED: mapa e política de acesso/sessão/expurgo. D19 PROPOSED: cutoff e snapshot atômico, carga e RPO/RTO de temporada. D20 PROPOSED: alpha privada → beta social → temporada; ranking/tier após alpha. D21 PROPOSED: device lab com workflow_dispatch e Maestro. D22 OPEN: baseline executável/goldens, orçamento/host, versões e políticas legais. Aprovação da revisão não aprova individualmente as propostas nem autoriza código.
+
+## M1 — aprovação de 10/12/2026
+D23 APPROVED: mapa de módulos e escopo Bootstrap do M1; Java, Spring Boot, Flutter, PostgreSQL; repo público `lucasouzadev/GGOT`. D06/D07 aceitos somente para esses componentes; versões e libs complementares continuam PROPOSED. D18 aprovado **somente mapa**, não políticas detalhadas. D13 repo definido, domínio/IDs continuam OPEN. D24 APPROVED: elaborar plano e tarefas, sem código. D25 PROPOSED: plano e backlog em tasks/plan.md e tasks/todo.md, sem autorização de upload, commit, criação de branch, build, instalação ou implementação. D09/D10/D21 e policies de Identity aguardam gates correspondentes; licença e versão do kit pendentes. A decisão por repo público não define licença de código aberto. A spec Identity continua proposta.

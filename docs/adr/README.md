@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+Todos os ADRs abaixo são propostos. Java e plataformas foram aprovados como requisitos, não todas as escolhas de stack. Referência: [registro de decisões](../DECISIONS.md).
+
+- [001 — Backend e persistência](001-backend.md)
+- [002 — Mobile](002-mobile.md)
+- [003 — Catálogo](003-catalog.md)
+- [004 — Identidade](004-identity.md)
+- [005 — Repositório e entrega](005-delivery.md)
+- [006 — Votação](006-awards.md)
+- [007 — Política de acesso e lifecycle](007-access-lifecycle.md)
+- [008 — Contratos e entrega incremental](008-contracts-release.md)
+- [009 — Recuperação em temporada](009-recovery.md)

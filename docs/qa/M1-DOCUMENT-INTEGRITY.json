@@ -1,0 +1,401 @@
+{
+  "zip_sha256": "2c7717db9ca1b853ddb495726b7a1811a22375ac9a5a50abd48197fda7239fe5",
+  "patch_sha256": "e2f4bc51622e21d41d8cd3a398cdc14d8103d0fcb0ea89a9421f960aa617d5f8",
+  "base_commit": "c217007daed0f0e7c4448f955fd40972eaa1eafa0389716cfb67a2d6e2614150",
+  "original_paths": 49,
+  "imported_exact": 41,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "original_sha256": "ae9d9d94efc26f5f12198e5a2f624a56480ddcb4f23d253714a6c48f65e7466c",
+      "imported": false,
+      "repository_sha256": "adb45596c691b0768921ddc70d4dddbe1d18e90493bed0a9a27befa3cbe1ffac",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "original_sha256": "edd2d0facdc8d19ca62513c86e01d190f6de1665c52da4e03fc82cf1500af3c0",
+      "imported": false,
+      "repository_sha256": "826e41053222d56f333e252fc613064c0019bccdefe0d0d74e0156b794a57ab3",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "README.md",
+      "original_sha256": "e7e5d43be7d3e2b110c85b9c6ec7fe2bf1aa34b8169ecc1a1e0de31b7f6fa237",
+      "imported": false,
+      "repository_sha256": "88e29475704570375649e3ca472982f7163c4debfe6a01534f069380c3d9f255",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "docs/ACCESS-LIFECYCLE.md",
+      "original_sha256": "d5fbb2e48c54b715d107437c8458bd9ca1e20da76c4ccfb8a5dd222350667a24",
+      "imported": true,
+      "repository_sha256": "d5fbb2e48c54b715d107437c8458bd9ca1e20da76c4ccfb8a5dd222350667a24",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/API.md",
+      "original_sha256": "f1e6e1da045b8a5c07c308611533df50986b09b46b807c9ceb8261a9714347e6",
+      "imported": true,
+      "repository_sha256": "f1e6e1da045b8a5c07c308611533df50986b09b46b807c9ceb8261a9714347e6",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "original_sha256": "02344076c18e12336481ef79d93952cc1515a96fce3497e85988defd177f68a7",
+      "imported": true,
+      "repository_sha256": "02344076c18e12336481ef79d93952cc1515a96fce3497e85988defd177f68a7",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/AWARDS-RULES.md",
+      "original_sha256": "0bae4c633719895bcc686cfb18e477adf871c98d3a209f419c79e57ced239f71",
+      "imported": true,
+      "repository_sha256": "0bae4c633719895bcc686cfb18e477adf871c98d3a209f419c79e57ced239f71",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/CONTRACT-RULES.md",
+      "original_sha256": "b63e8bb9c15f7b848f9c6ec1b209c1af288edcc1a29a23074c79c3e5df273781",
+      "imported": true,
+      "repository_sha256": "b63e8bb9c15f7b848f9c6ec1b209c1af288edcc1a29a23074c79c3e5df273781",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/DATA-MODEL.md",
+      "original_sha256": "d240219d722999453c668b9019dad80611ca6fd5c97cb34987268b8aa88ae3df",
+      "imported": true,
+      "repository_sha256": "d240219d722999453c668b9019dad80611ca6fd5c97cb34987268b8aa88ae3df",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "original_sha256": "9a9726db9bd40f0ef8d11407bf51769da39cad11e99a6731d1e26e6170d5a192",
+      "imported": true,
+      "repository_sha256": "9a9726db9bd40f0ef8d11407bf51769da39cad11e99a6731d1e26e6170d5a192",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/DESIGN-SYSTEM.md",
+      "original_sha256": "27bc7b476cd0144bb97b91569f888b8453879ec21c253bfc43808aaeeafc9822",
+      "imported": true,
+      "repository_sha256": "27bc7b476cd0144bb97b91569f888b8453879ec21c253bfc43808aaeeafc9822",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "original_sha256": "619f62dbbece4a208972c521932f141d51739e2d97bdce607004f2d121f53596",
+      "imported": false,
+      "repository_sha256": "0b3f2221d0159287fb043c48efcd997e167cc8866c40dba3e3bc88a7e02fb288",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "docs/INFRA.md",
+      "original_sha256": "bde8dabfea1867a3db1ee808d3cb6b7a5692c5188e738479adbee4036d680d8f",
+      "imported": true,
+      "repository_sha256": "bde8dabfea1867a3db1ee808d3cb6b7a5692c5188e738479adbee4036d680d8f",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/MODULE-MAP.md",
+      "original_sha256": "a199bfe53b2de2f86927d56dc7c5a424a3032b3ac3aae0efc199c3e7bb545713",
+      "imported": true,
+      "repository_sha256": "a199bfe53b2de2f86927d56dc7c5a424a3032b3ac3aae0efc199c3e7bb545713",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "original_sha256": "81aaa31d71acccf57324652ffd4f4fa392492e5389788d2d119c8aab179c011a",
+      "imported": true,
+      "repository_sha256": "81aaa31d71acccf57324652ffd4f4fa392492e5389788d2d119c8aab179c011a",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/QA.md",
+      "original_sha256": "f618b8efbf7111848b40b20fe8b776283907398c297cdf42ea115a0d3a92d604",
+      "imported": true,
+      "repository_sha256": "f618b8efbf7111848b40b20fe8b776283907398c297cdf42ea115a0d3a92d604",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "original_sha256": "fbfd4567e8130572e82183ab786fef799179dc95cc9a100bce546a52e88eda9e",
+      "imported": false,
+      "repository_sha256": "4e74338409a0387219d53da5a99d71c5de84eb13643d4b9e5523452b1e5ae52f",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "original_sha256": "0a43fc0de60736c9945fd702dea0074ecb623c24fdc890e428194cd7196fb6bf",
+      "imported": true,
+      "repository_sha256": "0a43fc0de60736c9945fd702dea0074ecb623c24fdc890e428194cd7196fb6bf",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/001-backend.md",
+      "original_sha256": "4433735e06e1e871e82f818d52f8752a337eb9fe0c8792eb7a38d0080c36ab75",
+      "imported": true,
+      "repository_sha256": "4433735e06e1e871e82f818d52f8752a337eb9fe0c8792eb7a38d0080c36ab75",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/002-mobile.md",
+      "original_sha256": "8b468966b85128df366f680cb68710b382f36feabc88277fe40908aa5bdc8cce",
+      "imported": true,
+      "repository_sha256": "8b468966b85128df366f680cb68710b382f36feabc88277fe40908aa5bdc8cce",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/003-catalog.md",
+      "original_sha256": "e829dd39e914959bb54e8a01af48a8dbf5d853918115daa8c5454254514fb17f",
+      "imported": true,
+      "repository_sha256": "e829dd39e914959bb54e8a01af48a8dbf5d853918115daa8c5454254514fb17f",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/004-identity.md",
+      "original_sha256": "ddf9c3702ba805646fc38e51a34a98a8fb278d3b7ea3f00e2de0eb49a4dbb9b8",
+      "imported": true,
+      "repository_sha256": "ddf9c3702ba805646fc38e51a34a98a8fb278d3b7ea3f00e2de0eb49a4dbb9b8",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/005-delivery.md",
+      "original_sha256": "72899c393b3fde52112d51ce107644d712c912ff0335335da527975418988ef3",
+      "imported": true,
+      "repository_sha256": "72899c393b3fde52112d51ce107644d712c912ff0335335da527975418988ef3",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/006-awards.md",
+      "original_sha256": "705e9b9ce1b28042a22e61f4ace89ea04650b128201f576c95d89e87865a4b84",
+      "imported": true,
+      "repository_sha256": "705e9b9ce1b28042a22e61f4ace89ea04650b128201f576c95d89e87865a4b84",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/007-access-lifecycle.md",
+      "original_sha256": "7e876e5285e89d843702f35cab893ff3ab40dd66335a5bc4b70e8559bd0ff06e",
+      "imported": true,
+      "repository_sha256": "7e876e5285e89d843702f35cab893ff3ab40dd66335a5bc4b70e8559bd0ff06e",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/008-contracts-release.md",
+      "original_sha256": "65bbc2674484d16ad51b3d112c1d1d3d5a5103667545fe41739de59bd37355b3",
+      "imported": true,
+      "repository_sha256": "65bbc2674484d16ad51b3d112c1d1d3d5a5103667545fe41739de59bd37355b3",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/009-recovery.md",
+      "original_sha256": "3acfcea1fc58ebb0c80c9ff4d3bd2b860bec2b87e4eaf6b2679fc4a6aee4eb1b",
+      "imported": true,
+      "repository_sha256": "3acfcea1fc58ebb0c80c9ff4d3bd2b860bec2b87e4eaf6b2679fc4a6aee4eb1b",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "original_sha256": "612bcb547ef5500be4376148b5c4ea638d52334f5a123df298033faff174b8b9",
+      "imported": true,
+      "repository_sha256": "612bcb547ef5500be4376148b5c4ea638d52334f5a123df298033faff174b8b9",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/contracts/README.md",
+      "original_sha256": "a1c0a84d570088b98640c6fc3ce629e02d82b29e50a673952d45a46a5c83691f",
+      "imported": true,
+      "repository_sha256": "a1c0a84d570088b98640c6fc3ce629e02d82b29e50a673952d45a46a5c83691f",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/contracts/openapi.yaml",
+      "original_sha256": "e777cb2465ffeb6a4cdc97fce5fb62923b387a1fdbdf33c238f8f8a521406b8b",
+      "imported": true,
+      "repository_sha256": "e777cb2465ffeb6a4cdc97fce5fb62923b387a1fdbdf33c238f8f8a521406b8b",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/qa/2026-12-10-fundamentals-audit.md",
+      "original_sha256": "19248ffdf591e03e8763c625c67ec91479d7e31c1f00c63f99f44f920ee86c52",
+      "imported": false,
+      "repository_sha256": "19248ffdf591e03e8763c625c67ec91479d7e31c1f00c63f99f44f920ee86c52",
+      "byte_identical_to_zip": true,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "docs/qa/M01-RECONCILIATION.md",
+      "original_sha256": "d3dfa5a4122dbaf698eda32539fcfc2bf0e7f7006113c2817e148ffe15ac7357",
+      "imported": true,
+      "repository_sha256": "d3dfa5a4122dbaf698eda32539fcfc2bf0e7f7006113c2817e148ffe15ac7357",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/qa/M1-PLANNING-EVIDENCE.md",
+      "original_sha256": "1e6212fe9416c918ddbd715aeba8bf4ab4ac01b8ef6e647137e07a83678d7c63",
+      "imported": true,
+      "repository_sha256": "1e6212fe9416c918ddbd715aeba8bf4ab4ac01b8ef6e647137e07a83678d7c63",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/qa/STATIC-EVIDENCE.md",
+      "original_sha256": "4fa6e67768e0e0b9433ce6baf55ad96e2d31269703842b612d920f59c43019f9",
+      "imported": true,
+      "repository_sha256": "4fa6e67768e0e0b9433ce6baf55ad96e2d31269703842b612d920f59c43019f9",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/README.md",
+      "original_sha256": "d71a50eea9cfacdf29af11d2c7e00b20965fa96d535fcff8c9155970c81dd70a",
+      "imported": true,
+      "repository_sha256": "d71a50eea9cfacdf29af11d2c7e00b20965fa96d535fcff8c9155970c81dd70a",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-awards.md",
+      "original_sha256": "2d2719dd43a18e3504e2d79c7cebd77b09ecea7b1c60b89dfcb186a7f3c235a9",
+      "imported": true,
+      "repository_sha256": "2d2719dd43a18e3504e2d79c7cebd77b09ecea7b1c60b89dfcb186a7f3c235a9",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-bootstrap.md",
+      "original_sha256": "26313ff3596f0188d0adb94bdc3e56bf1dea997ba258a9c611d636d9ecd5d287",
+      "imported": true,
+      "repository_sha256": "26313ff3596f0188d0adb94bdc3e56bf1dea997ba258a9c611d636d9ecd5d287",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-catalog.md",
+      "original_sha256": "947ef5143592d207d48ea7f9cbce654f7ff0ae56628459e4f63c86d317ca74b1",
+      "imported": true,
+      "repository_sha256": "947ef5143592d207d48ea7f9cbce654f7ff0ae56628459e4f63c86d317ca74b1",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-collection.md",
+      "original_sha256": "e672bae45b6deaa77e2f8eb1fd98e3a21233b79d02e24591c29eab3bb411e8a6",
+      "imported": true,
+      "repository_sha256": "e672bae45b6deaa77e2f8eb1fd98e3a21233b79d02e24591c29eab3bb411e8a6",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-curation.md",
+      "original_sha256": "855e1ec62f0fc63cf02ed7b46bbcd336982449c7798af9a7c1a2cd781b189b4a",
+      "imported": true,
+      "repository_sha256": "855e1ec62f0fc63cf02ed7b46bbcd336982449c7798af9a7c1a2cd781b189b4a",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-identity.md",
+      "original_sha256": "8da6cbfbeec6a16a7f4bc1523f9b9d27f1df3afeec4bb12faacd4901bd96e23d",
+      "imported": true,
+      "repository_sha256": "8da6cbfbeec6a16a7f4bc1523f9b9d27f1df3afeec4bb12faacd4901bd96e23d",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-media.md",
+      "original_sha256": "3139028d1c8c031d3eab19b8433e2d77595bdb28aa98f494e34bb138140d0505",
+      "imported": true,
+      "repository_sha256": "3139028d1c8c031d3eab19b8433e2d77595bdb28aa98f494e34bb138140d0505",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-moderation.md",
+      "original_sha256": "a625f006c0208a8bc3d6e7edc5ca5d69d5e3116cace0572e641011c61cea99eb",
+      "imported": true,
+      "repository_sha256": "a625f006c0208a8bc3d6e7edc5ca5d69d5e3116cace0572e641011c61cea99eb",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-notifications.md",
+      "original_sha256": "03f5136020cf6cb54986ccb493d296733135256856f96dc3adfc0cc54e0aef01",
+      "imported": true,
+      "repository_sha256": "03f5136020cf6cb54986ccb493d296733135256856f96dc3adfc0cc54e0aef01",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/specs/SPEC-social.md",
+      "original_sha256": "04de1bcc92bc513494cd4eade1cf81495db0578724320f9e9de4cde7cf40cc33",
+      "imported": true,
+      "repository_sha256": "04de1bcc92bc513494cd4eade1cf81495db0578724320f9e9de4cde7cf40cc33",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/visual/BASELINE-V04.md",
+      "original_sha256": "26bc1c008b192baefdae67d3c3cd84f0606c803b1ee2d10ea3b1097e3156a999",
+      "imported": true,
+      "repository_sha256": "26bc1c008b192baefdae67d3c3cd84f0606c803b1ee2d10ea3b1097e3156a999",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "docs/visual/wireframe.svg",
+      "original_sha256": "f4180b4cbd6868d1505c0b821d7802897ae5e312368880c7669ce76f0dc51df2",
+      "imported": true,
+      "repository_sha256": "f4180b4cbd6868d1505c0b821d7802897ae5e312368880c7669ce76f0dc51df2",
+      "byte_identical_to_zip": true,
+      "note": "original importado sem alteração"
+    },
+    {
+      "path": "tasks/plan.md",
+      "original_sha256": "4affc5cf2265b92c228669139f18a96872654fce099150356a8e03386b8e2131",
+      "imported": false,
+      "repository_sha256": "7351a11db54ab0de863cc5ed90c639b2734bed9b2f1a2c0d1cecad1d9e435c77",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    },
+    {
+      "path": "tasks/todo.md",
+      "original_sha256": "6baf00689a9f577d9a26a9fe7a5072b8c8c1e288e8e3a404629c19aba46ac674",
+      "imported": false,
+      "repository_sha256": "e10f9e6a51dccefe16ffc09373cefe88ec4318ce5cfbb2f234bb85067c29d6d8",
+      "byte_identical_to_zip": false,
+      "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
+    }
+  ]
+}
