@@ -1,25 +1,23 @@
-# Handoff — M1-T02 / preparação de toolchain
+# Handoff — documentação aceita; M1-T02 aguarda identificadores
 
-## Objetivo e autorização
-GGOT.club, Java/Spring Boot, Flutter/Dart, PostgreSQL, iOS/Android e V0.4 preservados. Proprietário aceitou a entrega documental e pediu marcar issues e continuar. Autorizado preparar #11 e sua documentação; sem código de produção, builds, deploy, release ou instalação de ferramentas nesta fatia.
+## Escopo e decisões vigentes
+Somente GitHub MCP e GitHub Actions em runner hospedado. Não usar computador do proprietário, WSL ou self-hosted. Autorizado acompanhamento, documentação e preflight aprovado; sem código de produto, builds do app, kit instalado, migrações, deploy, signing ou merge.
+Proprietário reiterou: manter `club.ggot.app` candidato e #11 pendente de confirmação. Domínio não confirmado, nenhuma reserva ou disponibilidade afirmada. Licença e gate Identity continuam pendentes.
 
 ## Estado verificado
-- Main base: `f72bdd06b3057a43e9e09872ad1950d1c9615183d754984baacc2b5318c1e44b`; PR #37 merged pelo proprietário, branch de importação removida no remoto.
-- #10 encerrada como completed; checkbox no marco #4 marcado; #1/#4 abertos, próxima #11.
-- Branch de proposta desta fatia: `docs/m1-toolchain-proposal`; SHA/PR finais nas issues. Merge desta fatia NOT RUN; produção N/A.
-- Fundação documental integrada, 49 caminhos presentes. Manifesto da PR #37 preservado como fotografia de importação; alterações posteriores de decisões/handoff têm histórico próprio.
-- Tarefa #11 em preparação, não concluída; #12 não iniciada.
+- Main preservada em `03ce96919375f2e3377ca783f32685a7ef694e530588ad3dbf8df009abfbcbd8`; PR #38 merged.
+- PR #39 aberta/draft, branch `docs/m1-toolchain-proposal`; base desta reconciliação `9aad4c262e6ceafa86f2724c8611de2cd9b726cc4c927305469bb1cfbe295215`. SHA final nas issues/PR.
+- #2 M0 e #3 M0.1 encerradas como completed: critério documental do roadmap atendido pela integração PR #37, aceite do planejamento e #10. Não representam implementação nem aprovação individual das propostas.
+- #10 completed; #11 open; #4 M1 e #1 roadmap open, checkboxes sincronizados.
+- #12 recebeu plano decomposto e inspeção do instalador no pin aprovado; dry-run/geração/hooks NOT RUN, dependem de #11 e revisão/aprovação do plano. #13 e produto não iniciados.
 
-## Decisões e proposta
-Mínimos aprovados explicitamente: iOS 15+ e Android 7/API 24. Domínio ainda não confirmado; `club.ggot.app` somente candidato, disponibilidade não comprovada e nenhuma reserva.
-[ADR-010](adr/010-toolchain.md): JDK Temurin 21.0.13.1+2, Spring Boot 4.2.0, Maven 3.9.16, Flutter 3.50.2/Dart 3.14.2, PostgreSQL 18.7, Compose 5.8.1 e Agent Kit `3e87fc724d22cf3d01d57b0852778c49f444950b` são candidatos para revisão, não toolchain instalada/aprovada integralmente.
-Licença do código/assets pendente, sem LICENSE criado. Nenhum domínio, fornecedor, conta ou signing configurado. Gate Identity separado.
-
-## G1/G2 e limites
-[Evidências #11](qa/M1-TOOLCHAIN-EVIDENCE.md): fontes/pin e mínimos PASS documental; Java local FAIL (exit -1073740791 sem versão); Flutter/Docker/Maven não encontrados no PATH; ambiente isolado e IDs BLOCKED.
-Doctor, integração entre versões, contêineres, wrapper, app, UI/UX, responsividade, acessibilidade, segurança/performance de aplicação, E2E/Maestro e QA físico NOT RUN.
-Revisão independente BLOCKED. Auto-revisão de documentos não equivale a teste executável. Agent Kit consultado, não instalado; kit auxiliar ausente no perfil seguido manualmente. Não repetir falhas instalando SDKs ou mudando o sistema sem escopo aprovado.
+## Evidência G1/G2
+[Run 48967334019](https://github.com/lucasouzadev/GGOT/actions/runs/48967334019): success, commit `553b8ec4dee47d7d7d234a52148b8f91540205428b663bab314a0f9483b76897`; logs inspecionados, workflow preservado nesta reconciliação.
+PASS versões: Temurin 21.0.13.1+2, Maven 3.9.16, Flutter 3.50.2/Dart 3.14.2, Compose 5.8.1, Docker daemon, PostgreSQL 18.7 e pin kit. Checksums/digest em [evidências](qa/M1-TOOLCHAIN-EVIDENCE.md) e [JSON](qa/M1-TOOLCHAIN-ACTIONS.json).
+PASS execução diagnóstica do doctor, exit 0 com avisos preservados. Ambiente nativo BLOCKED: licenças Android não aceitas; sem aceite automático. Canal detached é consequência do pin, Linux desktop não é alvo. Não exigir desktop limpo para consultas de versão.
+BLOCKED: IDs e aceite final da #11; revisão independente não executada. Auto-revisão identificada.
+NOT RUN: Spring Boot em app, banco ativo, UI/UX, responsividade, acessibilidade, segurança/performance do app, E2E/Maestro e QA físico. Validação estática do contrato não comprova API ativa.
 
 ## Próximo passo exato
-Revisar candidatos da #11, confirmar namespace/ID disponível e providenciar ambiente isolado autorizado para versões/doctor/daemon, sem build de aplicação. Registrar checksums/digests, execução real e aceite antes de encerrar #11.
-Depois, apresentar #12 — governança do kit, dry-run e autorização próprios. Não marcar agrupadores concluídos por terminar uma tarefa. GitHub Issues continua o tracker; plano/backlog histórico preservado.
+Aguardar confirmação de namespace/ID apropriado e disponibilidade da #11; manter issue aberta conforme decisão explícita. Depois concluir aceite da tarefa e avançar #12 pelos lotes descritos na própria issue: dry-run remoto → revisão de CREATE/MERGE/SKIP → integração autorizada → manifest/hooks/gates manuais.
+Não executar instalador, aceitar termos, inventar ID disponível ou iniciar código para contornar o bloqueio. Verificar main/PR/issues antes de retomar; não fazer merge da #39.

@@ -1,0 +1,199 @@
+name: M1 toolchain preflight
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/toolchain-preflight.yml'
+      - 'docs/adr/010-toolchain.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolchain-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  toolchain:
+    name: Approved versions on GitHub runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: 'true'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      GGOT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      GGOT_KIT_SHA: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+      GGOT_FLUTTER_SHA: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+    steps:
+      # Only pinned public SDK/kit sources are checked out. No application code is executed.
+      - name: Set up approved Temurin JDK from checksum-verified archive
+        id: java
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/ggot-jdk"
+          mkdir -p "$root"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz' -o "$root/jdk.tar.gz"
+          printf '%s  %s\n' 'bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e' "$root/jdk.tar.gz" | sha256sum --check --strict
+          mkdir -p "$root/extracted"
+          tar -xzf "$root/jdk.tar.gz" -C "$root/extracted"
+          jdk_home="$(find "$root/extracted" -mindepth 1 -maxdepth 1 -type d -name 'jdk-*')"
+          test -n "$jdk_home"
+          test -x "$jdk_home/bin/java"
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
+          printf '%s\n' 'bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e' > "$RUNNER_TEMP/jdk-verified.sha256"
+      - name: Read approved Flutter source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved from the official repository
+        with:
+          repository: flutter/flutter
+          ref: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+          path: .toolchain/flutter
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read approved kit pin without running its installer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/agent-kit-skill
+          ref: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+          path: .toolchain/agent-kit
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install Maven and Compose in temporary runner directories
+        id: tools
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/ggot-tools"
+          mkdir -p "$tools" "$RUNNER_TEMP/ggot-docker/cli-plugins"
+          maven_url='https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz'
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL "$maven_url" -o "$tools/maven.tar.gz"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL "$maven_url.sha512" -o "$tools/maven.sha512"
+          python3 - "$tools" <<'PY'
+          import hashlib, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          hashes = re.findall(r'\b[a-fA-F0-9]{128}\b', (root/'maven.sha512').read_text())
+          assert len(hashes) == 1, 'Expected one Apache SHA-512 checksum'
+          actual = hashlib.sha512((root/'maven.tar.gz').read_bytes()).hexdigest()
+          assert actual == hashes[0].lower(), 'Maven distribution checksum mismatch'
+          (root/'maven-verified.sha512').write_text(actual)
+          PY
+          tar -xzf "$tools/maven.tar.gz" -C "$tools"
+          compose="$RUNNER_TEMP/ggot-docker/cli-plugins/docker-compose"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL 'https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64' -o "$compose"
+          printf '%s  %s\n' 'cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359' "$compose" | sha256sum --check --strict
+          chmod 755 "$compose"
+          echo "$tools/apache-maven-3.9.16/bin" >> "$GITHUB_PATH"
+          echo "$GITHUB_WORKSPACE/.toolchain/flutter/bin" >> "$GITHUB_PATH"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/ggot-docker" >> "$GITHUB_ENV"
+
+      - name: Prepare only the Flutter SDK tooling
+        id: flutter
+        run: |
+          set -euo pipefail
+          test "$(git -C .toolchain/flutter rev-parse HEAD)" = "$GGOT_FLUTTER_SHA"
+          # The official tag is required by Flutter's version discovery in a shallow checkout.
+          git -C .toolchain/flutter fetch --depth=1 origin refs/tags/3.50.2:refs/tags/3.50.2
+          test "$(git -C .toolchain/flutter rev-parse '3.50.2^{commit}')" = "$GGOT_FLUTTER_SHA"
+          test "$(git -C .toolchain/agent-kit rev-parse HEAD)" = "$GGOT_KIT_SHA"
+          # This bootstraps the SDK CLI, not an application build.
+          flutter --disable-analytics
+          flutter --version --machine > "$RUNNER_TEMP/flutter-version.json"
+          dart --version
+
+      - name: Verify runtime versions and capture immutable database image reference
+        id: versions
+        run: |
+          set -euo pipefail
+          java -version 2> "$RUNNER_TEMP/java-version.txt"
+          mvn -B -Dstyle.color=never --version > "$RUNNER_TEMP/maven-version.txt"
+          docker version > "$RUNNER_TEMP/docker-version.txt"
+          docker compose version --short > "$RUNNER_TEMP/compose-version.txt"
+          docker pull postgres:18.7
+          image="$(docker image inspect postgres:18.7 --format '{{index .RepoDigests 0}}')"
+          case "$image" in postgres@sha256:*|docker.io/library/postgres@sha256:*) ;; *) echo 'No immutable PostgreSQL digest'; exit 1 ;; esac
+          # Version query only: no database server, volume, port, application or migration.
+          docker run --rm --network none --entrypoint postgres "$image" --version > "$RUNNER_TEMP/postgres-version.txt"
+          printf '%s\n' "$image" > "$RUNNER_TEMP/postgres-image.txt"
+          python3 <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          java = (root/'java-version.txt').read_text()
+          maven = (root/'maven-version.txt').read_text()
+          flutter = json.loads((root/'flutter-version.json').read_text())
+          compose = (root/'compose-version.txt').read_text().strip().removeprefix('v')
+          postgres = (root/'postgres-version.txt').read_text().strip()
+          assert '21.0.13.1+2' in java, 'JDK runtime does not match the approved build'
+          assert 'Apache Maven 3.9.16' in maven, 'Unexpected Maven version'
+          print('Observed Flutter version metadata:', json.dumps(flutter, indent=2))
+          assert flutter['frameworkVersion'] == '3.50.2', f"Unexpected Flutter version: {flutter['frameworkVersion']!r}"
+          assert flutter['frameworkRevision'] == os.environ['GGOT_FLUTTER_SHA'], 'Unexpected Flutter commit'
+          assert flutter['dartSdkVersion'].split()[0] == '3.14.2', 'Unexpected bundled Dart'
+          assert compose == '5.8.1', 'Unexpected Compose version'
+          assert postgres.startswith('postgres (PostgreSQL) 18.7'), 'Unexpected PostgreSQL version'
+          report = {
+              'head_sha': os.environ['GGOT_HEAD_SHA'], 'workflow_sha': os.environ['GITHUB_SHA'],
+              'java': java.strip(), 'maven': maven.strip(),
+              'maven_sha512': (root/'ggot-tools/maven-verified.sha512').read_text(),
+              'flutter': flutter, 'compose': compose, 'postgres': postgres,
+              'postgres_image': (root/'postgres-image.txt').read_text().strip(),
+              'kit_sha': os.environ['GGOT_KIT_SHA'],
+              'spring_boot': {'approved_version': '4.2.0', 'runtime': 'NOT RUN: no application is built'},
+              'application_build': 'NOT RUN', 'deploy': 'NOT RUN', 'native_qa': 'NOT RUN'
+          }
+          (root/'toolchain-report.json').write_text(json.dumps(report, indent=2)+'\n')
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Flutter doctor diagnostic without accepting licenses or building
+        id: doctor
+        run: |
+          set -euo pipefail
+          set +e
+          flutter doctor -v > "$RUNNER_TEMP/flutter-doctor.txt" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/flutter-doctor.txt"
+          printf '%s\n' "$result" > "$RUNNER_TEMP/flutter-doctor-exit.txt"
+          # Doctor is reported separately; warnings must not become a claim of native acceptance.
+          python3 <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          text = (root/'flutter-doctor.txt').read_text()
+          code = int((root/'flutter-doctor-exit.txt').read_text())
+          issues = ('[!]' in text or '[✗]' in text or '[X]' in text or 'issues in' in text)
+          status = 'PASS' if code == 0 and not issues else 'BLOCKED'
+          report = json.loads((root/'toolchain-report.json').read_text())
+          report['flutter_doctor'] = {'exit_code': code, 'status': status, 'native_acceptance': 'NOT RUN'}
+          (root/'toolchain-report.json').write_text(json.dumps(report, indent=2)+'\n')
+          print('Flutter doctor diagnostic status:', status)
+          PY
+
+      - name: Publish sanitized execution evidence in logs and job summary
+        if: always()
+        env:
+          JAVA_OUTCOME: ${{ steps.java.outcome }}
+          TOOLS_OUTCOME: ${{ steps.tools.outcome }}
+          FLUTTER_OUTCOME: ${{ steps.flutter.outcome }}
+          VERSIONS_OUTCOME: ${{ steps.versions.outcome }}
+          DOCTOR_OUTCOME: ${{ steps.doctor.outcome }}
+        run: |
+          python3 <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          file = root/'toolchain-report.json'
+          report = json.loads(file.read_text()) if file.exists() else {'execution': 'FAIL: no complete runtime report'}
+          outcomes = {name: os.environ[name] for name in ('JAVA_OUTCOME','TOOLS_OUTCOME','FLUTTER_OUTCOME','VERSIONS_OUTCOME','DOCTOR_OUTCOME')}
+          report['step_outcomes'] = outcomes
+          print(json.dumps(report, indent=2))
+          summary = '# M1 toolchain preflight\n\n'
+          summary += 'GitHub-hosted runner only. No application build, deployment, signing or kit installation.\n\n'
+          summary += 'Flutter doctor, IDs, native QA and software acceptance remain separate gates.\n\n'
+          summary += '```json\n' + json.dumps(report, indent=2) + '\n```\n'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output: output.write(summary)
+          PY

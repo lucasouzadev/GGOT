@@ -38,3 +38,27 @@
 - iOS 15+ e Android 7/API 24 aprovados; domínio ainda não confirmado e ID `club.ggot.app` mantido apenas como candidato.
 - Java local falhou; Flutter/Docker/Maven não encontrados no PATH. Validação executável e disponibilidade de IDs pendentes; #11 não concluída.
 - Sem implementação, builds, deploy, atribuição de licença, registro de domínio/IDs ou alterações na main nesta fatia.
+
+## M1-T02 — aprovação da matriz — 2026-12-12
+- Proprietário aprovou versões/pin da PR #38, já mesclada; D29 e ADR-010 atualizados sem alterar os valores aprovados.
+- Preflight retificado: JDK 27.0.1.1 existente funciona quando chamado diretamente com o acesso necessário; a falha restrita anterior não prova instalação Java quebrada. Ubuntu existente não localizou a toolchain pelo PATH.
+- #11 segue aberta: ambiente com versões aprovadas e identificação disponível ainda pendentes. Sem instalações, downloads, builds, código, mudança de sistema ou licença atribuída.
+
+## M1-T02 — preflight remoto — 2026-12-12
+- Proprietário determinou GitHub Actions, sem uso do computador; proposta local/WSL substituída.
+- Preflight versões/checksums/doctor na mesma PR #39, runner hospedado/read-only, sem secrets, app ou builds/deploy.
+- IDs, licença, QA nativo e critérios restantes preservados. Runs/logs serão registrados após observação, não presumidos pelo workflow.
+
+## M1-T02 — resultado Actions — 2026-12-12
+- Run 48967334019 concluído com success no GitHub-hosted runner; logs inspecionados, sem uso do computador do proprietário.
+- Versões aprovadas de Java/Maven/Flutter/Dart/Compose/PostgreSQL conferidas; Docker daemon acessível, kit no pin sem instalação.
+- Duas falhas históricas de identificação Java/Flutter corrigidas sem relaxar versões ou checksums.
+- Flutter doctor BLOCKED por avisos de canal, licenças Android e bibliotecas Linux desktop; nenhum aceite de licenças automático.
+- Evidências, hashes/digest e próximos critérios registrados; #11 continua aberta por doctor/IDs e aceite, sem código/app/build/deploy.
+
+## Reconciliação do acompanhamento
+- #2 M0 e #3 M0.1 encerradas como completed: entregas documentais integradas e aceitas; roadmap #1 sincronizado. Propostas técnicas e gates de software preservados.
+- #10 permanece concluída; #11 aberta por confirmação de IDs e aceite. Proprietário reiterou manter `club.ggot.app` candidato, sem disponibilidade/reserva ou domínio confirmados.
+- Doctor executado com avisos preservados; distinguir consulta diagnóstica do preparo nativo. Linux desktop não é alvo, SDK Android permanece sem aceite automático de termos.
+- #12 decomposta em inventário/dry-run remoto, revisão, integração autorizada e G2; execução do instalador e hooks NOT RUN.
+- Handoff, roadmap, ADR e regras de retomada sincronizados. Workflow do preflight preservado; sem computador do proprietário, código de produto, app/build/deploy ou merge.

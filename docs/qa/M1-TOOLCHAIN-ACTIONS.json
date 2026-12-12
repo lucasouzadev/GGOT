@@ -1,0 +1,75 @@
+{
+  "run_id": 48967334019,
+  "run_url": "https://github.com/lucasouzadev/GGOT/actions/runs/48967334019",
+  "job_id": 150610002518,
+  "conclusion": "success",
+  "source_commit": "553b8ec4dee47d7d7d234a52148b8f91540205428b663bab314a0f9483b76897",
+  "runner": "GitHub-hosted ubuntu-24.04",
+  "runtime_report": {
+    "head_sha": "553b8ec4dee47d7d7d234a52148b8f91540205428b663bab314a0f9483b76897",
+    "workflow_sha": "232a5c00ae88ab446def9f3e11ea54770e141861203f81b93445273282053328",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "maven": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nMaven home: /home/runner/work/_temp/ggot-tools/apache-maven-3.9.16\nJava version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /home/runner/work/_temp/ggot-jdk/extracted/jdk-21.0.13.1+2\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.0.0-1020-azure\", arch: \"amd64\", family: \"unix\"",
+    "maven_sha512": "831a8591fe20c8243b1dbe7d71e3244f31d1665b0804b2e825e38cbbe5ce0cafb8338851f90780735568773e0a6cd07bbec107cda0b896b008b861075358b6f6",
+    "flutter": {
+      "frameworkVersion": "3.50.2",
+      "channel": "[user-branch]",
+      "repositoryUrl": "https://github.com/flutter/flutter",
+      "frameworkRevision": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+      "frameworkCommitDate": "2026-12-04 15:16:04 -0800",
+      "engineRevision": "243fd893673d44defeb76ee3f6d310a5f386b419",
+      "engineCommitDate": "2026-12-02 22:13:26.000Z",
+      "engineContentHash": "30b324ad2b91dcbebcffcb12b29235730e06170e",
+      "engineBuildDate": "2026-12-02 23:23:15.264",
+      "dartSdkVersion": "3.14.2",
+      "devToolsVersion": "2.61.0",
+      "flutterVersion": "3.50.2",
+      "flutterRoot": "/home/runner/work/GGOT/GGOT/.toolchain/flutter"
+    },
+    "compose": "5.8.1",
+    "postgres": "postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+5)",
+    "postgres_image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+    "kit_sha": "3e87fc724d22cf3d01d57b0852778c49f444950b",
+    "spring_boot": {
+      "approved_version": "4.2.0",
+      "runtime": "NOT RUN: no application is built"
+    },
+    "application_build": "NOT RUN",
+    "deploy": "NOT RUN",
+    "native_qa": "NOT RUN",
+    "flutter_doctor": {
+      "exit_code": 0,
+      "status": "BLOCKED",
+      "native_acceptance": "NOT RUN"
+    },
+    "step_outcomes": {
+      "JAVA_OUTCOME": "success",
+      "TOOLS_OUTCOME": "success",
+      "FLUTTER_OUTCOME": "success",
+      "VERSIONS_OUTCOME": "success",
+      "DOCTOR_OUTCOME": "success"
+    }
+  },
+  "jdk_archive_sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+  "compose_sha256": "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359",
+  "doctor_remaining": [
+    "detached pinned Flutter checkout reported as user-branch",
+    "Android SDK licenses not accepted",
+    "Linux desktop development libraries absent; not a target of this mobile project"
+  ],
+  "historical_failures": [
+    {
+      "run": 48966800234,
+      "sha": "16b663d2adfb85ee4609a8df063856ddc3a33c85ad1c1d3beadd9ad144509ac7",
+      "cause": "setup-java rejects four-part Java SemVer; exact Temurin archive installed with checksum instead",
+      "status": "FAIL historical"
+    },
+    {
+      "run": 48966957305,
+      "sha": "a92f46bcedf2f191626ff43d926c218d8623c6a0ee84bd801e4ea75b0b4480cd",
+      "cause": "Flutter shallow checkout lacked official release tag; commit and Dart were correct; exact tag fetched and cross-checked",
+      "status": "FAIL historical"
+    }
+  ],
+  "scope": "SDK/version preflight only; no app build, database server, kit installation, production or deploy"
+}

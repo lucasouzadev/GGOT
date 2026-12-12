@@ -34,4 +34,8 @@ D23 APPROVED: mapa de módulos e escopo Bootstrap do M1; Java, Spring Boot, Flut
 D26 APPROVED: entrega documental #10 aceita pelo proprietário, PR #37 mesclada e tarefa encerrada; continuidade autorizada para preparar a #11, sem código/builds/deploy. D25 teve plano/backlog e publicação aprovados posteriormente, conforme a conversa e as issues; texto histórico preservado acima.
 D27 APPROVED: mínimos iOS 15+ e Android 7.0/API 24, por resposta explícita nesta retomada.
 D28 OPEN: titularidade do domínio ainda não confirmada; `club.ggot.app` fica somente candidato, sem reserva, disponibilidade comprovada ou site publicado.
-D29 PROPOSED: versões exatas e pin do kit em [ADR-010](adr/010-toolchain.md), compatibilidade apenas documental até prova em ambiente isolado. Não promove bibliotecas, licença, Identity ou instalação a aprovadas.
+D29 APPROVED — 12/12/2026: proprietário respondeu “Aprovo” à matriz de versões e pin da PR #38, conforme [ADR-010](adr/010-toolchain.md). Aprovação limitada a essa matriz e pin; compatibilidade executável permanece pendente. Não aprova bibliotecas extras, licença, Identity ou instalação.
+
+D30 APPROVED — 12/12/2026: proprietário determinou GitHub Actions para validação, sem utilizar seu computador. Autorizado preparar ferramentas aprovadas em runner hospedado e executar preflight versões/doctor/daemon, sem builds/aplicação/deploy ou kit instalado. Proposta de instalação local/WSL revogada. IDs e licença permanecem pendentes.
+
+D31 APPROVED: proprietário reiterou manter `club.ggot.app` como candidato e #11 aberta, pendente de confirmação. Não adiar silenciosamente o critério para o scaffold nem afirmar disponibilidade. #2/#3 encerradas como marcos documentais aceitos, sem converter propostas técnicas ou verificações de software pendentes em aprovadas.
