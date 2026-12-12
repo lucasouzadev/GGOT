@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GGOT.club — Referência visual M1</title>
+<style>
+:root{color-scheme:light;--canvas:#17191c;--paper:#faf9f5;--ink:#282b30;--muted:#62656b;--blue:#b8cbd8;--rose:#d9b7c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100%,44rem);margin:auto;padding:clamp(.5rem,3vw,1.5rem)}
+header{color:var(--paper);padding:.5rem 1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header strong{letter-spacing:.035em}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;margin:.5rem 0}
+nav a{min-height:48px;text-align:center;display:grid;place-items:center;color:var(--paper);text-decoration:none;border-radius:14px;box-shadow:inset 0 0 0 1px #858990}
+nav a.selected{background:var(--blue);color:var(--ink)}
+nav a:has(+ a){min-width:0}
+nav svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+article{background:var(--paper);border-radius:24px;overflow:hidden;margin-top:1rem}
+.entry{padding:clamp(1rem,5vw,2.5rem)}
+h1{font:600 clamp(1.65rem,5vw,2.6rem)/1.12 Georgia,serif;margin:.3rem 0 .75rem}
+p{margin:.5rem 0}.byline{color:var(--muted)}
+.scene{min-height:12rem;display:flex;align-items:end;background-color:#465862;background-image:radial-gradient(#d7c7a6 20%,transparent 24%),linear-gradient(135deg,#25393f,#6c786c);background-size:5px 5px,auto}
+.actions{width:100%;display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;background:linear-gradient(transparent,#17191c)}
+.actions a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1rem;background:var(--blue);color:var(--ink);font-weight:700;text-decoration:none;border-radius:99px;border:1px solid var(--ink);box-shadow:inset 0 1px 1px #faf9f5}
+.actions a+a{background:var(--rose)}
+a:focus-visible{outline:3px solid #faf9f5;outline-offset:2px;box-shadow:0 0 0 7px #282b30}
+</style>
+</head>
+<body>
+<main>
+<header><strong>GGOT.club</strong><span>Comunidade</span></header>
+<nav aria-label="Destinos da referência">
+<a class="selected" aria-current="page" href="#comunidade" aria-label="Comunidade"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg></a>
+<a href="#explorar" aria-label="Explorar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg></a>
+<a href="#colecao" aria-label="Coleção"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="5" height="14" rx="1"/><rect x="10" y="5" width="5" height="14" rx="1"/><path d="m17 6 4 12"/></svg></a>
+<a href="#notificacoes" aria-label="Notificações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17h14l-2-4v-3a5 5 0 0 0-10 0v3Zm5 3h4"/></svg></a>
+<a href="#perfil" aria-label="Perfil"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+</nav>
+<article id="comunidade">
+<div class="entry"><p class="byline">Diário de jogo · Lia · 9 de dezembro</p>
+<h1>Uma noite em Vale de Bruma</h1><p>Deixei o mapa no bolso e segui as luzes até o píer. Foi a primeira vez que parei para ouvir a trilha inteira.</p></div>
+<div class="scene"><div class="actions"><a href="#colecao">Ver coleção</a><a href="#explorar">Explorar jogos</a></div></div>
+</article>
+<article id="explorar"><div class="entry"><h2>Explorar</h2><p>Vale de Bruma · Aventura</p></div></article>
+<article id="colecao"><div class="entry"><h2>Coleção</h2><p>Jogando · Vale de Bruma</p></div></article>
+<article id="notificacoes"><div class="entry"><h2>Notificações</h2><p>Você ainda não tem recados.</p></div></article>
+<article id="perfil"><div class="entry"><h2>Perfil</h2><p>Lia · Diário e favoritos</p></div></article>
+</main>
+</body>
+</html>
