@@ -20,7 +20,7 @@ const keyboardFocus = document.activeElement === nav[0] &&
 const marked = nav.filter(a => a.getAttribute('aria-current') === 'page').length === 1;
 const result = document.createElement('meta');
 result.name = 'ggot-result';
-result.content = [fits, names, targets, keyboardFocus, marked, nav.length === 5].join(',');
+result.content = [fits, names, targets, keyboardFocus, marked, nav.length === 5, innerWidth].join(',');
 document.head.append(result);
 </script>
 """
@@ -44,7 +44,7 @@ def main():
             size = f"--window-size={width},960"
             dom = chrome(size, "--dump-dom", sample.as_uri())
             marker = re.search(r'<meta name="ggot-result" content="([^"]+)">', dom)
-            if marker is None or marker[1] != "true,true,true,true,true,true":
+            if marker is None or marker[1] != f"true,true,true,true,true,true,{width}":
                 raise RuntimeError(f"Viewport {width}px, root type scale {scale}%: {marker[1] if marker else 'no evidence'}")
             sample.write_text(styled, encoding="utf-8")
             output = EVIDENCE / f"comunidade-sucesso-web-{width}-{scale}.png"
