@@ -37,3 +37,5 @@ D28 OPEN: titularidade do domínio ainda não confirmada; `club.ggot.app` fica s
 D29 APPROVED — 12/12/2026: proprietário respondeu “Aprovo” à matriz de versões e pin da PR #38, conforme [ADR-010](adr/010-toolchain.md). Aprovação limitada a essa matriz e pin; compatibilidade executável permanece pendente. Não aprova bibliotecas extras, licença, Identity ou instalação.
 
 D30 APPROVED — 12/12/2026: proprietário determinou GitHub Actions para validação, sem utilizar seu computador. Autorizado preparar ferramentas aprovadas em runner hospedado e executar preflight versões/doctor/daemon, sem builds/aplicação/deploy ou kit instalado. Proposta de instalação local/WSL revogada. IDs e licença permanecem pendentes.
+
+D31 APPROVED: proprietário reiterou manter `club.ggot.app` como candidato e #11 aberta, pendente de confirmação. Não adiar silenciosamente o critério para o scaffold nem afirmar disponibilidade. #2/#3 encerradas como marcos documentais aceitos, sem converter propostas técnicas ou verificações de software pendentes em aprovadas.
