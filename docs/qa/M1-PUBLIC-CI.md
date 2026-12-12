@@ -1,0 +1,26 @@
+# M1-T04 — proteger CI público
+
+## G1 — antes da implementação
+#12 aceita pelo proprietário e encerrada; autorização “Aprovado; pode seguir” cobre a #13. PR empilhada sobre #40 sem merge/main. Superfície: workflow checks.yml, scripts de validação/regressão, lock de ferramentas, política, gitignore, proposta de ruleset e documentos/Issues. Sem aplicativo ou contratos alterados.
+Riscos: tokens em PR público, action/ref móvel, injeção de contexto em scripts, PR de fork com privilégios, segredo em log, refs OpenAPI remotas, ferramentas sem integridade e falsa proteção de main. Antes de executar: definir rejeições de action sem SHA, write permission, trigger privilegiado, credenciais persistidas, fonte móvel, build automático, segredo, YAML duplicado, ref/semântica inválidos e link quebrado.
+Aceite preservado: checks secret-free, mínimo privilégio, actions por SHA, builds/segredos só manuais e protegidos, sem pull_request_target; lint/secret scan/fork real/regras main com evidências. Rollback por reversão da branch, não alterar main.
+
+## Preparo real das ferramentas
+[Run 48990304152](https://github.com/lucasouzadev/GGOT/actions/runs/48990304152), job 150683055190, success/logs lidos: 19 wheels binários exatos, SHA-256 conferidos com metadados oficiais do PyPI. OpenAPI validator 0.7.2 e PyYAML 6.0.4; dependências transitivas fixadas e hash-locked.
+actionlint 1.7.12, arquivo Linux AMD64 da release oficial, SHA-256 `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` verificado antes de executar --version. Lock inclui ambiente Python 3.12/Ubuntu 24.04; nenhum sdist/pacote de app construído. Evidência [M1-CI-TOOLS-LOCK.json](M1-CI-TOOLS-LOCK.json).
+
+## G2 atual
+- PASS: inventário/autorização, ferramentas/fontes e casos negativos definidos antes do pipeline.
+- NOT RUN até observar Actions: actionlint, 19 regressões e validações do repositório.
+- BLOCKED: PR real de fork, pois MCP não oferece criar fork e nenhum cenário real foi executado. Fixture sintética será identificada separadamente.
+- BLOCKED: branch protection retornou 403 Resource not accessible by integration; rulesets retornou [], branches protected:false, endpoint de regras efetivas rejeitado pela allowlist. Não confirmar leitura/aplicação administrativa inexistente.
+- BLOCKED: revisão independente; auto-revisão identificada.
+- NOT RUN: UI/UX, responsividade, acessibilidade, segurança/performance da aplicação, E2E/Maestro e QA nativo/físico; sem app.
+
+## Limites dos checks
+Secret scan: padrões limitados em texto UTF-8 rastreado até 2 MB; sem imprimir valores encontrados, sem afirmar auditoria completa. Lint sintático/expressões actionlint; shellcheck/pyflakes opcionais desligados, não reportados PASS. Política estrutural não prova segurança de todo código chamado pelos scripts.
+OpenAPI: chaves YAML duplicadas rejeitadas, refs externas bloqueadas antes do validador, refs locais/operationIds e schema validados; contrato preliminar não é API ativa. Markdown: links inline e definições fora de blocos de código, âncoras de títulos de primeira parte; URLs externas não verificadas.
+
+## Main — proposta concreta, não aplicada
+.github/main-ruleset.proposed.json propõe exigir PR/check Public CI / policy-and-contracts, resolução de conversas e impedir delete/force push. Zero reviews GitHub obrigatórios enquanto não há revisor elegível além do autor, mantendo aceite humano AGENTS; nenhuma mudança dessa política foi aplicada. Revisar com o proprietário e aplicar com acesso administrativo após workflow estar na main; não anunciar proteção antes de ler estado efetivo e testar rejeição.
+A conexão não oferece criação de fork nem escrita administrativa. Completar pipeline e evidências não resolve esses bloqueios. #13 permanece aberta; #14 (código backend) não inicia sem autorização de produto/licença.

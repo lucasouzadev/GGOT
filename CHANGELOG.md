@@ -86,3 +86,9 @@
 - Run 48972148486 success, logs lidos no SHA 8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef: 107 hashes do manifest, 10 bash -n, 11 AST Python, 11 hooks únicos/PreCompact auto e manual, 25 links inline e verifier fixado exit 0.
 - 114 arquivos remotos conferidos iguais; quatro skills QA preservadas. Relatório instalado versionado; main intacta e nenhuma execução de hook no ambiente do proprietário.
 - #12 pronta para revisão/aceite da integração na PR #40; não fechada antecipadamente. Próxima #13, CI público. Nenhum produto/build/deploy/merge.
+
+## M1-T03 aceita / M1-T04 CI público
+- Proprietário aprovou a #12 e avanço à #13; issue encerrada e checklist M1 marcado, PR #40 ainda sem merge.
+- CI público com mínimo privilégio, action/source pins, lock completo de ferramentas, actionlint e regressões negativas; sem app/build/deploy.
+- Requisitos de main preparados como proposta, não aplicados: conexão 403 para branch protection e sem criação de fork; #13 mantém esses bloqueios explícitos.
+- Lock de 19 wheels/hash e actionlint comprovado no Actions; execução dos checks pendente até observar. Handoff/G1 atualizados na PR empilhada #41.

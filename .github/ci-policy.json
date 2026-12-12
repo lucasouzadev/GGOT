@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "approved_build_environments": [],
+  "policy": "All current CI is read-only and secret-free. App builds/signing/deploy need separate approval, manual trigger and reviewed protected environment."
+}
