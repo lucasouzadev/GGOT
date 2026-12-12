@@ -190,7 +190,13 @@ class _ShellState extends State<Shell> {
               const Text('Uma noite em Vale de Bruma',
                 style: TextStyle(fontFamily: 'serif', fontSize: 21, color: Retro.ink)),
             ] else
-              Text(current.emptyMessage, style: const TextStyle(color: Retro.muted)),
+              Semantics(
+                identifier: 'destination-empty-${current.name}',
+                label: current.emptyMessage,
+                child: ExcludeSemantics(
+                  child: Text(current.emptyMessage, style: const TextStyle(color: Retro.muted)),
+                ),
+              ),
             const SizedBox(height: 20),
             _HealthPanel(state: state, retry: widget.readHealth == null ? null : _refresh),
           ],
@@ -228,21 +234,25 @@ class _HealthPanel extends StatelessWidget {
       HealthState.offline => 'Sem conexão com o servidor',
       HealthState.error => 'Falha ao verificar o servidor',
     };
-    return Semantics(
-      liveRegion: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: Retro.ink)),
-          if (state == HealthState.loading)
-            MediaQuery.disableAnimationsOf(context)
-                ? const LinearProgressIndicator(value: .5)
-                : const LinearProgressIndicator(),
-          if (retry != null &&
-              (state == HealthState.offline || state == HealthState.error || state == HealthState.unavailable))
-            TextButton(onPressed: retry, child: const Text('Tentar de novo')),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          identifier: 'health-status-${state.name}',
+          label: label,
+          liveRegion: true,
+          child: ExcludeSemantics(
+            child: Text(label, style: const TextStyle(color: Retro.ink)),
+          ),
+        ),
+        if (state == HealthState.loading)
+          MediaQuery.disableAnimationsOf(context)
+              ? const LinearProgressIndicator(value: .5)
+              : const LinearProgressIndicator(),
+        if (retry != null &&
+            (state == HealthState.offline || state == HealthState.error || state == HealthState.unavailable))
+          TextButton(onPressed: retry, child: const Text('Tentar de novo')),
+      ],
     );
   }
 }

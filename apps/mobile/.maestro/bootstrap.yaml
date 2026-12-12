@@ -3,20 +3,26 @@ appId: club.ggot.app
 - launchApp:
     clearState: true
 - assertVisible: GGOT.club
-- assertVisible: Servidor não configurado
+- assertVisible:
+    id: health-status-unconfigured
 - tapOn:
     id: tab-explore
-- assertVisible: Nenhum jogo para mostrar.
+- assertVisible:
+    id: destination-empty-explore
 - tapOn:
     id: tab-collection
-- assertVisible: Sua coleção está vazia.
+- assertVisible:
+    id: destination-empty-collection
 - tapOn:
     id: tab-notifications
-- assertVisible: Você ainda não tem recados.
+- assertVisible:
+    id: destination-empty-notifications
 - tapOn:
     id: tab-profile
-- assertVisible: Seu perfil ainda não foi configurado.
+- assertVisible:
+    id: destination-empty-profile
 - tapOn:
     id: tab-community
-- assertVisible: Nenhuma publicação para mostrar.
+- assertVisible:
+    id: destination-empty-community
 - takeScreenshot: comunidade-vazio
