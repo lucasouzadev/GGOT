@@ -1,0 +1,139 @@
+name: M1 installed governance verification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/governance-check.yml'
+      - '.claude/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'docs/agents/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read exact candidate branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: .verify/project
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Read pinned independent verifier source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/agent-kit-skill
+          ref: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+          path: .verify/kit
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify installed files and syntax without executing hooks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          root = (workspace / ".verify/project").resolve()
+          kit = workspace / ".verify/kit"
+          pin = "3e87fc724d22cf3d01d57b0852778c49f444950b"
+          manifest = json.loads((root / ".claude/agent-kit/manifest.json").read_text())
+          assert manifest["source_commit"] == pin
+          assert manifest["profile"] == "standard" and manifest["public_ci"] is False
+          checked = []
+          shells = 0
+          python_files = 0
+          markdown_links = 0
+          for rel, expected in manifest["files"].items():
+              path = root / rel
+              assert path.resolve().is_relative_to(root), "Manifest path escapes repository"
+              assert path.is_file() and not path.is_symlink(), "Invalid managed file: " + rel
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, "Hash mismatch: " + rel
+              checked.append(rel)
+              if rel.endswith(".json"):
+                  json.loads(path.read_text())
+              if rel.endswith(".py"):
+                  ast.parse(path.read_text(), filename=rel)
+                  python_files += 1
+              if rel.endswith(".sh"):
+                  syntax = subprocess.run(["bash", "-n", str(path)], capture_output=True, text=True)
+                  assert syntax.returncode == 0, "Shell syntax: " + rel + " " + syntax.stderr
+                  shells += 1
+              if rel.endswith(".md"):
+                  fenced = False
+                  fence = ""
+                  for line in path.read_text().splitlines():
+                      marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+                      if marker:
+                          if not fenced:
+                              fenced, fence = True, marker.group(1)[0]
+                          elif marker.group(1)[0] == fence:
+                              fenced = False
+                          continue
+                      if fenced:
+                          continue
+                      for href in re.findall(r"\]\(([^)\s]+)\)", line):
+                          if re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|/)", href):
+                              continue
+                          from urllib.parse import unquote
+                          destination = path.parent / unquote(href.partition("#")[0])
+                          assert destination.exists(), "Broken relative link in " + rel
+                          markdown_links += 1
+          settings = json.loads((root / ".claude/settings.json").read_text())
+          seen = set()
+          for event, entries in settings["hooks"].items():
+              for entry in entries:
+                  for hook in entry["hooks"]:
+                      key = (event, entry.get("matcher", ""), hook["type"], hook["command"])
+                      assert key not in seen, "Duplicate hook registration"
+                      seen.add(key)
+                      for filename in re.findall(r"\.claude/agent-kit/([\w.-]+)", hook["command"]):
+                          assert (root / ".claude/agent-kit" / filename).is_file()
+          precompact_matchers = {entry.get("matcher") for entry in settings["hooks"]["PreCompact"]}
+          assert precompact_matchers == {"auto", "manual"}, "PreCompact events incomplete"
+          assert len(seen) == 11, "Unexpected hook registry"
+          assert set(settings.get("env", {})) == {"CLAUDE_CODE_AUTO_COMPACT_WINDOW"}, "Unexpected hook environment"
+          for skill in ("fundamentals-audit", "performance-core", "platform-security", "ux-check"):
+              assert (root / ".claude/skills" / skill / "SKILL.md").is_file()
+          for rel in ("AGENTS.md", "CLAUDE.md", "docs/agents/OWNER_DECISIONS.md"):
+              assert not re.search(r"\{\{[A-Z_]+\}\}", (root / rel).read_text()), "Project placeholder remains"
+          assert (root / ".claude/agent-kit/handoff-paths").read_text().strip() == "docs/HANDOFF.md"
+          assert (root / "docs/agents/licenses/agent-kit-LICENSE.txt").is_file()
+          assert (root / "docs/agents/licenses/agent-kit-THIRD-PARTY-NOTICES.md").is_file()
+          pinned = subprocess.run([sys.executable, str(kit / "skills/agent-kit/assets/claude/verify.py"), str(root)], capture_output=True, text=True, timeout=30)
+          assert pinned.returncode == 0, "Pinned verifier rejected installed tree: " + pinned.stdout
+          sha = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+          report = {
+              "run_id": os.environ["GITHUB_RUN_ID"], "commit_sha": sha, "kit_sha": pin,
+              "manifest_files_checked": len(checked), "bash_syntax_checked": shells, "python_ast_checked": python_files,
+              "relative_markdown_links_checked": markdown_links, "hook_registrations": len(seen),
+              "precompact_matchers": sorted(precompact_matchers), "qa_skills_present": True,
+              "pinned_verifier_exit_code": pinned.returncode, "hooks_executed": False,
+              "actual_agent_hook_runtime": "NOT RUN", "native_qa": "NOT RUN", "independent_review": "BLOCKED",
+              "app_build": False, "deploy": False, "result": "PASS: static installed governance checks"
+          }
+          print("GGOT_KIT_INSTALLED_REPORT_BEGIN")
+          print(json.dumps(report, sort_keys=True))
+          print("GGOT_KIT_INSTALLED_REPORT_END")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("# Installed governance verification\n\n")
+              summary.write(json.dumps(report, indent=2) + "\n")
+          PY

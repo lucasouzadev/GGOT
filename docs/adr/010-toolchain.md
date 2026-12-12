@@ -1,6 +1,6 @@
 # ADR-010 — Toolchain e identificadores do M1
 
-Estado: MATRIZ E PIN APROVADOS pelo proprietário em 12/12/2026; mínimos de SO aprovados. Identificadores pendentes; consultas executáveis de versões e doctor realizadas no GitHub Actions, com os limites das evidências. Não autoriza instalar ferramentas, gerar aplicação, executar builds ou contratar serviços.
+Estado: MATRIZ E PIN APROVADOS pelo proprietário em 12/12/2026; mínimos de SO aprovados. Identificadores do projeto aprovados; consultas executáveis de versões e doctor realizadas no GitHub Actions, com os limites das evidências. Não autoriza instalar ferramentas, gerar aplicação, executar builds ou contratar serviços.
 Relaciona [#11](https://github.com/lucasouzadev/GGOT/issues/11); depende da fundação documental #10, aceita e mesclada pela PR #37.
 
 ## Contexto e decisões preservadas
@@ -27,14 +27,14 @@ O proprietário respondeu “Aprovar esses mínimos”: **iOS 15+ e Android 7.0+
 
 iOS necessita ambiente macOS/Xcode compatível para verificação nativa; esta estação Windows não fornece essa prova. Aprovação dos mínimos não comprova funcionamento em dispositivo nem aprova goldens.
 
-## Identificadores — candidato, sem disponibilidade comprovada
-O proprietário respondeu “Domínio ainda não confirmado; manter candidato”.
-- Nome de exibição: **GGOT.club**, já aprovado.
-- Candidato Android applicationId e iOS bundle ID: `club.ggot.app`.
-- A sintaxe é compatível com as regras publicadas; domínio, disponibilidade e reserva nas lojas **não foram comprovados**. Nenhum identificador foi registrado.
-- Sufixos dev/teste, namespace Java, redirect URI OIDC e universal/app links dependem de decisão posterior; não derivar configurações de um domínio não confirmado.
-- Sem site ou URL de produção anunciados. O candidato não prova propriedade de `ggot.club`.
-- Licença do código e dos assets continua pendente. Nenhum arquivo LICENSE criado; bloqueia código/publicação de software nos termos do projeto.
+## Identificadores — escolha aprovada para o projeto
+O proprietário confirmou: “as IDs podem ser estas que já estamos usando; tudo bem.”
+- Nome de exibição: **GGOT.club**.
+- Android applicationId e iOS bundle ID: **`club.ggot.app`**, escolha aceita para o Bootstrap.
+- Esta decisão substitui a pendência anterior de seleção da #11. Não representa registro/reserva nas lojas nem comprovação de disponibilidade global. Verificar isso antes do registro/distribuição; nenhum cadastro foi realizado nesta entrega.
+- Titularidade do domínio continua não confirmada. Sem site de produção anunciado, universal/app links, redirect URI OIDC ou signing derivados de domínio não confirmado.
+- Namespace Java e sufixos dev/teste são decisões de scaffold futuras; a confirmação não escolhe valores adicionais.
+- Licença do código/assets continua pendente, sem LICENSE criado; bloqueia código/publicação de software nos termos do projeto.
 
 ## Integridade de ferramentas — histórico dos metadados e execução remota
 A release oficial do JDK publica SHA-256 `bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2` para `OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip`.
@@ -71,4 +71,4 @@ Documentação oficial pode mudar: revalidar os candidatos antes de instalar e r
 Checksums da distribuição Maven e binário Compose conferidos antes da execução; Flutter e kit usam commits fixos. Digest PostgreSQL registrado. Logs e summary contêm resultados sanitizados. Job bem-sucedido não substitui leitura de Flutter doctor nem comprova Spring Boot em aplicação, IDs disponíveis ou QA nativo. Diagnóstico do doctor executado com avisos preservados: ambiente nativo BLOCKED por licenças Android não aceitas; canal detached decorre do pin e Linux desktop está fora do alvo. Não exigir um desktop Linux limpo para consultas de versão, nem aceitar termos automaticamente para deixar o check verde.
 
 ## Continuidade confirmada
-O proprietário reiterou manter `club.ggot.app` candidato e #11 pendente de confirmação. Nenhuma exceção ao critério de identificadores aprovada; #12 apenas planejada. Nenhuma reserva de ID, licença ou domínio confirmada por esta reconciliação.
+A escolha dos IDs foi aprovada pelo proprietário, sem afirmação de registro, reserva ou domínio. #11 aceita no escopo toolchain/identificadores de projeto; continuidade na #12 começa somente pelo dry-run remoto e revisão do resultado. Instalação final, hooks, código e builds não fazem parte desta fatia.

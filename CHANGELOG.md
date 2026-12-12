@@ -62,3 +62,27 @@
 - Doctor executado com avisos preservados; distinguir consulta diagnóstica do preparo nativo. Linux desktop não é alvo, SDK Android permanece sem aceite automático de termos.
 - #12 decomposta em inventário/dry-run remoto, revisão, integração autorizada e G2; execução do instalador e hooks NOT RUN.
 - Handoff, roadmap, ADR e regras de retomada sincronizados. Workflow do preflight preservado; sem computador do proprietário, código de produto, app/build/deploy ou merge.
+
+## M1-T02 aceita / M1-T03 diagnóstico remoto
+- Proprietário aprovou `club.ggot.app` como applicationId Android e bundle ID iOS do projeto. Não confirma domínio ou registro/reserva/disponibilidade nas lojas; sem LICENSE atribuído.
+- #11 aceita no escopo toolchain e escolha dos identificadores; pré-flight Actions e PRs #38/#39 vinculados. Propostas e verificações legais/nativas futuras preservadas.
+- #12 avança pelo dry-run em cópia descartável no GitHub Actions: profile standard com --public-ci como diagnóstico, snapshots antes/depois e relatório sanitizado.
+- Nenhuma instalação final, hook, código de produto, build, deploy ou merge nesta fatia; resultado Actions pendente até observação.
+
+## M1-T03 — dry-run observado
+- Run 48970483731 success; logs lidos: exit 0, cópia descartável intacta (94 entradas), 89 writes previstos, 1 merge, 1 keep AGENTS, 0 SKIP. Nenhum arquivo de kit instalado ou hook executado.
+- Perfil public-ci omite quatro skills obrigatórias de QA/segurança; proposta standard sem o flag requer geração/revisão autorizadas, nove arquivos adicionais identificados estaticamente.
+- Relatório sanitizado, plano por lotes e handoff atualizados; #12 permanece aberta, instalação e G2 instalado NOT RUN.
+- Preflight 48970483513 também success, doctor com avisos preservados. Nenhum app, build, deploy, licença ou merge nesta entrega.
+
+## M1-T03 — integração da governança para revisão
+- Continuidade autorizada pelo pedido de seguir as issues; profile standard completo, sem public-ci, preserva QA/segurança.
+- 108 arquivos gerados/reconciliados no Actions, hashes conferidos para transferência; AGENTS anterior preservado, regras atuais linkadas e CLAUDE sem delegação automática.
+- Manifest/pin, handoff-paths, avisos do kit/terceiros e settings únicos; canary adaptado sem nome/valor pessoal e sem atribuir licença ao projeto.
+- Detectada omissão do PreCompact manual no merge do instalador; settings canônicos preservam auto/manual, 11 registros únicos. Sintaxe e verifier no sandbox passaram.
+- Workflow específico valida a árvore publicada; resultado pendente até observar run real. Revisão independente e runtime do agente não executados; sem app/build/deploy/merge.
+
+## M1-T03 — árvore publicada validada
+- Run 48972148486 success, logs lidos no SHA 8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef: 107 hashes do manifest, 10 bash -n, 11 AST Python, 11 hooks únicos/PreCompact auto e manual, 25 links inline e verifier fixado exit 0.
+- 114 arquivos remotos conferidos iguais; quatro skills QA preservadas. Relatório instalado versionado; main intacta e nenhuma execução de hook no ambiente do proprietário.
+- #12 pronta para revisão/aceite da integração na PR #40; não fechada antecipadamente. Próxima #13, CI público. Nenhum produto/build/deploy/merge.

@@ -1,0 +1,1058 @@
+{
+  "app_build": false,
+  "bash_syntax_files": [
+    ".claude/agent-kit/action-guard.sh",
+    ".claude/agent-kit/intent-brief.sh",
+    ".claude/agent-kit/lib.sh",
+    ".claude/agent-kit/pr-gate.sh",
+    ".claude/agent-kit/precompact.sh",
+    ".claude/agent-kit/session-context.sh",
+    ".claude/agent-kit/statusline.sh",
+    ".claude/agent-kit/track-gate.sh",
+    ".claude/agent-kit/usage-guard.sh",
+    ".claude/agent-kit/welcome.sh"
+  ],
+  "broken_links": [],
+  "deploy": false,
+  "dry_run_operations": {
+    "keep": 1,
+    "merge": 1,
+    "write": 98
+  },
+  "dry_run_unchanged": true,
+  "files": {
+    ".claude/agent-kit/action-guard.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "32cf3adaccccee0177f0807630a27648376525344d11b4bff58f3fbb7e663b74",
+      "source": "skills/agent-kit/assets/claude/action-guard.sh"
+    },
+    ".claude/agent-kit/ci_watch.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "d079cda55c5f9be4d1fc0d362c51823f12783a471ecc04e8efb148c40d9850bb",
+      "source": "skills/agent-kit/assets/claude/ci_watch.py"
+    },
+    ".claude/agent-kit/ctx.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "4cc45ca298f4db75cc72ae4c22293f38c4b581bac646f4d5575022974ddfca2a",
+      "source": "skills/agent-kit/assets/claude/ctx.py"
+    },
+    ".claude/agent-kit/e2e_preflight.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0a1ee586234ec68e945c5f6841b2d67d436a29ec57e23082d1655955e165ea48",
+      "source": "skills/agent-kit/assets/claude/e2e_preflight.py"
+    },
+    ".claude/agent-kit/handoff-paths": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "f1099df32b98d40ad9b2be54ed9c90515ca9ea53462d74afe5807aeee2df5d5f",
+      "source": null
+    },
+    ".claude/agent-kit/hotspots.py": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "75ba0234d74234004185dea3f71dd1198a6956a5589ed7f7e2ddda18af09242a",
+      "source": "skills/agent-kit/assets/claude/hotspots.py"
+    },
+    ".claude/agent-kit/i18n_parity.py": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "517432cbb9aa20f9dda85383e8b1443897c51150010741f915558727b7f32a53",
+      "source": "skills/agent-kit/assets/claude/i18n_parity.py"
+    },
+    ".claude/agent-kit/intent-brief.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "e33bb67903f23537b5945c748705040f8a97df961c5ff4593c536bc85b970bee",
+      "source": "skills/agent-kit/assets/claude/intent-brief.sh"
+    },
+    ".claude/agent-kit/lib.sh": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6b8707796de2d35c49f313571364e6fa029c95b60a499b8b24dec013f2cf6bb5",
+      "source": "skills/agent-kit/assets/claude/lib.sh"
+    },
+    ".claude/agent-kit/manifest.json": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "95f0043de5ed0edee2a124d12fb71694196c242b56b2bc349d6b681f973de6c4",
+      "source": null
+    },
+    ".claude/agent-kit/metrics.py": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "28d55c20fe490c0a872c2991725adc6fc221f5323877e2327716d14b4bbb5c4e",
+      "source": "skills/agent-kit/assets/claude/metrics.py"
+    },
+    ".claude/agent-kit/pin.json": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "90c165fbc0fd7393a23781b9eb413b0f87f7d0745cb319b4b858bf10c817beb3",
+      "source": null
+    },
+    ".claude/agent-kit/pr-gate.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "e81fdd45227c4ef57607b06eab53d33321acc52b69a7f7d83138db8c64ccef0e",
+      "source": "skills/agent-kit/assets/claude/pr-gate.sh"
+    },
+    ".claude/agent-kit/precompact.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "d972b966dac363c9b4933b8d502b9eaa02e783bbc666d8493499367ccfdf6528",
+      "source": "skills/agent-kit/assets/claude/precompact.sh"
+    },
+    ".claude/agent-kit/profile": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "161bd156bb16ca3083a08787e3a1aec94ae8418afb99b662a3c3c6c47811f324",
+      "source": null
+    },
+    ".claude/agent-kit/repo_state.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6eca1623569ad7d8f3d059c6b234bc444d7a47b6dbf97508073570398393be83",
+      "source": "skills/agent-kit/assets/claude/repo_state.py"
+    },
+    ".claude/agent-kit/session-context.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "49d65f52295ffb3aa9dbdd117bdf1e2d080adf720cc3b4f15999652e344849c4",
+      "source": "skills/agent-kit/assets/claude/session-context.sh"
+    },
+    ".claude/agent-kit/statusline.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "e489589d134f3f7edd0a0944c34a14cf8a9d85e6fa1763a0edd1f4104fa29168",
+      "source": "skills/agent-kit/assets/claude/statusline.sh"
+    },
+    ".claude/agent-kit/track-gate.sh": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "412bc2bd8aafdbe144d60f02931a82e5d6b69f13eeff783874a823db3c8f39eb",
+      "source": "skills/agent-kit/assets/claude/track-gate.sh"
+    },
+    ".claude/agent-kit/track_gate.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "d4fc26affc18cc3b86ee01c24ef5fa236bf584a31c3fdba850cfbe2b4f823b33",
+      "source": "skills/agent-kit/assets/claude/track_gate.py"
+    },
+    ".claude/agent-kit/update.py": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "67113bcc3d847755f54db379247a9e78132cce0f16539673db296cf7c1c6ef7b",
+      "source": "skills/agent-kit/assets/claude/update.py"
+    },
+    ".claude/agent-kit/usage-guard.sh": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "ca983e8fec262c96b665aedbdf7f71eb8439f0b9be4f13d0ea446be364bd3313",
+      "source": "skills/agent-kit/assets/claude/usage-guard.sh"
+    },
+    ".claude/agent-kit/verify.py": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "18ff73e077e2955cc87e38eb5f85991f8dea6784b9a74d033544e00e8b78a431",
+      "source": "skills/agent-kit/assets/claude/verify.py"
+    },
+    ".claude/agent-kit/welcome.sh": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "a336ce45e6ed29e786c80c1bae6102dca08e9a795cbc8b280e85b5b5e423dd9b",
+      "source": "skills/agent-kit/assets/claude/welcome.sh"
+    },
+    ".claude/agents/ci-watcher.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "8018722816de619a90e8e08175e9e56f8e125323784e87d8fa2c20c0bc13e126",
+      "source": "agents/ci-watcher.md"
+    },
+    ".claude/agents/fixer-lite.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "802600462ec368baa492415eca669006832418c32f0fc5c96a2680d0c685e68e",
+      "source": "agents/fixer-lite.md"
+    },
+    ".claude/output-styles/caveman.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "a8a36cf7c626543581b12af02c4d58fcf150984243ab2a6236ab54764b1ccec7",
+      "source": "output-styles/caveman.md"
+    },
+    ".claude/settings.json": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "803c1441d982e016b5d6d8832bb01e2c5aaf1b6568d0e81b594598b1383475c1",
+      "source": null
+    },
+    ".claude/skills/baton-pass/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "09fc164ab475e966e56c2833902411af5570e72d916cc84aa3944b36880059af",
+      "source": "skills/baton-pass/SKILL.md"
+    },
+    ".claude/skills/caveman/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "7d4e88563cda74a76158e21a48fa1ea275439e02eb3d36093b61ee4ffd84bd03",
+      "source": "skills/caveman/SKILL.md"
+    },
+    ".claude/skills/ci-monitor/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "648a4b858dc48dc67bcc7ae9fc9e5da45dbf96e6ed03c28851916ff01f3153af",
+      "source": "skills/ci-monitor/SKILL.md"
+    },
+    ".claude/skills/code-review-and-quality/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/code-review-and-quality/LICENSE.txt"
+    },
+    ".claude/skills/code-review-and-quality/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "a35534b31415b19cf7211319e90e55940d96319674dc8c4f6745f9df79197083",
+      "source": "skills/code-review-and-quality/SKILL.md"
+    },
+    ".claude/skills/code-review-and-quality/references/performance-checklist.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "eb28c78ef8c9f3371a87b4edefe9ac4139143ee08f58dd2f5a8db0e71bdf4d87",
+      "source": "skills/code-review-and-quality/references/performance-checklist.md"
+    },
+    ".claude/skills/code-review-and-quality/references/security-checklist.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "f5cbcd7f6b0c180566a8b09a4040d5ddf305fbf6cf4326e57253d2b81a35ae71",
+      "source": "skills/code-review-and-quality/references/security-checklist.md"
+    },
+    ".claude/skills/code-simplification/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/code-simplification/LICENSE.txt"
+    },
+    ".claude/skills/code-simplification/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "7c4aecd74c916edb376e90306998915d75dabe107a0997cf2877da4d175d0d2b",
+      "source": "skills/code-simplification/SKILL.md"
+    },
+    ".claude/skills/data-privacy/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "76223b7d58964e820b911706bd88e49938f29cc91caabf8ab0d3a0b762fbd766",
+      "source": "skills/data-privacy/SKILL.md"
+    },
+    ".claude/skills/e2e-flow/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "7b790dcc821166865aa2d4b0e9095af99ef4577002d40e1fa1d29701ea2d57bf",
+      "source": "skills/e2e-flow/SKILL.md"
+    },
+    ".claude/skills/e2e-flow/maestro.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "bad016e72c3ccbd6f74682146837c8a283495476f518280e6ad1d26d5dfc9064",
+      "source": "skills/e2e-flow/maestro.md"
+    },
+    ".claude/skills/fundamentals-audit/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "b20caadcb5ea7e5e8f2fe3fbe144149088aa5143a0cfa8818a338da05666d66c",
+      "source": "skills/fundamentals-audit/SKILL.md"
+    },
+    ".claude/skills/git-workflow-and-versioning/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/git-workflow-and-versioning/LICENSE.txt"
+    },
+    ".claude/skills/git-workflow-and-versioning/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "5d7da44a6dae62dbbea396e9d8739820d6c36c962c657d12efaa693ad35fab3e",
+      "source": "skills/git-workflow-and-versioning/SKILL.md"
+    },
+    ".claude/skills/guide-for-beginners/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "ff23213432c1b3e41b83c193b1fa21d61e882f3d1ff3eda914ade04ab0d0916e",
+      "source": "skills/guide-for-beginners/SKILL.md"
+    },
+    ".claude/skills/handoff/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "3c66c0bdb6c5ae5f5c93f9dfa08a73c6b3c43c3397ade5e736d850f17b52faa2",
+      "source": "skills/handoff/SKILL.md"
+    },
+    ".claude/skills/identity-session/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "dd28fd50a1bba8660ce49e272c1d13fa37395533f6a55fac8d2d1ea0e915041c",
+      "source": "skills/identity-session/SKILL.md"
+    },
+    ".claude/skills/incremental-implementation/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/incremental-implementation/LICENSE.txt"
+    },
+    ".claude/skills/incremental-implementation/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "847083fc9772c3e85bf23896f5e24afd19e464e47794d80dc96e0c75cef617c4",
+      "source": "skills/incremental-implementation/SKILL.md"
+    },
+    ".claude/skills/incremental-implementation/references/definition-of-done.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      "source": "skills/incremental-implementation/references/definition-of-done.md"
+    },
+    ".claude/skills/intent-compiler/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "7b8a5923bcf9e765039caa6deb21a18490425a2d166b6c128d563da272ea1775",
+      "source": "skills/intent-compiler/SKILL.md"
+    },
+    ".claude/skills/intent-compiler/rubric.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "b47f9fa42f82ec44b272d9f258af7fc6f8c195d03bfc15ac9dc6421494e20dba",
+      "source": "skills/intent-compiler/rubric.md"
+    },
+    ".claude/skills/media-investigation/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "7d399032d59c2d7794b8ec7f59e5e1d4432317f1909ce8be036f2c524f3f6792",
+      "source": "skills/media-investigation/SKILL.md"
+    },
+    ".claude/skills/media-investigation/scripts/frames.py": {
+      "mode": "100755",
+      "project_override": false,
+      "sha256": "ffc37301d08d6bbe656b3c5bdbe3831ea92a0635572d3e83b5b42f77a634f4f2",
+      "source": "skills/media-investigation/scripts/frames.py"
+    },
+    ".claude/skills/native-ui-qa/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "761940fe4a282d66aa8fd56be2921777191b1f4da107299be6538a903c9dd53e",
+      "source": "skills/native-ui-qa/SKILL.md"
+    },
+    ".claude/skills/performance-core/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "1262ce267dc15d2ce0e03ce014cae84ebbe1a05f26ca0818cb7042f3ad6a46e0",
+      "source": "skills/performance-core/SKILL.md"
+    },
+    ".claude/skills/performance-core/thresholds.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "b876fe44bbbcb3238e05a52dd68b2476dd04d1d54638e86c9391fffaf25db76c",
+      "source": "skills/performance-core/thresholds.md"
+    },
+    ".claude/skills/planning-and-task-breakdown/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/planning-and-task-breakdown/LICENSE.txt"
+    },
+    ".claude/skills/planning-and-task-breakdown/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "a61b4f4579baca14cc6efdbc9d80dc34dfc0ae2c2b4f4d6810a51ee875dcc6b9",
+      "source": "skills/planning-and-task-breakdown/SKILL.md"
+    },
+    ".claude/skills/planning-and-task-breakdown/references/definition-of-done.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      "source": "skills/planning-and-task-breakdown/references/definition-of-done.md"
+    },
+    ".claude/skills/platform-security/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "621c860c2101ed7ace17c668091433ad83cbc638772d811111dfdf6f943bf7ee",
+      "source": "skills/platform-security/SKILL.md"
+    },
+    ".claude/skills/platform-security/desktop-webruntime.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "48e8254e7bbf2b9bb72c8541e2daae45ef539677c93533d84e3aa4f8ae0d9d81",
+      "source": "skills/platform-security/desktop-webruntime.md"
+    },
+    ".claude/skills/platform-security/hybrid-webview.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "97a129e14451a29d80b1d8ea68be92de1fc47d6ed12ce39114f01851eaf9c03d",
+      "source": "skills/platform-security/hybrid-webview.md"
+    },
+    ".claude/skills/platform-security/native-mobile.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "acf6f1c4df1caf47f463e692660ce06736417150c54ce16bcfaba120ab41b6b8",
+      "source": "skills/platform-security/native-mobile.md"
+    },
+    ".claude/skills/platform-security/web.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "4e6584aca1c07500d1471f64a746125f9f7b60d98921ca25bb595f926e8fd6c5",
+      "source": "skills/platform-security/web.md"
+    },
+    ".claude/skills/pr-quality/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6cbd745346385b335fab8444caddfac4fc8946295a9f4b12e62eae9f4c12fae8",
+      "source": "skills/pr-quality/SKILL.md"
+    },
+    ".claude/skills/security-core/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "67b86e1f4105b0132b742ca9088256fe163b672e1ddb4f92ec47be8f3fdd2429",
+      "source": "skills/security-core/SKILL.md"
+    },
+    ".claude/skills/security-core/lifecycle.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "d0e2e1770093330c03636a223b65e2094ce39cc1ff7334db0d9ef78b61a0f5ef",
+      "source": "skills/security-core/lifecycle.md"
+    },
+    ".claude/skills/security-core/reference.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "747e635c6441a422b42811aa68bb6002e23845c786a5f97e570093438c35a4fc",
+      "source": "skills/security-core/reference.md"
+    },
+    ".claude/skills/self-heal/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0275bb310120f2cb80b2434686f444b105b001b57100fa72e3bd028be033addc",
+      "source": "skills/self-heal/SKILL.md"
+    },
+    ".claude/skills/self-heal/playbook.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "2d03a65ed6d492bc84ec3a8d7ef3bf826861ba8343d41c736a1bb6881c94bc4e",
+      "source": "skills/self-heal/playbook.md"
+    },
+    ".claude/skills/session-guide/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0141f3a8f72b4e66286f627c50552f8dc94682796da7c3a1fa732fb9601a9146",
+      "source": "skills/session-guide/SKILL.md"
+    },
+    ".claude/skills/session-preflight/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "86f460e976535f310f2729fbb42c942dc19df8c02be457f71bca0cb447972782",
+      "source": "skills/session-preflight/SKILL.md"
+    },
+    ".claude/skills/spec-driven-development/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/spec-driven-development/LICENSE.txt"
+    },
+    ".claude/skills/spec-driven-development/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "c45883975376d9fcc15ec622b0cd39a95c9ecf11ab72f10a3a2e87d4d3e55926",
+      "source": "skills/spec-driven-development/SKILL.md"
+    },
+    ".claude/skills/supply-chain/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "f7357743e587ca1cf3f7582fa32513c7d24989492c15198bacd00c3d706f83bd",
+      "source": "skills/supply-chain/SKILL.md"
+    },
+    ".claude/skills/systematic-debug/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "a7dd9a6b196adb9bb8cd158a71824d7978dafcc729b4754465c5eabb6dd43f20",
+      "source": "skills/systematic-debug/SKILL.md"
+    },
+    ".claude/skills/test-driven-development/LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "source": "skills/test-driven-development/LICENSE.txt"
+    },
+    ".claude/skills/test-driven-development/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0d744b4ecf401addaf6bc63e30c2b32d55cf64ff8f564805b8c71e8b2f9f1211",
+      "source": "skills/test-driven-development/SKILL.md"
+    },
+    ".claude/skills/test-driven-development/references/testing-patterns.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "8607fda9150f639eae3097d322399e08c5978cce56fe3a3c6291553cb89edf88",
+      "source": "skills/test-driven-development/references/testing-patterns.md"
+    },
+    ".claude/skills/triage/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "edd4793961f7ac34343436d2b0ab3944dfd8ad486a786c91086334580e777650",
+      "source": "skills/triage/SKILL.md"
+    },
+    ".claude/skills/ux-check/SKILL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "659222529aa1338e1a1f932a0a43fc2a98e8802582d9010193180f08f268850c",
+      "source": "skills/ux-check/SKILL.md"
+    },
+    "AGENTS.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "6cb3e61a68815008b063446aa01ec0ea5ef13f92e9d57a97ac01b7af25653ae1",
+      "source": null
+    },
+    "CLAUDE.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "e814fc12d030eff7aa805f5758650ff20d3a6a90f3405845642c7db2d4da8d96",
+      "source": "skills/agent-kit/templates/CLAUDE.md"
+    },
+    "docs/agents/AGENTS-BEFORE-M1-T03.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "a1d6c83c6dda9588bf7ae5320ee9e285f02ae003180c437f9252a7b143ddda5f",
+      "source": null
+    },
+    "docs/agents/GGOT-RULES.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "886ff892203d1068c2b226ee91a8eba81415e2e6ae9babfd3ddb5b819e45a9e2",
+      "source": null
+    },
+    "docs/agents/OWNER_DECISIONS.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "e7315ecce29448fda06843af1839d961f08da713a3ca25c4e19dd14c5584126f",
+      "source": "skills/agent-kit/templates/OWNER_DECISIONS.md"
+    },
+    "docs/agents/licenses/agent-kit-LICENSE.txt": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "75a171545431065872aff744db85559cea6f3dc6d3b033298919b943269aa17e",
+      "source": "LICENSE"
+    },
+    "docs/agents/licenses/agent-kit-THIRD-PARTY-NOTICES.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "79898a145647ab675a7db25f80448677e3501230292c726a66eed647cc4b9496",
+      "source": "THIRD_PARTY_NOTICES.md"
+    },
+    "docs/agents/standard/00-MAP.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "e2cbc95dd5d13e0126d9911db5d7b6112952f8f919ac62fc1ff2398a9092e931",
+      "source": "skills/agent-kit/standard/00-MAP.md"
+    },
+    "docs/agents/standard/CANARY.md": {
+      "mode": "100644",
+      "project_override": true,
+      "sha256": "2a0656bf77bd84b942c5554f75657ebef8c243d8216f4fd3d73a871fb94b19d7",
+      "source": "skills/agent-kit/standard/CANARY.md"
+    },
+    "docs/agents/standard/CHANGELOG-GUIDE.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "40e374f3a07a75022a0f4ee05b3a353bf95fb46a67f61adf2faa327407087da1",
+      "source": "skills/agent-kit/standard/CHANGELOG-GUIDE.md"
+    },
+    "docs/agents/standard/CONTEXT-BUDGET.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0b8fb69ec315114df00be3e0389d71efbafc68f14ed2e3b7c862249198b08dce",
+      "source": "skills/agent-kit/standard/CONTEXT-BUDGET.md"
+    },
+    "docs/agents/standard/CONVERSATION.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "92cc3333677dc202bd096582d4c6b1d08d12a0f1eb42a110d5781a66871cad7a",
+      "source": "skills/agent-kit/standard/CONVERSATION.md"
+    },
+    "docs/agents/standard/DONE.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "8dcbc77ef9737e08bee529bf359a6d38562644c614c2afd5721b8f300a4976cb",
+      "source": "skills/agent-kit/standard/DONE.md"
+    },
+    "docs/agents/standard/HANDOFF-TEMPLATE.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "321a0aec4172073c8fc0fd9fd468954f07ed6061cdb4fdb230841e41bb0e0f1e",
+      "source": "skills/agent-kit/standard/HANDOFF-TEMPLATE.md"
+    },
+    "docs/agents/standard/MODES.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "52ed890722f730be7612dbe9341bda41d599a3cb9d6b5da5693ea2bb84f10843",
+      "source": "skills/agent-kit/standard/MODES.md"
+    },
+    "docs/agents/standard/NO-HOOKS.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "deefb27716afc9bd1701c01fffef3d905949bf1db6d321b08e37f8e6b509d9fb",
+      "source": "skills/agent-kit/standard/NO-HOOKS.md"
+    },
+    "docs/agents/standard/ONBOARDING.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "acee1d5fa8c1daefc3524720677f11a46d6e8406d2dde1abf427b5e6c32bb7f7",
+      "source": "skills/agent-kit/standard/ONBOARDING.md"
+    },
+    "docs/agents/standard/ORCHESTRATION.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "0c840ecb5700c32b425e61399f9c631994dd1f9e985547383520378060975f8c",
+      "source": "skills/agent-kit/standard/ORCHESTRATION.md"
+    },
+    "docs/agents/standard/OWNER-DECISIONS-TEMPLATE.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "89164333886e63544fdfc016eda49637f3cdad8fb29438e8f5fb6c54422ae324",
+      "source": "skills/agent-kit/standard/OWNER-DECISIONS-TEMPLATE.md"
+    },
+    "docs/agents/standard/QUALITY-GATES.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "cbfc853b24e3ae8cd75c1981d8f17e2e6c1c8f08d97b4ce169c1cb079db79daf",
+      "source": "skills/agent-kit/standard/QUALITY-GATES.md"
+    },
+    "docs/agents/standard/REWORK-LEDGER.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "e8f8dc23a2a7563bd21dcb1abc70e61039afe4794cf28e2c858d2aadc30799a1",
+      "source": "skills/agent-kit/standard/REWORK-LEDGER.md"
+    },
+    "docs/agents/standard/SAFEGUARDS.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "4e6eb1a83f1639bf515e7227ed381c755e2008fdf80bc7c1cfcd650a77f2a703",
+      "source": "skills/agent-kit/standard/SAFEGUARDS.md"
+    },
+    "docs/agents/standard/SECURITY-PERFORMANCE.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "ee340107de4c53119d9c212d52f28e223337ac8f00504c71e73686e54c27f4c7",
+      "source": "skills/agent-kit/standard/SECURITY-PERFORMANCE.md"
+    },
+    "docs/agents/standard/TASK-CONTRACT.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "6270a62b7353c94d2e2abd32c2e01f84ac8ec770aaade5da6144daf0b9db8250",
+      "source": "skills/agent-kit/standard/TASK-CONTRACT.md"
+    },
+    "docs/agents/standard/THREAT-MODEL.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "3155100a1848755339e112241f338080b750c9c0d9a29d14e5a446f19b041f05",
+      "source": "skills/agent-kit/standard/THREAT-MODEL.md"
+    },
+    "docs/agents/standard/TRACK.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "09a6e9ca0281f31670fa20863c25b2e7be18cb83123e98373699ee7bf9ad6250",
+      "source": "skills/agent-kit/standard/TRACK.md"
+    },
+    "docs/agents/standard/WORKFLOW.md": {
+      "mode": "100644",
+      "project_override": false,
+      "sha256": "9c996d3a89c3212b8b8749dbee07f83fecde6cc6a9903b5aed6edf24acf8d21d",
+      "source": "skills/agent-kit/standard/WORKFLOW.md"
+    }
+  },
+  "generated_file_count": 108,
+  "generation_exit_code": 0,
+  "hook_targets": [
+    "action-guard.sh",
+    "intent-brief.sh",
+    "pr-gate.sh",
+    "precompact.sh",
+    "session-context.sh",
+    "track-gate.sh",
+    "usage-guard.sh"
+  ],
+  "hooks_executed": false,
+  "independent_review": "BLOCKED",
+  "kit_sha": "3e87fc724d22cf3d01d57b0852778c49f444950b",
+  "link_changes": [],
+  "manifest": {
+    "files": {
+      ".claude/agent-kit/action-guard.sh": "32cf3adaccccee0177f0807630a27648376525344d11b4bff58f3fbb7e663b74",
+      ".claude/agent-kit/ci_watch.py": "d079cda55c5f9be4d1fc0d362c51823f12783a471ecc04e8efb148c40d9850bb",
+      ".claude/agent-kit/ctx.py": "4cc45ca298f4db75cc72ae4c22293f38c4b581bac646f4d5575022974ddfca2a",
+      ".claude/agent-kit/e2e_preflight.py": "0a1ee586234ec68e945c5f6841b2d67d436a29ec57e23082d1655955e165ea48",
+      ".claude/agent-kit/handoff-paths": "f1099df32b98d40ad9b2be54ed9c90515ca9ea53462d74afe5807aeee2df5d5f",
+      ".claude/agent-kit/hotspots.py": "75ba0234d74234004185dea3f71dd1198a6956a5589ed7f7e2ddda18af09242a",
+      ".claude/agent-kit/i18n_parity.py": "517432cbb9aa20f9dda85383e8b1443897c51150010741f915558727b7f32a53",
+      ".claude/agent-kit/intent-brief.sh": "e33bb67903f23537b5945c748705040f8a97df961c5ff4593c536bc85b970bee",
+      ".claude/agent-kit/lib.sh": "6b8707796de2d35c49f313571364e6fa029c95b60a499b8b24dec013f2cf6bb5",
+      ".claude/agent-kit/metrics.py": "28d55c20fe490c0a872c2991725adc6fc221f5323877e2327716d14b4bbb5c4e",
+      ".claude/agent-kit/pin.json": "90c165fbc0fd7393a23781b9eb413b0f87f7d0745cb319b4b858bf10c817beb3",
+      ".claude/agent-kit/pr-gate.sh": "e81fdd45227c4ef57607b06eab53d33321acc52b69a7f7d83138db8c64ccef0e",
+      ".claude/agent-kit/precompact.sh": "d972b966dac363c9b4933b8d502b9eaa02e783bbc666d8493499367ccfdf6528",
+      ".claude/agent-kit/profile": "161bd156bb16ca3083a08787e3a1aec94ae8418afb99b662a3c3c6c47811f324",
+      ".claude/agent-kit/repo_state.py": "6eca1623569ad7d8f3d059c6b234bc444d7a47b6dbf97508073570398393be83",
+      ".claude/agent-kit/session-context.sh": "49d65f52295ffb3aa9dbdd117bdf1e2d080adf720cc3b4f15999652e344849c4",
+      ".claude/agent-kit/statusline.sh": "e489589d134f3f7edd0a0944c34a14cf8a9d85e6fa1763a0edd1f4104fa29168",
+      ".claude/agent-kit/track-gate.sh": "412bc2bd8aafdbe144d60f02931a82e5d6b69f13eeff783874a823db3c8f39eb",
+      ".claude/agent-kit/track_gate.py": "d4fc26affc18cc3b86ee01c24ef5fa236bf584a31c3fdba850cfbe2b4f823b33",
+      ".claude/agent-kit/update.py": "67113bcc3d847755f54db379247a9e78132cce0f16539673db296cf7c1c6ef7b",
+      ".claude/agent-kit/usage-guard.sh": "ca983e8fec262c96b665aedbdf7f71eb8439f0b9be4f13d0ea446be364bd3313",
+      ".claude/agent-kit/verify.py": "18ff73e077e2955cc87e38eb5f85991f8dea6784b9a74d033544e00e8b78a431",
+      ".claude/agent-kit/welcome.sh": "a336ce45e6ed29e786c80c1bae6102dca08e9a795cbc8b280e85b5b5e423dd9b",
+      ".claude/agents/ci-watcher.md": "8018722816de619a90e8e08175e9e56f8e125323784e87d8fa2c20c0bc13e126",
+      ".claude/agents/fixer-lite.md": "802600462ec368baa492415eca669006832418c32f0fc5c96a2680d0c685e68e",
+      ".claude/output-styles/caveman.md": "a8a36cf7c626543581b12af02c4d58fcf150984243ab2a6236ab54764b1ccec7",
+      ".claude/settings.json": "803c1441d982e016b5d6d8832bb01e2c5aaf1b6568d0e81b594598b1383475c1",
+      ".claude/skills/baton-pass/SKILL.md": "09fc164ab475e966e56c2833902411af5570e72d916cc84aa3944b36880059af",
+      ".claude/skills/caveman/SKILL.md": "7d4e88563cda74a76158e21a48fa1ea275439e02eb3d36093b61ee4ffd84bd03",
+      ".claude/skills/ci-monitor/SKILL.md": "648a4b858dc48dc67bcc7ae9fc9e5da45dbf96e6ed03c28851916ff01f3153af",
+      ".claude/skills/code-review-and-quality/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/code-review-and-quality/SKILL.md": "a35534b31415b19cf7211319e90e55940d96319674dc8c4f6745f9df79197083",
+      ".claude/skills/code-review-and-quality/references/performance-checklist.md": "eb28c78ef8c9f3371a87b4edefe9ac4139143ee08f58dd2f5a8db0e71bdf4d87",
+      ".claude/skills/code-review-and-quality/references/security-checklist.md": "f5cbcd7f6b0c180566a8b09a4040d5ddf305fbf6cf4326e57253d2b81a35ae71",
+      ".claude/skills/code-simplification/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/code-simplification/SKILL.md": "7c4aecd74c916edb376e90306998915d75dabe107a0997cf2877da4d175d0d2b",
+      ".claude/skills/data-privacy/SKILL.md": "76223b7d58964e820b911706bd88e49938f29cc91caabf8ab0d3a0b762fbd766",
+      ".claude/skills/e2e-flow/SKILL.md": "7b790dcc821166865aa2d4b0e9095af99ef4577002d40e1fa1d29701ea2d57bf",
+      ".claude/skills/e2e-flow/maestro.md": "bad016e72c3ccbd6f74682146837c8a283495476f518280e6ad1d26d5dfc9064",
+      ".claude/skills/fundamentals-audit/SKILL.md": "b20caadcb5ea7e5e8f2fe3fbe144149088aa5143a0cfa8818a338da05666d66c",
+      ".claude/skills/git-workflow-and-versioning/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/git-workflow-and-versioning/SKILL.md": "5d7da44a6dae62dbbea396e9d8739820d6c36c962c657d12efaa693ad35fab3e",
+      ".claude/skills/guide-for-beginners/SKILL.md": "ff23213432c1b3e41b83c193b1fa21d61e882f3d1ff3eda914ade04ab0d0916e",
+      ".claude/skills/handoff/SKILL.md": "3c66c0bdb6c5ae5f5c93f9dfa08a73c6b3c43c3397ade5e736d850f17b52faa2",
+      ".claude/skills/identity-session/SKILL.md": "dd28fd50a1bba8660ce49e272c1d13fa37395533f6a55fac8d2d1ea0e915041c",
+      ".claude/skills/incremental-implementation/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/incremental-implementation/SKILL.md": "847083fc9772c3e85bf23896f5e24afd19e464e47794d80dc96e0c75cef617c4",
+      ".claude/skills/incremental-implementation/references/definition-of-done.md": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      ".claude/skills/intent-compiler/SKILL.md": "7b8a5923bcf9e765039caa6deb21a18490425a2d166b6c128d563da272ea1775",
+      ".claude/skills/intent-compiler/rubric.md": "b47f9fa42f82ec44b272d9f258af7fc6f8c195d03bfc15ac9dc6421494e20dba",
+      ".claude/skills/media-investigation/SKILL.md": "7d399032d59c2d7794b8ec7f59e5e1d4432317f1909ce8be036f2c524f3f6792",
+      ".claude/skills/media-investigation/scripts/frames.py": "ffc37301d08d6bbe656b3c5bdbe3831ea92a0635572d3e83b5b42f77a634f4f2",
+      ".claude/skills/native-ui-qa/SKILL.md": "761940fe4a282d66aa8fd56be2921777191b1f4da107299be6538a903c9dd53e",
+      ".claude/skills/performance-core/SKILL.md": "1262ce267dc15d2ce0e03ce014cae84ebbe1a05f26ca0818cb7042f3ad6a46e0",
+      ".claude/skills/performance-core/thresholds.md": "b876fe44bbbcb3238e05a52dd68b2476dd04d1d54638e86c9391fffaf25db76c",
+      ".claude/skills/planning-and-task-breakdown/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/planning-and-task-breakdown/SKILL.md": "a61b4f4579baca14cc6efdbc9d80dc34dfc0ae2c2b4f4d6810a51ee875dcc6b9",
+      ".claude/skills/planning-and-task-breakdown/references/definition-of-done.md": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      ".claude/skills/platform-security/SKILL.md": "621c860c2101ed7ace17c668091433ad83cbc638772d811111dfdf6f943bf7ee",
+      ".claude/skills/platform-security/desktop-webruntime.md": "48e8254e7bbf2b9bb72c8541e2daae45ef539677c93533d84e3aa4f8ae0d9d81",
+      ".claude/skills/platform-security/hybrid-webview.md": "97a129e14451a29d80b1d8ea68be92de1fc47d6ed12ce39114f01851eaf9c03d",
+      ".claude/skills/platform-security/native-mobile.md": "acf6f1c4df1caf47f463e692660ce06736417150c54ce16bcfaba120ab41b6b8",
+      ".claude/skills/platform-security/web.md": "4e6584aca1c07500d1471f64a746125f9f7b60d98921ca25bb595f926e8fd6c5",
+      ".claude/skills/pr-quality/SKILL.md": "6cbd745346385b335fab8444caddfac4fc8946295a9f4b12e62eae9f4c12fae8",
+      ".claude/skills/security-core/SKILL.md": "67b86e1f4105b0132b742ca9088256fe163b672e1ddb4f92ec47be8f3fdd2429",
+      ".claude/skills/security-core/lifecycle.md": "d0e2e1770093330c03636a223b65e2094ce39cc1ff7334db0d9ef78b61a0f5ef",
+      ".claude/skills/security-core/reference.md": "747e635c6441a422b42811aa68bb6002e23845c786a5f97e570093438c35a4fc",
+      ".claude/skills/self-heal/SKILL.md": "0275bb310120f2cb80b2434686f444b105b001b57100fa72e3bd028be033addc",
+      ".claude/skills/self-heal/playbook.md": "2d03a65ed6d492bc84ec3a8d7ef3bf826861ba8343d41c736a1bb6881c94bc4e",
+      ".claude/skills/session-guide/SKILL.md": "0141f3a8f72b4e66286f627c50552f8dc94682796da7c3a1fa732fb9601a9146",
+      ".claude/skills/session-preflight/SKILL.md": "86f460e976535f310f2729fbb42c942dc19df8c02be457f71bca0cb447972782",
+      ".claude/skills/spec-driven-development/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/spec-driven-development/SKILL.md": "c45883975376d9fcc15ec622b0cd39a95c9ecf11ab72f10a3a2e87d4d3e55926",
+      ".claude/skills/supply-chain/SKILL.md": "f7357743e587ca1cf3f7582fa32513c7d24989492c15198bacd00c3d706f83bd",
+      ".claude/skills/systematic-debug/SKILL.md": "a7dd9a6b196adb9bb8cd158a71824d7978dafcc729b4754465c5eabb6dd43f20",
+      ".claude/skills/test-driven-development/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/test-driven-development/SKILL.md": "0d744b4ecf401addaf6bc63e30c2b32d55cf64ff8f564805b8c71e8b2f9f1211",
+      ".claude/skills/test-driven-development/references/testing-patterns.md": "8607fda9150f639eae3097d322399e08c5978cce56fe3a3c6291553cb89edf88",
+      ".claude/skills/triage/SKILL.md": "edd4793961f7ac34343436d2b0ab3944dfd8ad486a786c91086334580e777650",
+      ".claude/skills/ux-check/SKILL.md": "659222529aa1338e1a1f932a0a43fc2a98e8802582d9010193180f08f268850c",
+      "AGENTS.md": "6cb3e61a68815008b063446aa01ec0ea5ef13f92e9d57a97ac01b7af25653ae1",
+      "CLAUDE.md": "e814fc12d030eff7aa805f5758650ff20d3a6a90f3405845642c7db2d4da8d96",
+      "docs/agents/AGENTS-BEFORE-M1-T03.md": "a1d6c83c6dda9588bf7ae5320ee9e285f02ae003180c437f9252a7b143ddda5f",
+      "docs/agents/GGOT-RULES.md": "886ff892203d1068c2b226ee91a8eba81415e2e6ae9babfd3ddb5b819e45a9e2",
+      "docs/agents/OWNER_DECISIONS.md": "e7315ecce29448fda06843af1839d961f08da713a3ca25c4e19dd14c5584126f",
+      "docs/agents/licenses/agent-kit-LICENSE.txt": "75a171545431065872aff744db85559cea6f3dc6d3b033298919b943269aa17e",
+      "docs/agents/licenses/agent-kit-THIRD-PARTY-NOTICES.md": "79898a145647ab675a7db25f80448677e3501230292c726a66eed647cc4b9496",
+      "docs/agents/standard/00-MAP.md": "e2cbc95dd5d13e0126d9911db5d7b6112952f8f919ac62fc1ff2398a9092e931",
+      "docs/agents/standard/CANARY.md": "2a0656bf77bd84b942c5554f75657ebef8c243d8216f4fd3d73a871fb94b19d7",
+      "docs/agents/standard/CHANGELOG-GUIDE.md": "40e374f3a07a75022a0f4ee05b3a353bf95fb46a67f61adf2faa327407087da1",
+      "docs/agents/standard/CONTEXT-BUDGET.md": "0b8fb69ec315114df00be3e0389d71efbafc68f14ed2e3b7c862249198b08dce",
+      "docs/agents/standard/CONVERSATION.md": "92cc3333677dc202bd096582d4c6b1d08d12a0f1eb42a110d5781a66871cad7a",
+      "docs/agents/standard/DONE.md": "8dcbc77ef9737e08bee529bf359a6d38562644c614c2afd5721b8f300a4976cb",
+      "docs/agents/standard/HANDOFF-TEMPLATE.md": "321a0aec4172073c8fc0fd9fd468954f07ed6061cdb4fdb230841e41bb0e0f1e",
+      "docs/agents/standard/MODES.md": "52ed890722f730be7612dbe9341bda41d599a3cb9d6b5da5693ea2bb84f10843",
+      "docs/agents/standard/NO-HOOKS.md": "deefb27716afc9bd1701c01fffef3d905949bf1db6d321b08e37f8e6b509d9fb",
+      "docs/agents/standard/ONBOARDING.md": "acee1d5fa8c1daefc3524720677f11a46d6e8406d2dde1abf427b5e6c32bb7f7",
+      "docs/agents/standard/ORCHESTRATION.md": "0c840ecb5700c32b425e61399f9c631994dd1f9e985547383520378060975f8c",
+      "docs/agents/standard/OWNER-DECISIONS-TEMPLATE.md": "89164333886e63544fdfc016eda49637f3cdad8fb29438e8f5fb6c54422ae324",
+      "docs/agents/standard/QUALITY-GATES.md": "cbfc853b24e3ae8cd75c1981d8f17e2e6c1c8f08d97b4ce169c1cb079db79daf",
+      "docs/agents/standard/REWORK-LEDGER.md": "e8f8dc23a2a7563bd21dcb1abc70e61039afe4794cf28e2c858d2aadc30799a1",
+      "docs/agents/standard/SAFEGUARDS.md": "4e6eb1a83f1639bf515e7227ed381c755e2008fdf80bc7c1cfcd650a77f2a703",
+      "docs/agents/standard/SECURITY-PERFORMANCE.md": "ee340107de4c53119d9c212d52f28e223337ac8f00504c71e73686e54c27f4c7",
+      "docs/agents/standard/TASK-CONTRACT.md": "6270a62b7353c94d2e2abd32c2e01f84ac8ec770aaade5da6144daf0b9db8250",
+      "docs/agents/standard/THREAT-MODEL.md": "3155100a1848755339e112241f338080b750c9c0d9a29d14e5a446f19b041f05",
+      "docs/agents/standard/TRACK.md": "09a6e9ca0281f31670fa20863c25b2e7be18cb83123e98373699ee7bf9ad6250",
+      "docs/agents/standard/WORKFLOW.md": "9c996d3a89c3212b8b8749dbee07f83fecde6cc6a9903b5aed6edf24acf8d21d"
+    },
+    "profile": "standard",
+    "public_ci": false,
+    "source_commit": "3e87fc724d22cf3d01d57b0852778c49f444950b",
+    "upstream_files": {
+      ".claude/agent-kit/action-guard.sh": "32cf3adaccccee0177f0807630a27648376525344d11b4bff58f3fbb7e663b74",
+      ".claude/agent-kit/ci_watch.py": "d079cda55c5f9be4d1fc0d362c51823f12783a471ecc04e8efb148c40d9850bb",
+      ".claude/agent-kit/ctx.py": "4cc45ca298f4db75cc72ae4c22293f38c4b581bac646f4d5575022974ddfca2a",
+      ".claude/agent-kit/e2e_preflight.py": "0a1ee586234ec68e945c5f6841b2d67d436a29ec57e23082d1655955e165ea48",
+      ".claude/agent-kit/hotspots.py": "75ba0234d74234004185dea3f71dd1198a6956a5589ed7f7e2ddda18af09242a",
+      ".claude/agent-kit/i18n_parity.py": "517432cbb9aa20f9dda85383e8b1443897c51150010741f915558727b7f32a53",
+      ".claude/agent-kit/intent-brief.sh": "e33bb67903f23537b5945c748705040f8a97df961c5ff4593c536bc85b970bee",
+      ".claude/agent-kit/lib.sh": "6b8707796de2d35c49f313571364e6fa029c95b60a499b8b24dec013f2cf6bb5",
+      ".claude/agent-kit/metrics.py": "28d55c20fe490c0a872c2991725adc6fc221f5323877e2327716d14b4bbb5c4e",
+      ".claude/agent-kit/pr-gate.sh": "e81fdd45227c4ef57607b06eab53d33321acc52b69a7f7d83138db8c64ccef0e",
+      ".claude/agent-kit/precompact.sh": "d972b966dac363c9b4933b8d502b9eaa02e783bbc666d8493499367ccfdf6528",
+      ".claude/agent-kit/repo_state.py": "6eca1623569ad7d8f3d059c6b234bc444d7a47b6dbf97508073570398393be83",
+      ".claude/agent-kit/session-context.sh": "49d65f52295ffb3aa9dbdd117bdf1e2d080adf720cc3b4f15999652e344849c4",
+      ".claude/agent-kit/statusline.sh": "e489589d134f3f7edd0a0944c34a14cf8a9d85e6fa1763a0edd1f4104fa29168",
+      ".claude/agent-kit/track-gate.sh": "412bc2bd8aafdbe144d60f02931a82e5d6b69f13eeff783874a823db3c8f39eb",
+      ".claude/agent-kit/track_gate.py": "d4fc26affc18cc3b86ee01c24ef5fa236bf584a31c3fdba850cfbe2b4f823b33",
+      ".claude/agent-kit/update.py": "67113bcc3d847755f54db379247a9e78132cce0f16539673db296cf7c1c6ef7b",
+      ".claude/agent-kit/usage-guard.sh": "ca983e8fec262c96b665aedbdf7f71eb8439f0b9be4f13d0ea446be364bd3313",
+      ".claude/agent-kit/verify.py": "18ff73e077e2955cc87e38eb5f85991f8dea6784b9a74d033544e00e8b78a431",
+      ".claude/agent-kit/welcome.sh": "a336ce45e6ed29e786c80c1bae6102dca08e9a795cbc8b280e85b5b5e423dd9b",
+      ".claude/agents/ci-watcher.md": "8018722816de619a90e8e08175e9e56f8e125323784e87d8fa2c20c0bc13e126",
+      ".claude/agents/fixer-lite.md": "802600462ec368baa492415eca669006832418c32f0fc5c96a2680d0c685e68e",
+      ".claude/output-styles/caveman.md": "a8a36cf7c626543581b12af02c4d58fcf150984243ab2a6236ab54764b1ccec7",
+      ".claude/skills/baton-pass/SKILL.md": "09fc164ab475e966e56c2833902411af5570e72d916cc84aa3944b36880059af",
+      ".claude/skills/caveman/SKILL.md": "7d4e88563cda74a76158e21a48fa1ea275439e02eb3d36093b61ee4ffd84bd03",
+      ".claude/skills/ci-monitor/SKILL.md": "648a4b858dc48dc67bcc7ae9fc9e5da45dbf96e6ed03c28851916ff01f3153af",
+      ".claude/skills/code-review-and-quality/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/code-review-and-quality/SKILL.md": "a35534b31415b19cf7211319e90e55940d96319674dc8c4f6745f9df79197083",
+      ".claude/skills/code-review-and-quality/references/performance-checklist.md": "eb28c78ef8c9f3371a87b4edefe9ac4139143ee08f58dd2f5a8db0e71bdf4d87",
+      ".claude/skills/code-review-and-quality/references/security-checklist.md": "f5cbcd7f6b0c180566a8b09a4040d5ddf305fbf6cf4326e57253d2b81a35ae71",
+      ".claude/skills/code-simplification/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/code-simplification/SKILL.md": "7c4aecd74c916edb376e90306998915d75dabe107a0997cf2877da4d175d0d2b",
+      ".claude/skills/data-privacy/SKILL.md": "76223b7d58964e820b911706bd88e49938f29cc91caabf8ab0d3a0b762fbd766",
+      ".claude/skills/e2e-flow/SKILL.md": "7b790dcc821166865aa2d4b0e9095af99ef4577002d40e1fa1d29701ea2d57bf",
+      ".claude/skills/e2e-flow/maestro.md": "bad016e72c3ccbd6f74682146837c8a283495476f518280e6ad1d26d5dfc9064",
+      ".claude/skills/fundamentals-audit/SKILL.md": "b20caadcb5ea7e5e8f2fe3fbe144149088aa5143a0cfa8818a338da05666d66c",
+      ".claude/skills/git-workflow-and-versioning/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/git-workflow-and-versioning/SKILL.md": "5d7da44a6dae62dbbea396e9d8739820d6c36c962c657d12efaa693ad35fab3e",
+      ".claude/skills/guide-for-beginners/SKILL.md": "ff23213432c1b3e41b83c193b1fa21d61e882f3d1ff3eda914ade04ab0d0916e",
+      ".claude/skills/handoff/SKILL.md": "3c66c0bdb6c5ae5f5c93f9dfa08a73c6b3c43c3397ade5e736d850f17b52faa2",
+      ".claude/skills/identity-session/SKILL.md": "dd28fd50a1bba8660ce49e272c1d13fa37395533f6a55fac8d2d1ea0e915041c",
+      ".claude/skills/incremental-implementation/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/incremental-implementation/SKILL.md": "847083fc9772c3e85bf23896f5e24afd19e464e47794d80dc96e0c75cef617c4",
+      ".claude/skills/incremental-implementation/references/definition-of-done.md": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      ".claude/skills/intent-compiler/SKILL.md": "7b8a5923bcf9e765039caa6deb21a18490425a2d166b6c128d563da272ea1775",
+      ".claude/skills/intent-compiler/rubric.md": "b47f9fa42f82ec44b272d9f258af7fc6f8c195d03bfc15ac9dc6421494e20dba",
+      ".claude/skills/media-investigation/SKILL.md": "7d399032d59c2d7794b8ec7f59e5e1d4432317f1909ce8be036f2c524f3f6792",
+      ".claude/skills/media-investigation/scripts/frames.py": "ffc37301d08d6bbe656b3c5bdbe3831ea92a0635572d3e83b5b42f77a634f4f2",
+      ".claude/skills/native-ui-qa/SKILL.md": "761940fe4a282d66aa8fd56be2921777191b1f4da107299be6538a903c9dd53e",
+      ".claude/skills/performance-core/SKILL.md": "1262ce267dc15d2ce0e03ce014cae84ebbe1a05f26ca0818cb7042f3ad6a46e0",
+      ".claude/skills/performance-core/thresholds.md": "b876fe44bbbcb3238e05a52dd68b2476dd04d1d54638e86c9391fffaf25db76c",
+      ".claude/skills/planning-and-task-breakdown/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/planning-and-task-breakdown/SKILL.md": "a61b4f4579baca14cc6efdbc9d80dc34dfc0ae2c2b4f4d6810a51ee875dcc6b9",
+      ".claude/skills/planning-and-task-breakdown/references/definition-of-done.md": "5fa3cbcf33fc5a74d635dd86fc61bfa55de9795170cd1b4730a2f44d55445d38",
+      ".claude/skills/platform-security/SKILL.md": "621c860c2101ed7ace17c668091433ad83cbc638772d811111dfdf6f943bf7ee",
+      ".claude/skills/platform-security/desktop-webruntime.md": "48e8254e7bbf2b9bb72c8541e2daae45ef539677c93533d84e3aa4f8ae0d9d81",
+      ".claude/skills/platform-security/hybrid-webview.md": "97a129e14451a29d80b1d8ea68be92de1fc47d6ed12ce39114f01851eaf9c03d",
+      ".claude/skills/platform-security/native-mobile.md": "acf6f1c4df1caf47f463e692660ce06736417150c54ce16bcfaba120ab41b6b8",
+      ".claude/skills/platform-security/web.md": "4e6584aca1c07500d1471f64a746125f9f7b60d98921ca25bb595f926e8fd6c5",
+      ".claude/skills/pr-quality/SKILL.md": "6cbd745346385b335fab8444caddfac4fc8946295a9f4b12e62eae9f4c12fae8",
+      ".claude/skills/security-core/SKILL.md": "67b86e1f4105b0132b742ca9088256fe163b672e1ddb4f92ec47be8f3fdd2429",
+      ".claude/skills/security-core/lifecycle.md": "d0e2e1770093330c03636a223b65e2094ce39cc1ff7334db0d9ef78b61a0f5ef",
+      ".claude/skills/security-core/reference.md": "747e635c6441a422b42811aa68bb6002e23845c786a5f97e570093438c35a4fc",
+      ".claude/skills/self-heal/SKILL.md": "0275bb310120f2cb80b2434686f444b105b001b57100fa72e3bd028be033addc",
+      ".claude/skills/self-heal/playbook.md": "2d03a65ed6d492bc84ec3a8d7ef3bf826861ba8343d41c736a1bb6881c94bc4e",
+      ".claude/skills/session-guide/SKILL.md": "0141f3a8f72b4e66286f627c50552f8dc94682796da7c3a1fa732fb9601a9146",
+      ".claude/skills/session-preflight/SKILL.md": "86f460e976535f310f2729fbb42c942dc19df8c02be457f71bca0cb447972782",
+      ".claude/skills/spec-driven-development/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/spec-driven-development/SKILL.md": "c45883975376d9fcc15ec622b0cd39a95c9ecf11ab72f10a3a2e87d4d3e55926",
+      ".claude/skills/supply-chain/SKILL.md": "f7357743e587ca1cf3f7582fa32513c7d24989492c15198bacd00c3d706f83bd",
+      ".claude/skills/systematic-debug/SKILL.md": "a7dd9a6b196adb9bb8cd158a71824d7978dafcc729b4754465c5eabb6dd43f20",
+      ".claude/skills/test-driven-development/LICENSE.txt": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      ".claude/skills/test-driven-development/SKILL.md": "0d744b4ecf401addaf6bc63e30c2b32d55cf64ff8f564805b8c71e8b2f9f1211",
+      ".claude/skills/test-driven-development/references/testing-patterns.md": "8607fda9150f639eae3097d322399e08c5978cce56fe3a3c6291553cb89edf88",
+      ".claude/skills/triage/SKILL.md": "edd4793961f7ac34343436d2b0ab3944dfd8ad486a786c91086334580e777650",
+      ".claude/skills/ux-check/SKILL.md": "659222529aa1338e1a1f932a0a43fc2a98e8802582d9010193180f08f268850c",
+      "CLAUDE.md": "1d022f93cd009e3e717c513b9f36bb7cd9ecde77314751652f5ccc5772fed2bd",
+      "docs/agents/OWNER_DECISIONS.md": "eafd768057832c9a005e3f646402e0ab6784e5f24f1e4cdb87ad982170dc8d77",
+      "docs/agents/standard/00-MAP.md": "e2cbc95dd5d13e0126d9911db5d7b6112952f8f919ac62fc1ff2398a9092e931",
+      "docs/agents/standard/CANARY.md": "e0f4593cbd19987d2ed12b7c60fec67892b6a6c8b5d37089ee594a173a63fc94",
+      "docs/agents/standard/CHANGELOG-GUIDE.md": "40e374f3a07a75022a0f4ee05b3a353bf95fb46a67f61adf2faa327407087da1",
+      "docs/agents/standard/CONTEXT-BUDGET.md": "0b8fb69ec315114df00be3e0389d71efbafc68f14ed2e3b7c862249198b08dce",
+      "docs/agents/standard/CONVERSATION.md": "92cc3333677dc202bd096582d4c6b1d08d12a0f1eb42a110d5781a66871cad7a",
+      "docs/agents/standard/DONE.md": "8dcbc77ef9737e08bee529bf359a6d38562644c614c2afd5721b8f300a4976cb",
+      "docs/agents/standard/HANDOFF-TEMPLATE.md": "321a0aec4172073c8fc0fd9fd468954f07ed6061cdb4fdb230841e41bb0e0f1e",
+      "docs/agents/standard/MODES.md": "52ed890722f730be7612dbe9341bda41d599a3cb9d6b5da5693ea2bb84f10843",
+      "docs/agents/standard/NO-HOOKS.md": "deefb27716afc9bd1701c01fffef3d905949bf1db6d321b08e37f8e6b509d9fb",
+      "docs/agents/standard/ONBOARDING.md": "acee1d5fa8c1daefc3524720677f11a46d6e8406d2dde1abf427b5e6c32bb7f7",
+      "docs/agents/standard/ORCHESTRATION.md": "0c840ecb5700c32b425e61399f9c631994dd1f9e985547383520378060975f8c",
+      "docs/agents/standard/OWNER-DECISIONS-TEMPLATE.md": "89164333886e63544fdfc016eda49637f3cdad8fb29438e8f5fb6c54422ae324",
+      "docs/agents/standard/QUALITY-GATES.md": "cbfc853b24e3ae8cd75c1981d8f17e2e6c1c8f08d97b4ce169c1cb079db79daf",
+      "docs/agents/standard/REWORK-LEDGER.md": "e8f8dc23a2a7563bd21dcb1abc70e61039afe4794cf28e2c858d2aadc30799a1",
+      "docs/agents/standard/SAFEGUARDS.md": "4e6eb1a83f1639bf515e7227ed381c755e2008fdf80bc7c1cfcd650a77f2a703",
+      "docs/agents/standard/SECURITY-PERFORMANCE.md": "ee340107de4c53119d9c212d52f28e223337ac8f00504c71e73686e54c27f4c7",
+      "docs/agents/standard/TASK-CONTRACT.md": "6270a62b7353c94d2e2abd32c2e01f84ac8ec770aaade5da6144daf0b9db8250",
+      "docs/agents/standard/THREAT-MODEL.md": "3155100a1848755339e112241f338080b750c9c0d9a29d14e5a446f19b041f05",
+      "docs/agents/standard/TRACK.md": "09a6e9ca0281f31670fa20863c25b2e7be18cb83123e98373699ee7bf9ad6250",
+      "docs/agents/standard/WORKFLOW.md": "9c996d3a89c3212b8b8749dbee07f83fecde6cc6a9903b5aed6edf24acf8d21d"
+    },
+    "version": "1.15.0"
+  },
+  "owner_computer_used": false,
+  "pinned_verifier_exit_code": 0,
+  "profile": "standard",
+  "public_ci": false,
+  "python_ast_files": [
+    ".claude/agent-kit/ci_watch.py",
+    ".claude/agent-kit/ctx.py",
+    ".claude/agent-kit/e2e_preflight.py",
+    ".claude/agent-kit/hotspots.py",
+    ".claude/agent-kit/i18n_parity.py",
+    ".claude/agent-kit/metrics.py",
+    ".claude/agent-kit/repo_state.py",
+    ".claude/agent-kit/track_gate.py",
+    ".claude/agent-kit/update.py",
+    ".claude/agent-kit/verify.py",
+    ".claude/skills/media-investigation/scripts/frames.py"
+  ],
+  "required_qa_skills_present": true,
+  "run_id": "48971898253",
+  "runtime_hook_validation": "NOT RUN",
+  "settings": {
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "autoCompactWindow": 200000,
+    "env": {
+      "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+    },
+    "hooks": {
+      "PreCompact": [
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/precompact.sh",
+              "type": "command"
+            }
+          ],
+          "matcher": "auto"
+        },
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/precompact.sh",
+              "type": "command"
+            }
+          ],
+          "matcher": "manual"
+        }
+      ],
+      "PreToolUse": [
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/action-guard.sh",
+              "type": "command"
+            }
+          ],
+          "matcher": "Bash"
+        },
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/pr-gate.sh",
+              "type": "command"
+            }
+          ],
+          "matcher": "Bash|mcp__.*github.*__(create|update)_pull_request"
+        }
+      ],
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/session-context.sh startup",
+              "type": "command"
+            }
+          ],
+          "matcher": "startup"
+        },
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/session-context.sh resume",
+              "type": "command"
+            }
+          ],
+          "matcher": "resume"
+        },
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/session-context.sh compact",
+              "type": "command"
+            }
+          ],
+          "matcher": "compact"
+        },
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/session-context.sh clear",
+              "type": "command"
+            }
+          ],
+          "matcher": "clear"
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/track-gate.sh",
+              "type": "command"
+            }
+          ]
+        }
+      ],
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/intent-brief.sh",
+              "type": "command"
+            },
+            {
+              "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/agent-kit/usage-guard.sh",
+              "type": "command"
+            }
+          ]
+        }
+      ]
+    },
+    "outputStyle": "caveman",
+    "statusLine": {
+      "command": "bash \"${CLAUDE_PROJECT_DIR:-.}\"/.claude/agent-kit/statusline.sh",
+      "type": "command"
+    }
+  },
+  "source_sha": "ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4",
+  "unique_hook_registrations": 11,
+  "workflow_source_sha": "a8d8804bb1e76b59c5e959221c19228eb3e38b32b1e5a0604b1b079c04873463",
+  "provenance": {
+    "run_url": "https://github.com/lucasouzadev/GGOT/actions/runs/48971898253",
+    "job_id": 150624379558,
+    "logs_read_via": "GitHub MCP",
+    "source_workflow_commit": "a8d8804bb1e76b59c5e959221c19228eb3e38b32b1e5a0604b1b079c04873463"
+  },
+  "history": [
+    {
+      "run": 48971630390,
+      "result": "generation success, 10 hook registrations; review identified missing manual PreCompact event due to installer merge by basename"
+    },
+    {
+      "run": 48971898253,
+      "result": "generation success, canonical settings preserve 11 registrations including distinct auto/manual PreCompact"
+    }
+  ]
+}
