@@ -24,3 +24,15 @@ Riscos: perda de regras, omissão de QA, duplicação/omissão de hooks, manifes
 Revisão independente BLOCKED; auto-revisão identificada. Hooks reais no ambiente Claude/Codex NOT RUN; registro/sintaxe não provam runtime do agente. Ferramentas sem hooks seguem NO-HOOKS manualmente.
 UI/UX, responsividade, acessibilidade, segurança/performance do app, E2E/Maestro, QA nativo/físico e builds NOT RUN; nenhum app existe. Licença do código GGOT, domínio e registro/reserva nas lojas permanecem pendentes.
 #12 só encerra com verificações publicadas e aceite da integração. Próxima #13 — proteger CI público; não iniciar produto sem autorização específica.
+
+## G2 da árvore publicada — resultado observado
+[Run 48972148486](https://github.com/lucasouzadev/GGOT/actions/runs/48972148486), job 150625175966: **completed/success**, logs lidos. Commit validado `8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef`.
+- PASS: **107 arquivos do manifest** com SHA-256 corretos; manifest é o 108º arquivo e não contém seu próprio hash.
+- PASS: 10 scripts bash em bash -n, 11 Python em ast.parse, verifier do upstream fixado exit 0.
+- PASS: **11 registros únicos de hooks**, alvos existentes e PreCompact auto/manual completos; env limitado à configuração de contexto.
+- PASS: quatro skills obrigatórias de QA/segurança, pin/profile standard sem public-ci e handoff-paths corretos.
+- PASS: **25 links Markdown relativos inline** existentes fora de blocos de código; sem validação de âncoras ou URLs externas.
+- PASS publicação: **114 arquivos lidos novamente via MCP e iguais** ao conteúdo transferido; main verificada sem alteração pelo agente.
+- Relatório em [M1-AGENT-KIT-INSTALLED-CHECK.json](M1-AGENT-KIT-INSTALLED-CHECK.json). Geração repetida 48972148411 e dry-run 48972148417 também success, logs lidos.
+- Hooks reais do ambiente Claude/Codex, app/build/deploy e QA nativo NOT RUN. Revisão independente BLOCKED.
+Entrega técnica de governança preparada para revisão na PR #40; #12 permanece aberta apenas para revisão/aceite final e limitações explicitadas, sem declarar merge/ativação runtime. Próxima tarefa #13 com plano de CI público antes de código de produto.

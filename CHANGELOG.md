@@ -81,3 +81,8 @@
 - Manifest/pin, handoff-paths, avisos do kit/terceiros e settings únicos; canary adaptado sem nome/valor pessoal e sem atribuir licença ao projeto.
 - Detectada omissão do PreCompact manual no merge do instalador; settings canônicos preservam auto/manual, 11 registros únicos. Sintaxe e verifier no sandbox passaram.
 - Workflow específico valida a árvore publicada; resultado pendente até observar run real. Revisão independente e runtime do agente não executados; sem app/build/deploy/merge.
+
+## M1-T03 — árvore publicada validada
+- Run 48972148486 success, logs lidos no SHA 8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef: 107 hashes do manifest, 10 bash -n, 11 AST Python, 11 hooks únicos/PreCompact auto e manual, 25 links inline e verifier fixado exit 0.
+- 114 arquivos remotos conferidos iguais; quatro skills QA preservadas. Relatório instalado versionado; main intacta e nenhuma execução de hook no ambiente do proprietário.
+- #12 pronta para revisão/aceite da integração na PR #40; não fechada antecipadamente. Próxima #13, CI público. Nenhum produto/build/deploy/merge.
