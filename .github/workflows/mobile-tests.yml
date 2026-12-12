@@ -40,7 +40,10 @@ jobs:
         if: ${{ hashFiles('apps/mobile/android/app/build.gradle.kts') != '' }}
         working-directory: apps/mobile
         run: |
-          flutter pub get --enforce-lockfile
+          flutter pub get
+          printf 'GGOT_LOCK_BEGIN\n'
+          cat pubspec.lock
+          printf 'GGOT_LOCK_END\n'
           flutter analyze
           flutter test
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

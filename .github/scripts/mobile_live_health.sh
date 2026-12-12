@@ -26,6 +26,9 @@ services:
   db:
     ports:
       - "127.0.0.1:55434:5432"
+networks:
+  database:
+    internal: false
 YAML
 export GGOT_DB_ADMIN_PASSWORD="$(openssl rand -hex 24)"
 export GGOT_DB_MIGRATOR_PASSWORD="$(openssl rand -hex 24)"
