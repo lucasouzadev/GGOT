@@ -1,59 +1,68 @@
-# Integração documental M1-E00 — parcial
+# Integração documental M1-E00 — originais recebidos
 
-Aprovada em 10/12/2026: publicação exclusivamente documental e criação das issues, sem iniciar código.
+## Estado para aprovação
+Os 49 caminhos do pacote aprovado estão presentes na branch `docs/m1-complete-originals`. Os 41 originais anteriormente ausentes foram importados byte a byte do ZIP; os oito caminhos já existentes mantêm as adaptações de governança do GitHub, com atualizações explícitas de README, handoff e changelog. A [issue #10](https://github.com/lucasouzadev/GGOT/issues/10) permanece aberta até aceite. Isto não autoriza implementação.
 
-Pacote aprovado: GGOT.club-M1-planejamento.zip, 49 arquivos, SHA-256 `2c7717db9ca1b853ddb495726b7a1811a22375ac9a5a50abd48197fda7239fe5`. O histórico anterior registra a verificação local do ZIP; o artefato não está disponível nesta retomada para repetir a verificação. Na main e na branch documental, 8 dos 49 caminhos originais estão presentes; documentos de acompanhamento foram adaptados ao GitHub. O conector não lê o conteúdo interno do ZIP; não substituir documentos ausentes por resumos nem declarar integração completa.
+## Origem e integridade
+- ZIP: `GGOT.club-M1-planejamento.zip`; SHA-256 `2c7717db9ca1b853ddb495726b7a1811a22375ac9a5a50abd48197fda7239fe5`; 49 entradas, CRC íntegro, caminhos seguros e sem duplicatas.
+- Patch: `GGOT-M1-documentacao-restante.patch`; SHA-256 `e2f4bc51622e21d41d8cd3a398cdc14d8103d0fcb0ea89a9421f960aa617d5f8`; 41 adições conferidas byte a byte contra o ZIP, aplicado em diretório isolado com `core.autocrlf=false` e `core.eol=lf`.
+- Base remota verificada: `c217007daed0f0e7c4448f955fd40972eaa1eafa0389716cfb67a2d6e2614150`; PRs #35 e #36 já mescladas, nenhuma PR aberta no começo desta entrega. A branch histórica foi preservada.
+- [Manifesto dos 49 caminhos](qa/M1-DOCUMENT-INTEGRITY.json): hashes do ZIP e dos arquivos finais; adaptações anteriores ficam identificadas, sem alegar igualdade dos 49 conteúdos.
 
-## Pendentes — 41 arquivos originais
-- [ ] `docs/ACCESS-LIFECYCLE.md`
-- [ ] `docs/API.md`
-- [ ] `docs/ARCHITECTURE.md`
-- [ ] `docs/AWARDS-RULES.md`
-- [ ] `docs/CONTRACT-RULES.md`
-- [ ] `docs/DATA-MODEL.md`
-- [ ] `docs/DECISIONS.md`
-- [ ] `docs/DESIGN-SYSTEM.md`
-- [ ] `docs/INFRA.md`
-- [ ] `docs/MODULE-MAP.md`
-- [ ] `docs/PRODUCT.md`
-- [ ] `docs/QA.md`
-- [ ] `docs/SECURITY.md`
-- [ ] `docs/adr/001-backend.md`
-- [ ] `docs/adr/002-mobile.md`
-- [ ] `docs/adr/003-catalog.md`
-- [ ] `docs/adr/004-identity.md`
-- [ ] `docs/adr/005-delivery.md`
-- [ ] `docs/adr/006-awards.md`
-- [ ] `docs/adr/007-access-lifecycle.md`
-- [ ] `docs/adr/008-contracts-release.md`
-- [ ] `docs/adr/009-recovery.md`
-- [ ] `docs/adr/README.md`
-- [ ] `docs/contracts/README.md`
-- [ ] `docs/contracts/openapi.yaml`
-- [ ] `docs/qa/M01-RECONCILIATION.md`
-- [ ] `docs/qa/M1-PLANNING-EVIDENCE.md`
-- [ ] `docs/qa/STATIC-EVIDENCE.md`
-- [ ] `docs/specs/README.md`
-- [ ] `docs/specs/SPEC-awards.md`
-- [ ] `docs/specs/SPEC-bootstrap.md`
-- [ ] `docs/specs/SPEC-catalog.md`
-- [ ] `docs/specs/SPEC-collection.md`
-- [ ] `docs/specs/SPEC-curation.md`
-- [ ] `docs/specs/SPEC-identity.md`
-- [ ] `docs/specs/SPEC-media.md`
-- [ ] `docs/specs/SPEC-moderation.md`
-- [ ] `docs/specs/SPEC-notifications.md`
-- [ ] `docs/specs/SPEC-social.md`
-- [ ] `docs/visual/BASELINE-V04.md`
-- [ ] `docs/visual/wireframe.svg`
+## 41 originais integrados
+- [x] `docs/ACCESS-LIFECYCLE.md` — idêntico ao ZIP
+- [x] `docs/API.md` — idêntico ao ZIP
+- [x] `docs/ARCHITECTURE.md` — idêntico ao ZIP
+- [x] `docs/AWARDS-RULES.md` — idêntico ao ZIP
+- [x] `docs/CONTRACT-RULES.md` — idêntico ao ZIP
+- [x] `docs/DATA-MODEL.md` — idêntico ao ZIP
+- [x] `docs/DECISIONS.md` — idêntico ao ZIP
+- [x] `docs/DESIGN-SYSTEM.md` — idêntico ao ZIP
+- [x] `docs/INFRA.md` — idêntico ao ZIP
+- [x] `docs/MODULE-MAP.md` — idêntico ao ZIP
+- [x] `docs/PRODUCT.md` — idêntico ao ZIP
+- [x] `docs/QA.md` — idêntico ao ZIP
+- [x] `docs/SECURITY.md` — idêntico ao ZIP
+- [x] `docs/adr/001-backend.md` — idêntico ao ZIP
+- [x] `docs/adr/002-mobile.md` — idêntico ao ZIP
+- [x] `docs/adr/003-catalog.md` — idêntico ao ZIP
+- [x] `docs/adr/004-identity.md` — idêntico ao ZIP
+- [x] `docs/adr/005-delivery.md` — idêntico ao ZIP
+- [x] `docs/adr/006-awards.md` — idêntico ao ZIP
+- [x] `docs/adr/007-access-lifecycle.md` — idêntico ao ZIP
+- [x] `docs/adr/008-contracts-release.md` — idêntico ao ZIP
+- [x] `docs/adr/009-recovery.md` — idêntico ao ZIP
+- [x] `docs/adr/README.md` — idêntico ao ZIP
+- [x] `docs/contracts/README.md` — idêntico ao ZIP
+- [x] `docs/contracts/openapi.yaml` — idêntico ao ZIP
+- [x] `docs/qa/M01-RECONCILIATION.md` — idêntico ao ZIP
+- [x] `docs/qa/M1-PLANNING-EVIDENCE.md` — idêntico ao ZIP
+- [x] `docs/qa/STATIC-EVIDENCE.md` — idêntico ao ZIP
+- [x] `docs/specs/README.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-awards.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-bootstrap.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-catalog.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-collection.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-curation.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-identity.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-media.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-moderation.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-notifications.md` — idêntico ao ZIP
+- [x] `docs/specs/SPEC-social.md` — idêntico ao ZIP
+- [x] `docs/visual/BASELINE-V04.md` — idêntico ao ZIP
+- [x] `docs/visual/wireframe.svg` — idêntico ao ZIP
+
+## Verificações e limites
+Ver [evidências G1/G2](qa/M1-INTEGRATION-EVIDENCE.md). Links Markdown internos e estrutura OpenAPI validados. OpenAPI permanece contrato preliminar, sem servidor ou prova de cobertura integral do inventário API. Relatórios do pacote registram o estado histórico de 10/12; não representam testes executados nesta entrega.
+
+As aprovações posteriores do plano/backlog e publicação documental prevalecem sobre os trechos históricos ainda propostos nos originais. Isso não aprova bibliotecas, versões, política de Identity, licença, domínio, fornecedores ou execução. Não se reescreveram os 41 originais para refletir aprovações posteriores; o estado atual está neste documento e no handoff.
 
 ## Gate de fechamento
-- [ ] Transferir todos os caminhos originais, preservando conteúdo aprovado.
-- [ ] Verificar referências internas do conjunto integral.
-- [ ] Comparar escopo e diff; sem dados reais ou segredos.
-- [ ] Atualizar README, handoff e status da issue #10.
-- [ ] Proprietário revisa PR; sem autorização de implementação.
+- [x] Transferir os 41 originais e manter todos os 49 caminhos.
+- [x] Conferir integridade, patch e referências internas.
+- [x] Validar OpenAPI 3.1 estaticamente e registrar limitações.
+- [x] Atualizar README, handoff, changelog e evidências.
+- [ ] Proprietário revisa e aprova a entrega documental e o encerramento da #10.
+- [ ] Revisão independente — não realizada; auto-revisão manual não equivale a revisão independente.
 
-O plano e o backlog referenciam arquivos ainda ausentes. A [PR #35](https://github.com/lucasouzadev/GGOT/pull/35) já foi mesclada antes desta retomada; isso não concluiu a integração. **Integralidade BLOCKED; checagem parcial de links FAIL.** Nenhuma implementação.
-
-A PR documental de continuidade deve permanecer em rascunho até receber e validar o pacote integral. Ver [evidências da retomada](qa/M1-RETOMADA.md): 10 de 27 links Markdown relativos na main apontam para destinos ausentes. Próxima ação: receber o ZIP aprovado ou patch original, conferir origem/integridade e transferir os 41 arquivos sem substituí-los por resumos.
+Depois do aceite, próxima tarefa: [#11 — fixar toolchain e identificadores](https://github.com/lucasouzadev/GGOT/issues/11), respeitando G1 e decisão de licença antes do código. Nenhuma implementação, build, deploy ou release foi iniciada.

@@ -1,24 +1,22 @@
-# Handoff — M1-E00 / retomada documental
+# Handoff — M1-T01 / integração dos originais
 
-## Objetivo e decisões preservadas
-GGOT.club: comunidade gamer para iOS e Android, projeto de portfólio, Java/Spring Boot no domínio, Flutter/Dart no mobile e PostgreSQL. Identidade V0.4 Soft Retro aprovada. Plano/backlog M1 e publicação documental aprovados; implementação, builds, instalação, release e deploy continuam fora desta fatia.
+## Objetivo e autorização
+Concluir a integração documental do GGOT.club a partir do ZIP/patch fornecidos nesta conversa. Plano M0/M0.1/M1 aprovado; stack Java, Spring Boot, Flutter/Dart e PostgreSQL; iOS/Android, repositório público e V0.4 preservados. Autorizado importar e validar documentação, publicar branch/PR documental e atualizar issues. Não autorizado iniciar produção, implementação, builds, deploy, release ou merge.
 
-## Estado real verificado
-- Main: `915b335148135ace170bb4a3cfc70985c897b6657c54df29300a7d3374398634`.
-- [PR #35](https://github.com/lucasouzadev/GGOT/pull/35) já mesclada antes da retomada; o texto anterior sobre rascunho ficou desatualizado.
-- Branch documental existente: `docs/m1-foundation-roadmap`; README bilíngue salvo em `bf92683a862da99edf3176306b914e06912fc144408d995c5d299d50d722c3c4`, ainda fora da main.
-- Dez arquivos documentais na main: oito caminhos originais e dois complementares. Restam 41 dos 49 originais, incluindo mapa, decisões, specs e OpenAPI.
-- Roadmap [#1](https://github.com/lucasouzadev/GGOT/issues/1), M1 [#4](https://github.com/lucasouzadev/GGOT/issues/4), próxima tarefa [#10](https://github.com/lucasouzadev/GGOT/issues/10). Nenhuma issue concluída por esta retomada.
+## Estado Git e entrega
+- Base main verificada: `c217007daed0f0e7c4448f955fd40972eaa1eafa0389716cfb67a2d6e2614150`, após merges das PRs #35 e #36.
+- Branch desta entrega: `docs/m1-complete-originals`, criada da base atual; branch histórica `docs/m1-foundation-roadmap` preservada.
+- Implementação: NOT RUN. Merge desta entrega: NOT RUN, aguardando proprietário. Produção: N/A, não existe aplicação publicada por esta entrega.
+- Todos os 49 caminhos do ZIP presentes; 41 originais importados sem alteração. Oito caminhos existentes mantêm adaptações documentadas no [manifesto](qa/M1-DOCUMENT-INTEGRITY.json).
+- [#10](https://github.com/lucasouzadev/GGOT/issues/10) permanece aberta para revisão/aceite; roadmap [#1](https://github.com/lucasouzadev/GGOT/issues/1), marco [#4](https://github.com/lucasouzadev/GGOT/issues/4). PR e SHA finais registrados na issue e na própria PR, evitando referências circulares ao commit.
 
-## Evidências e bloqueios
-Ver [auditoria da retomada](qa/M1-RETOMADA.md) e [manifesto](INTEGRACAO-DOCUMENTAL.md).
-G2: leitura/contexto PASS; integralidade BLOCKED; links Markdown relativos FAIL (10 de 27 apontam para arquivos ausentes); implementação/builds/CI/E2E/QA físico NOT RUN; revisão independente BLOCKED.
-Agent Kit lido via MCP, não instalado; não se declara linter executado.
+## Evidências
+[Integração](INTEGRACAO-DOCUMENTAL.md) e [G1/G2](qa/M1-INTEGRATION-EVIDENCE.md): ZIP SHA/CRC e patch PASS; 41 originais byte a byte PASS; links internos PASS; OpenAPI 3.1.0, 35 operações e 331 referências PASS na validação estática. Não é API implementada nem contrato completo de todo API.md. Revisão independente BLOCKED; auto-revisão manual identificada.
+UI/UX, responsividade, acessibilidade, performance, segurança de aplicação, integração backend, E2E/Maestro e QA físico: NOT RUN. Apenas checagem estática limitada de segredos e SVG executada. CI: observar checks da PR, sem disparar builds; ausência de execução não é PASS.
 
-## Próximo passo concreto
-Receber o ZIP aprovado `GGOT.club-M1-planejamento.zip` ou o patch `GGOT-M1-documentacao-restante.patch` da conversa original. Esses artefatos não estão disponíveis localmente nem foram recuperados pelos links do histórico.
-Conferir integridade e versão, transferir os 41 originais, verificar links e revisar a PR documental de continuidade antes de concluir #10. Não recriar arquivos ausentes com resumos.
+## Decisões e riscos
+Preservar V0.4 (blogs dos anos 2000, soft skeuomorphism, cores dessaturadas, overlays, controles arredondados, ícones sem rótulos e arte em dithering). Java controla domínio e autorização. Originais históricos mantidos; aprovações posteriores não liberam automaticamente bibliotecas, Identity ou execução. Sem licença atribuída, domínio adicionado ou fornecedor contratado.
+Agent Kit, QUALITY-GATES, baton-pass e handoff consultados, sem instalação no projeto; ferramentas temporárias de validação não são dependências de produção. Outros auxiliares indisponíveis neste perfil; gates documentais executados manualmente.
 
-## Decisões posteriores
-#11 somente após #10: versões/pin do kit, IDs e SO mínimos; licença do código e assets deve ser decidida antes de implementar/publicar software. Infra/OIDC, privacidade legal e baseline executável/goldens continuam pendentes. Identity exige gate próprio.
-Não fazer merge, alterar main, fechar issues ou iniciar implementação nesta retomada.
+## Próximo passo exato
+Proprietário revisa a PR documental e as evidências; resolver eventual revisão e obter aceite antes de concluir #10. Depois apresentar [#11 — fixar toolchain e identificadores](https://github.com/lucasouzadev/GGOT/issues/11): versões compatíveis, pin do kit, IDs/SO mínimos, decisões de licença e G1 da primeira fatia. Não iniciar #11 ou implementação nesta entrega. Identity segue gate separado após Bootstrap.

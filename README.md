@@ -12,7 +12,7 @@ A retro-inspired gaming community planned for iOS and Android, with game collect
 
 **Approved stack:** Java, Spring Boot, Flutter (Dart) and PostgreSQL. **Status:** M1 planning approved on 10 December 2026; implementation has not been authorized. No application, build, API or production database is available in this delivery. GGOT Awards is independent of The Game Awards.
 
-Track progress through the [main roadmap — #1](https://github.com/lucasouzadev/GGOT/issues/1) and [M1 backlog — #4](https://github.com/lucasouzadev/GGOT/issues/4). The original documentation package is still incomplete.
+Track progress through the [main roadmap — #1](https://github.com/lucasouzadev/GGOT/issues/1) and [M1 backlog — #4](https://github.com/lucasouzadev/GGOT/issues/4). All 49 paths from the approved documentation package are now present in this branch; owner review is pending. The 41 previously missing files were imported unchanged from the verified ZIP.
 
 ## Acompanhe o projeto no GitHub
 - [Roadmap principal — #1](https://github.com/lucasouzadev/GGOT/issues/1)
@@ -28,4 +28,6 @@ Track progress through the [main roadmap — #1](https://github.com/lucasouzadev
 - [Governança](AGENTS.md), [handoff](docs/HANDOFF.md), [changelog](CHANGELOG.md)
 - [Integração documental e pendências](docs/INTEGRACAO-DOCUMENTAL.md)
 
-A transferência dos 49 arquivos originais ainda está incompleta. A [PR documental #35](https://github.com/lucasouzadev/GGOT/pull/35) já foi mesclada; a integração parcial ainda exige verificar o pacote integral e seus links antes de autorizar implementação. A identidade visual V0.4 permanece aprovada. A premiação GGOT Awards é independente do The Game Awards. Não há aplicação, build, API ou banco de produção nesta entrega.
+Os 49 caminhos do pacote documental aprovado estão presentes nesta branch. Os 41 arquivos antes ausentes foram importados sem alterações do ZIP verificado. As PRs documentais #35 e #36 já foram mescladas; esta conclusão documental aguarda revisão e aceite do proprietário, sem autorizar implementação. A identidade visual V0.4 permanece aprovada. A premiação GGOT Awards é independente do The Game Awards. Não há aplicação, build, API ou banco de produção nesta entrega.
+
+Validação documental e proveniência: [evidências da integração](docs/qa/M1-INTEGRATION-EVIDENCE.md).
