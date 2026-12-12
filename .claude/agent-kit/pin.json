@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/lucasouzadev/agent-kit-skill",
+  "commit": "3e87fc724d22cf3d01d57b0852778c49f444950b",
+  "version": "1.15.0",
+  "profile": "standard",
+  "public_ci": false,
+  "source": "pinned installer in GitHub-hosted disposable runner",
+  "project_overrides": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/agents/OWNER_DECISIONS.md",
+    "docs/agents/standard/CANARY.md"
+  ],
+  "owner_computer_used": false,
+  "application_build_authorized": false
+}

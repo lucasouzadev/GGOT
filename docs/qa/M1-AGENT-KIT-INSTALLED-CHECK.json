@@ -1,0 +1,30 @@
+{
+  "actual_agent_hook_runtime": "NOT RUN",
+  "app_build": false,
+  "bash_syntax_checked": 10,
+  "commit_sha": "8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef",
+  "deploy": false,
+  "hook_registrations": 11,
+  "hooks_executed": false,
+  "independent_review": "BLOCKED",
+  "kit_sha": "3e87fc724d22cf3d01d57b0852778c49f444950b",
+  "manifest_files_checked": 107,
+  "native_qa": "NOT RUN",
+  "pinned_verifier_exit_code": 0,
+  "precompact_matchers": [
+    "auto",
+    "manual"
+  ],
+  "python_ast_checked": 11,
+  "qa_skills_present": true,
+  "relative_markdown_links_checked": 25,
+  "result": "PASS: static installed governance checks",
+  "run_id": "48972148486",
+  "provenance": {
+    "run_url": "https://github.com/lucasouzadev/GGOT/actions/runs/48972148486",
+    "job_id": 150625175966,
+    "logs_read_via": "GitHub MCP",
+    "readback_files": 114,
+    "readback_equal": true
+  }
+}

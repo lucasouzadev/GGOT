@@ -1,0 +1,168 @@
+name: M1 Agent Kit dry-run
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/agent-kit-dry-run.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-dry-run-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    name: Inspect pinned kit without installing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GGOT_SOURCE_SHA: 'ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4'
+      GGOT_KIT_SHA: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+      GGOT_WORKFLOW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Read accepted GGOT snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/GGOT
+          ref: 'ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4'
+          path: .audit/source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read approved Agent Kit source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/agent-kit-skill
+          ref: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+          path: .audit/kit
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run only installer dry-run in disposable copy
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import collections
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import tempfile
+          
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          source = workspace / ".audit/source"
+          kit = workspace / ".audit/kit"
+          base = os.environ["GGOT_SOURCE_SHA"]
+          pin = os.environ["GGOT_KIT_SHA"]
+          
+          def revision(path):
+              return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+          
+          assert revision(source) == base, "Unexpected GGOT source"
+          assert revision(kit) == pin, "Unexpected kit source"
+          assert (kit / "LICENSE").is_file(), "Kit license missing"
+          assert (kit / "THIRD_PARTY_NOTICES.md").is_file(), "Third-party notices missing"
+          installer = kit / "skills/agent-kit/scripts/install.py"
+          root = Path(tempfile.mkdtemp(prefix="ggot-kit-audit-", dir=os.environ["RUNNER_TEMP"]))
+          target = root / "target"
+          shutil.copytree(source, target, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+          subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "init", "--quiet", str(target)], check=True)
+          
+          def snapshot(folder):
+              rows = {}
+              for path in sorted(folder.rglob("*")):
+                  rel = path.relative_to(folder).as_posix()
+                  mode = stat.S_IMODE(path.lstat().st_mode)
+                  if path.is_symlink():
+                      rows[rel] = {"type": "symlink", "target": os.readlink(path), "mode": mode}
+                  elif path.is_file():
+                      rows[rel] = {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "mode": mode}
+                  elif path.is_dir():
+                      rows[rel] = {"type": "directory", "mode": mode}
+                  else:
+                      raise RuntimeError("Unsupported file type")
+              return rows
+          
+          def digest(rows):
+              return hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+          
+          before = snapshot(target)
+          command = [sys.executable, str(installer), str(target), "--profile", "standard", "--public-ci", "--dry-run"]
+          result = subprocess.run(command, capture_output=True, text=True, timeout=180)
+          after = snapshot(target)
+          changes = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+          counts = collections.Counter()
+          operations = []
+          messages = []
+          for line in result.stdout.splitlines():
+              category = line.split(maxsplit=1)[0] if line.strip() else ""
+              if category in {"write", "merge", "keep", "SKIP", "hint", "WARN", "note"}:
+                  counts[category] += 1
+                  operations.append(line.replace(str(target), "<disposable-target>"))
+              elif line.strip():
+                  messages.append(line.replace(str(target), "<disposable-target>"))
+          definitions = ast.parse(installer.read_text())
+          constants = {}
+          for node in definitions.body:
+              if isinstance(node, ast.Assign):
+                  for name in node.targets:
+                      if isinstance(name, ast.Name) and name.id in {"CI_SKIP_SKILLS", "CI_SKIP_PREFIXES"}:
+                          constants[name.id] = ast.literal_eval(node.value)
+          selected = json.loads((kit / "skills/agent-kit/profiles.json").read_text())["standard"]
+          excluded = sorted(s for s in selected if s in constants["CI_SKIP_SKILLS"] or s.startswith(constants["CI_SKIP_PREFIXES"]))
+          settings = json.loads((kit / "skills/agent-kit/assets/claude/settings.json").read_text())
+          hook_counts = {event: sum(len(entry["hooks"]) for entry in entries) for event, entries in settings.get("hooks", {}).items()}
+          report = {
+              "schema_version": 1,
+              "source_sha": base,
+              "kit_sha": pin,
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_source_sha": os.environ["GGOT_WORKFLOW_SHA"],
+              "command": "python3 <pinned-kit>/skills/agent-kit/scripts/install.py <disposable-target> --profile standard --public-ci --dry-run",
+              "python": sys.version.split()[0],
+              "exit_code": result.returncode,
+              "target_unchanged": before == after,
+              "before_sha256": digest(before),
+              "after_sha256": digest(after),
+              "target_entries": len(before),
+              "changed_paths": changes,
+              "operation_counts": dict(sorted(counts.items())),
+              "operations": operations,
+              "messages": messages,
+              "stderr": result.stderr[:12000].replace(str(target), "<disposable-target>"),
+              "profile": "standard",
+              "public_ci": True,
+              "standard_skills": len(selected),
+              "omitted_standard_skills": excluded,
+              "planned_hook_counts_by_event": hook_counts,
+              "kit_manifest_created": (target / ".claude/agent-kit/manifest.json").exists(),
+              "kit_license_sha256": hashlib.sha256((kit / "LICENSE").read_bytes()).hexdigest(),
+              "third_party_notices_sha256": hashlib.sha256((kit / "THIRD_PARTY_NOTICES.md").read_bytes()).hexdigest(),
+              "scope": {"installed": False, "hooks_executed": False, "app_build": False, "deploy": False, "native_qa": "NOT RUN", "independent_review": "BLOCKED"},
+              "final_installation_profile": "PROPOSED: reconcile mandatory QA/security before installation; dry-run profile is not installation approval"
+          }
+          destination = Path(os.environ["RUNNER_TEMP"]) / "ggot-kit-dry-run.json"
+          destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+          print("GGOT_KIT_REPORT_BEGIN")
+          print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+          print("GGOT_KIT_REPORT_END")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("# Agent Kit dry-run only\n\n")
+              summary.write("Exit code: " + str(result.returncode) + "\n\n")
+              summary.write("Disposable target unchanged: " + str(before == after) + "\n\n")
+              summary.write("Operation counts: " + json.dumps(dict(counts), sort_keys=True) + "\n\n")
+              summary.write("Omitted standard skills: " + ", ".join(excluded) + "\n\n")
+              summary.write("No installation, hook execution, application build, or deployment.\n")
+          assert result.returncode == 0, "Installer dry-run failed; inspect report"
+          assert before == after, "Dry-run changed the disposable target"
+          assert not report["kit_manifest_created"], "Unexpected installed manifest"
+          PY
