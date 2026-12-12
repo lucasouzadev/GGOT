@@ -17,30 +17,33 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    await tester.pumpWidget(const GgotApp(preview: true));
+    try {
+      await tester.pumpWidget(const GgotApp(preview: true));
 
-    for (final tab in Destination.values) {
-      final button = find.byKey(ValueKey(tab.name));
-      expect(find.byTooltip(tab.label), findsOneWidget);
-      expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
-      expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
-    }
-    final action = find.text('Ver coleção');
-    for (var attempt = 0; attempt < 8 && action.hitTestable().evaluate().isEmpty; attempt++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -120));
+      for (final tab in Destination.values) {
+        final button = find.byKey(ValueKey(tab.name));
+        expect(find.byTooltip(tab.label), findsOneWidget);
+        expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
+        expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
+      }
+      final action = find.text('Ver coleção');
+      for (var attempt = 0; attempt < 8 && action.hitTestable().evaluate().isEmpty; attempt++) {
+        await tester.drag(find.byType(ListView), const Offset(0, -120));
+        await tester.pumpAndSettle();
+      }
+      expect(action.hitTestable(), findsOneWidget);
+      await tester.tap(action.hitTestable());
       await tester.pumpAndSettle();
+      expect(find.text('Sua coleção está vazia.'), findsOneWidget);
+      await tester.tap(find.byTooltip('Voltar'));
+      await tester.pumpAndSettle();
+      await tester.fling(find.byType(ListView), const Offset(0, 500), 900);
+      await tester.pumpAndSettle();
+      expect(find.text('Uma noite em Vale de Bruma'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    } finally {
+      semantics.dispose();
     }
-    expect(action.hitTestable(), findsOneWidget);
-    await tester.tap(action.hitTestable());
-    await tester.pumpAndSettle();
-    expect(find.text('Sua coleção está vazia.'), findsOneWidget);
-    await tester.tap(find.byTooltip('Voltar'));
-    await tester.pumpAndSettle();
-    await tester.fling(find.byType(ListView), const Offset(0, 500), 900);
-    await tester.pumpAndSettle();
-    expect(find.text('Uma noite em Vale de Bruma'), findsOneWidget);
-    expect(tester.takeException(), isNull);
   });
 
   testWidgets('offline and retry show only the real health result', (tester) async {
