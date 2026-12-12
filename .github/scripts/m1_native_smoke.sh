@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+platform="$1"
+case "$platform" in android|ios) ;; *) echo "Unknown platform" >&2; exit 2 ;; esac
+
+root="$GITHUB_WORKSPACE"
+flutter="$root/.ci-flutter/bin/flutter"
+work="$RUNNER_TEMP/ggot-native"
+expected_sha='7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+mkdir -p "$work/evidence" "$work/archive" "$work/maestro-output"
+
+git -C "$root/.ci-flutter" fetch --depth=1 origin refs/tags/3.50.2:refs/tags/3.50.2
+test "$(git -C "$root/.ci-flutter" rev-parse '3.50.2^{commit}')" = "$expected_sha"
+test "$(git -C "$root/.ci-flutter" rev-parse HEAD)" = "$expected_sha"
+"$flutter" --version
+"$flutter" --version --machine > "$work/flutter.json"
+python3 - "$work/flutter.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+info = json.loads(Path(sys.argv[1]).read_text())
+assert info["frameworkVersion"] == "3.50.2"
+assert info["dartSdkVersion"].startswith("3.14.2")
+PY
+
+if [ -n "${JAVA_HOME_21_X64:-}" ]; then
+  export JAVA_HOME="$JAVA_HOME_21_X64"
+elif [ -n "${JAVA_HOME_21_ARM64:-}" ]; then
+  export JAVA_HOME="$JAVA_HOME_21_ARM64"
+fi
+if [ -n "${JAVA_HOME:-}" ]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
+java -version
+curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL \
+  'https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip' \
+  -o "$work/maestro.zip"
+printf '%s  %s\n' 'ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff' "$work/maestro.zip" | shasum -a 256 -c
+unzip -q "$work/maestro.zip" -d "$work/archive"
+maestro="$(find "$work/archive" -type f -path '*/bin/maestro' -print -quit)"
+test -n "$maestro"
+chmod +x "$maestro"
+export MAESTRO_CLI_NO_ANALYTICS=true
+"$maestro" --version
+
+app="$root/apps/mobile"
+cd "$app"
+python3 ../../.claude/agent-kit/e2e_preflight.py --flows .maestro
+"$flutter" pub get --enforce-lockfile
+
+if [[ "$platform" == android ]]; then
+  test -r /dev/kvm && test -w /dev/kvm || { echo 'Hosted Android runner lacks KVM access.'; exit 1; }
+  sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK is unavailable}}"
+  tools="$sdk/cmdline-tools/latest/bin"
+  system_image='system-images;android-34;google_apis;x86_64'
+  "$tools/sdkmanager" "$system_image"
+  printf 'no\n' | "$tools/avdmanager" create avd --force --name ggot-m1 --package "$system_image"
+  "$sdk/emulator/emulator" -avd ggot-m1 -port 5554 -no-window -no-audio -no-snapshot \
+    -gpu swiftshader_indirect > "$work/emulator.log" 2>&1 &
+  emulator_pid=$!
+  trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+  device=emulator-5554
+  adb="$sdk/platform-tools/adb"
+  ready=0
+  for ((attempt=0; attempt<120; attempt++)); do
+    if [[ "$("$adb" -s "$device" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then
+      ready=1
+      break
+    fi
+    sleep 3
+  done
+  test "$ready" = 1
+  "$adb" -s "$device" shell input keyevent 82
+  "$flutter" build apk --debug --no-pub
+  "$adb" -s "$device" install build/app/outputs/flutter-apk/app-debug.apk
+else
+  xcodebuild -version
+  xcrun simctl list devices available -j > "$work/devices.json"
+  device="$(python3 - "$work/devices.json" <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+runtimes = json.loads(Path(sys.argv[1]).read_text())["devices"]
+for runtime in sorted(runtimes, key=lambda v: tuple(map(int, re.findall(r"\d+", v))), reverse=True):
+    if ".iOS-" not in runtime:
+        continue
+    for device in runtimes[runtime]:
+        if device.get("isAvailable") and device["name"].startswith("iPhone"):
+            print(device["udid"])
+            raise SystemExit(0)
+raise SystemExit("Hosted runner has no available iPhone simulator")
+PY
+  )"
+  xcrun simctl boot "$device"
+  trap 'xcrun simctl shutdown "$device" 2>/dev/null || true' EXIT
+  xcrun simctl bootstatus "$device" -b
+  "$flutter" build ios --simulator --debug --no-codesign --no-pub
+  xcrun simctl install "$device" build/ios/iphonesimulator/Runner.app
+fi
+
+"$maestro" --device "$device" test --test-output-dir "$work/maestro-output" .maestro/bootstrap.yaml
+capture="$(find "$work/maestro-output" "$app/.maestro" -type f -name 'comunidade-vazio.png' -print -quit)"
+test -n "$capture"
+cp "$capture" "$work/evidence/comunidade-vazio.png"

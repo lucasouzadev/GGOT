@@ -1,0 +1,61 @@
+name: M1 native smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m1-native-smoke
+  cancel-in-progress: false
+jobs:
+  android:
+    if: github.ref == 'refs/heads/main' && vars.M1_NATIVE_QA_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    environment: m1-native-qa
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: flutter/flutter
+          ref: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+          path: .ci-flutter
+          persist-credentials: false
+      - name: Run approved android debug smoke
+        shell: bash
+        run: bash .github/scripts/m1_native_smoke.sh android
+      - name: Save the synthetic screenshot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m1-android-comunidade
+          path: ${{ runner.temp }}/ggot-native/evidence/comunidade-vazio.png
+          if-no-files-found: error
+          retention-days: 7
+  ios:
+    if: github.ref == 'refs/heads/main' && vars.M1_NATIVE_QA_ENABLED == 'true'
+    runs-on: macos-15
+    environment: m1-native-qa
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: flutter/flutter
+          ref: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+          path: .ci-flutter
+          persist-credentials: false
+      - name: Run approved ios debug smoke
+        shell: bash
+        run: bash .github/scripts/m1_native_smoke.sh ios
+      - name: Save the synthetic screenshot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m1-ios-comunidade
+          path: ${{ runner.temp }}/ggot-native/evidence/comunidade-vazio.png
+          if-no-files-found: error
+          retention-days: 7
