@@ -29,6 +29,7 @@ jobs:
         run: |
           git -C .ci-flutter fetch --depth=1 origin refs/tags/3.50.2:refs/tags/3.50.2
           test "$(git -C .ci-flutter rev-parse '3.50.2^{commit}')" = "$FLUTTER_SHA"
+          .ci-flutter/bin/flutter --version
           .ci-flutter/bin/flutter --version --machine > "$RUNNER_TEMP/flutter-version.json"
           python3 -c 'import json, os; from pathlib import Path; d = json.loads((Path(os.environ["RUNNER_TEMP"]) / "flutter-version.json").read_text()); assert d["frameworkRevision"] == os.environ["FLUTTER_SHA"] and d["frameworkVersion"] == "3.50.2" and d["dartSdkVersion"].startswith("3.14.2"); print(d["frameworkVersion"], d["dartSdkVersion"])'
           echo "$GITHUB_WORKSPACE/.ci-flutter/bin" >> "$GITHUB_PATH"
@@ -54,9 +55,8 @@ jobs:
         run: python3 .github/scripts/check_m1_reference.py
       - name: Publish reduced captures for review
         run: |
-          for shot in visual-evidence/*.png; do
-            convert "$shot" -resize '520x640>' -quality 70 "$RUNNER_TEMP/mobile-preview.jpg"
+          for shot in visual-evidence/*-360-200.png visual-evidence/*-768-100.png; do
             printf 'PREVIEW_BEGIN %s\n' "$(basename "$shot")"
-            base64 -w 5000 "$RUNNER_TEMP/mobile-preview.jpg"
+            base64 -w 5000 "$shot"
             printf 'PREVIEW_END\n'
           done
