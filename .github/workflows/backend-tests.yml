@@ -1,0 +1,46 @@
+name: Backend tests
+on:
+  pull_request:
+    paths:
+      - 'services/backend/**'
+      - 'infra/**'
+      - '.github/scripts/test_backend_compose.sh'
+      - '.github/workflows/backend-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify approved JDK
+        id: java
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/ggot-jdk"
+          mkdir -p "$root"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz' -o "$root/jdk.tar.gz"
+          printf '%s  %s\n' 'bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e' "$root/jdk.tar.gz" | sha256sum --check --strict
+          mkdir -p "$root/extracted"
+          tar -xzf "$root/jdk.tar.gz" -C "$root/extracted"
+          jdk_home="$(find "$root/extracted" -mindepth 1 -maxdepth 1 -type d -name 'jdk-*')"
+          test -n "$jdk_home"
+          test -x "$jdk_home/bin/java"
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
+          printf '%s\n' 'bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e' > "$RUNNER_TEMP/jdk-verified.sha256"
+      - name: Run JUnit without packaging
+        run: services/backend/mvnw --batch-mode --no-transfer-progress test
+      - name: Verify Compose binary and PostgreSQL isolation
+        run: |
+          compose="$RUNNER_TEMP/docker-compose-5.8.1"
+          curl --proto '=https' --proto-redir '=https' -fsSL 'https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64' -o "$compose"
+          printf '%s  %s\n' 'cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359' "$compose" | sha256sum --check --strict
+          chmod +x "$compose"
+          "$compose" version
+          GGOT_COMPOSE="$compose" bash .github/scripts/test_backend_compose.sh

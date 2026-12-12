@@ -1,0 +1,13 @@
+ggot:
+  database:
+    url: ${GGOT_DB_URL}
+    app-user: ${GGOT_DB_APP_USER:ggot_app}
+    app-password: ${GGOT_DB_APP_PASSWORD}
+    migrator-user: ${GGOT_DB_MIGRATOR_USER:ggot_migrator}
+    migrator-password: ${GGOT_DB_MIGRATOR_PASSWORD}
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,database

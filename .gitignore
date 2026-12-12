@@ -20,3 +20,6 @@ build/
 .toolchain/
 .verify/
 .audit/
+
+# Maven output
+target/

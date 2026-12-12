@@ -98,3 +98,9 @@
 - Primeiro run identificou falta de guard de contrato responses; critério mantido e cobertura ampliada para tipo inválido de schema e secrets globais.
 - Actions confirmou publicamente main protected:false, rulesets 0 e effective_rules []; nenhuma autenticação/mutação administrativa. Proposta de ruleset fixa contexto real e GitHub Actions ID 15368, sem aplicar proteção.
 - #12 aceita/encerrada; #13 continua aberta por PR real de fork e proteção administrativa/decisão do proprietário. Evidências e handoff atualizados; sem merge.
+
+## M1 — E02 Backend
+
+- Estrutura inicial Spring Boot e liveness sem detalhes.
+- PostgreSQL isolado em Compose e papéis separados para aplicação e migração.
+- Migrações Flyway, recuperação de readiness e contrato operacional verificados no Actions.
