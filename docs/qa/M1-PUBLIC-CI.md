@@ -11,7 +11,7 @@ actionlint 1.7.12, arquivo Linux AMD64 da release oficial, SHA-256 `8aca8db96f1b
 
 ## G2 atual
 - PASS: inventário/autorização, ferramentas/fontes e casos negativos definidos antes do pipeline.
-- NOT RUN até observar Actions: actionlint, 20 regressões e validações do repositório.
+- NOT RUN até observar Actions: actionlint, 21 regressões e validações do repositório.
 - BLOCKED: PR real de fork, pois MCP não oferece criar fork e nenhum cenário real foi executado. Fixture sintética será identificada separadamente.
 - BLOCKED: branch protection retornou 403 Resource not accessible by integration; rulesets retornou [], branches protected:false, endpoint de regras efetivas rejeitado pela allowlist. Não confirmar leitura/aplicação administrativa inexistente.
 - BLOCKED: revisão independente; auto-revisão identificada.
@@ -27,3 +27,22 @@ A conexão não oferece criação de fork nem escrita administrativa. Completar 
 
 ## Primeiro run e correção
 Run 48991154910: ferramentas e actionlint PASS; 19 regressões executadas, uma falhou pois o check aceitava operação sem mapa de responses. Guard específico de contrato de resposta foi adicionado, mantendo o caso negativo; adicionado também caso de tipo inválido em info.version para o schema OpenAPI. Nenhum teste/versão/hash foi relaxado; validação do repositório não chegou a executar nesse run e permanece NOT RUN até nova evidência.
+
+## Resultado real do CI público
+[Run 48991625409](https://github.com/lucasouzadev/GGOT/actions/runs/48991625409), job 150687291598, **success**, logs lidos, SHA `1310bb3f729d35044f41e3a961097794b45863af0956f91f8d3d7710abede530`.
+- PASS: instalação das 19 ferramentas/wheels com --require-hashes/--only-binary e --no-deps; actionlint 1.7.12 após checksum e lint dos cinco workflows.
+- PASS: **21 regressões**, zero falhas/erros; guard de responses explícito, tipos inválidos de schema e secrets em nível global/por job cobertos, além dos casos de privilégio/pin/contexto e referências.
+- PASS: cinco workflows em política read-only; **35 operações OpenAPI e 331 referências locais** válidas. Referências externas rejeitadas antes do validador, sem alterar contrato.
+- PASS: **155 links relativos**, nenhuma âncora de título de primeira parte encontrada no conjunto atual. Varredura limitada de **184 arquivos UTF-8 rastreados**, zero padrões detectados. Não é auditoria de aplicação.
+- PASS: leitura pública por Actions, sem autenticação/mutação: branch main protected:false, rulesets count 0 e effective_rules [] (HTTP 200 nos três). Resolveu a leitura que o MCP não expõe; **nenhuma proteção foi aplicada**.
+- PASS externo limitado: GitGuardian Security Checks do mesmo commit success; não equivale a revisão independente.
+- Nome real de check confirmado: **Public CI / policy-and-contracts**, app GitHub Actions ID 15368. Proposta de ruleset fixa esse contexto/integração; ainda não aplicada.
+- BLOCKED administrativo: aplicação/aceite de proteção da main; API administrativa do conector retornou 403 e não oferece mutação. A observação pública não prova enforcement aplicado.
+- NOT RUN/BLOCKED: PR real de fork; fixture sintética de política passou e não foi rotulada como fork real. Nenhum endpoint MCP para criar esse cenário externo.
+- Revisão independente BLOCKED; app/UI/UX/responsividade/acessibilidade/E2E-Maestro/QA nativo e físico NOT RUN, sem app ou builds.
+[Relatório sanitizado](M1-PUBLIC-CI-RESULT.json) registra testes, resultados, metadados públicos e histórico sem apagar falhas.
+
+## Finalização pendente e ordem
+1. Revisar proposta .github/main-ruleset.proposed.json. Após workflow disponível na main por merge separado do proprietário, administrador habilita proteção e confirma regras/checks realmente exigidos; não solicitar ou publicar token administrativo.
+2. Executar PR real de fork com contribuidor autorizado e aprovação de execução quando GitHub exigir; observar ausência de secrets/permissões write e os checks reais. Não substituir pela fixture.
+3. Registrar evidências desses pontos e aceite antes de encerrar #13. **#14 (backend) não está autorizada** por este CI e permanece bloqueada por dependência/licença/escopo de produto.

@@ -92,3 +92,9 @@
 - CI público com mínimo privilégio, action/source pins, lock completo de ferramentas, actionlint e regressões negativas; sem app/build/deploy.
 - Requisitos de main preparados como proposta, não aplicados: conexão 403 para branch protection e sem criação de fork; #13 mantém esses bloqueios explícitos.
 - Lock de 19 wheels/hash e actionlint comprovado no Actions; execução dos checks pendente até observar. Handoff/G1 atualizados na PR empilhada #41.
+
+## M1-T04 — checks observados e bloqueios confirmados
+- Public CI 48991625409 success no SHA 1310bb3f729d35044f41e3a961097794b45863af0956f91f8d3d7710abede530: actionlint, 21 regressões, cinco workflows, OpenAPI 35 operações/331 refs, 155 links e varredura limitada em 184 textos. Sem app/build/deploy.
+- Primeiro run identificou falta de guard de contrato responses; critério mantido e cobertura ampliada para tipo inválido de schema e secrets globais.
+- Actions confirmou publicamente main protected:false, rulesets 0 e effective_rules []; nenhuma autenticação/mutação administrativa. Proposta de ruleset fixa contexto real e GitHub Actions ID 15368, sem aplicar proteção.
+- #12 aceita/encerrada; #13 continua aberta por PR real de fork e proteção administrativa/decisão do proprietário. Evidências e handoff atualizados; sem merge.
