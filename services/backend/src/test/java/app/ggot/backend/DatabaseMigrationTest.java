@@ -15,6 +15,7 @@ import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.server.context.WebServerApplicationContext;
+import org.springframework.core.env.MapPropertySource;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.utility.DockerImageName;
@@ -31,11 +32,12 @@ class DatabaseMigrationTest {
         try (var db = newDatabase()) {
             db.container().start();
             try (var application = new SpringApplicationBuilder(GgotApplication.class)
-                    .profiles("db").properties(Map.of(
-                        "server.port", "0",
-                        "ggot.database.url", db.url(),
-                        "ggot.database.app-password", db.appPassword(),
-                        "ggot.database.migrator-password", db.migratorPassword())).run();
+                    .profiles("db").initializers(context -> context.getEnvironment().getPropertySources()
+                        .addFirst(new MapPropertySource("testDatabase", Map.of(
+                            "server.port", "0",
+                            "GGOT_DB_URL", db.url(),
+                            "GGOT_DB_APP_PASSWORD", db.appPassword(),
+                            "GGOT_DB_MIGRATOR_PASSWORD", db.migratorPassword())))).run();
                  var client = HttpClient.newHttpClient()) {
                 int port = ((WebServerApplicationContext) application).getWebServer().getPort();
                 assertProbe(client, port, "readiness", 200, "UP");

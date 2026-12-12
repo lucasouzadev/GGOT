@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: GGOT Bootstrap operational probes
+  version: 0.1.0
+paths:
+  /actuator/health/liveness:
+    get:
+      operationId: readLiveness
+      responses:
+        '200':
+          description: The application process is live.
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/Up'
+        '503':
+          description: The process reports a broken liveness state.
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/Down'
+  /actuator/health/readiness:
+    get:
+      operationId: readReadiness
+      responses:
+        '200':
+          description: The application is ready to serve.
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/Up'
+        '503':
+          description: The service is not ready, including database unavailability in the db profile.
+          content:
+            application/vnd.spring-boot.actuator.v3+json:
+              schema:
+                $ref: '#/components/schemas/Down'
+components:
+  schemas:
+    Up:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          const: UP
+    Down:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          enum: [DOWN, OUT_OF_SERVICE]

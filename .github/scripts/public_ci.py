@@ -272,6 +272,8 @@ def check_repository(root):
         if issues:
             raise CheckFailure("Workflow policy failed: " + path.name + " (" + ",".join(issues) + ")")
     contract = validate_contract(read_yaml((root / "docs/contracts/openapi.yaml").read_text()))
+    operations_path = root / "docs/contracts/operations.openapi.yaml"
+    operations_contract = validate_contract(read_yaml(operations_path.read_text()))
     links = markdown_links(root, paths)
     event = {}
     event_path = os.environ.get("GITHUB_EVENT_PATH")
@@ -282,7 +284,7 @@ def check_repository(root):
         "result": "PASS", "commit_sha": sha, "run_id": os.environ.get("GITHUB_RUN_ID"),
         "workflow_files": len(workflows), "text_files_secret_scanned": secrets_scanned,
         "secret_scan_scope": "bounded patterns, tracked UTF-8 text <= 2 MB; not a full security audit",
-        "openapi": contract, "markdown": links,
+        "openapi": contract, "operational_openapi": operations_contract, "markdown": links,
         "context": describe_context(os.environ.get("GITHUB_EVENT_NAME", "local"), event),
         "real_fork_run": "PASS" if event.get("pull_request", {}).get("head", {}).get("repo", {}).get("fork") else "NOT RUN",
         "main_protection": "BLOCKED: administration unavailable to connector; no write attempted",
