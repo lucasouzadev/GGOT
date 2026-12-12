@@ -26,12 +26,13 @@ void main() {
       expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
     }
-    await tester.ensureVisible(find.text('Ver coleção'));
+    await tester.scrollUntilVisible(find.text('Ver coleção'), 100);
     await tester.tap(find.text('Ver coleção'));
     await tester.pumpAndSettle();
     expect(find.text('Sua coleção está vazia.'), findsOneWidget);
     await tester.tap(find.byTooltip('Voltar'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Uma noite em Vale de Bruma'), -100);
     expect(find.text('Uma noite em Vale de Bruma'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
