@@ -38,3 +38,8 @@ Auto-revisão manual: escopo documental, conteúdo original comparado, nenhuma p
 ## Proveniência e sequência
 Manifesto completo em [M1-DOCUMENT-INTEGRITY.json](M1-DOCUMENT-INTEGRITY.json); estado corrente em [integração](../INTEGRACAO-DOCUMENTAL.md) e [handoff](../HANDOFF.md). Relatórios M0.1/M1 e [retomada anterior](M1-RETOMADA.md) foram preservados como evidência histórica, inclusive seus bloqueios de então.
 Após aprovação documental e encerramento comprovado de #10, apresentar #11 — toolchain/identificadores, com G1 e licença antes do código. Sem implementação, merge, release, domínio ou licença adicionada nesta entrega.
+
+## Verificação remota da publicação
+- Importação publicada no commit af433269c7ee7387e550ef67afec1fbae117ef8825d50584b77c19efa8784773, PR #37 em rascunho; 54 blobs remotos comparados aos hashes locais: PASS.
+- GitGuardian Security Checks do commit de importação: completed/success, um commit analisado, nenhum segredo detectado. Check observado em https://github.com/lucasouzadev/GGOT/runs/150514378829. Não é build, teste de aplicação ou revisão independente.
+- Main conferida intacta em c217007daed0f0e7c4448f955fd40972eaa1eafa0389716cfb67a2d6e2614150; nenhum merge desta entrega. O SHA final e os checks da revisão documental ficam registrados na PR e issue #10.

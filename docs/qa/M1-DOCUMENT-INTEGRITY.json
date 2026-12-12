@@ -97,7 +97,7 @@
       "path": "docs/HANDOFF.md",
       "original_sha256": "619f62dbbece4a208972c521932f141d51739e2d97bdce607004f2d121f53596",
       "imported": false,
-      "repository_sha256": "44bb0ff3df0b10f51652dfe607ba9035bc2f72cb74b87983edaa5d45426ea3ce",
+      "repository_sha256": "0b3f2221d0159287fb043c48efcd997e167cc8866c40dba3e3bc88a7e02fb288",
       "byte_identical_to_zip": false,
       "note": "caminho já existente: adaptação GitHub preservada; README, CHANGELOG e HANDOFF atualizados nesta entrega quando aplicável"
     },

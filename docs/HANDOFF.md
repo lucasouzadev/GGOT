@@ -12,7 +12,7 @@ Concluir a integração documental do GGOT.club a partir do ZIP/patch fornecidos
 
 ## Evidências
 [Integração](INTEGRACAO-DOCUMENTAL.md) e [G1/G2](qa/M1-INTEGRATION-EVIDENCE.md): ZIP SHA/CRC e patch PASS; 41 originais byte a byte PASS; links internos PASS; OpenAPI 3.1.0, 35 operações e 331 referências PASS na validação estática. Não é API implementada nem contrato completo de todo API.md. Revisão independente BLOCKED; auto-revisão manual identificada.
-UI/UX, responsividade, acessibilidade, performance, segurança de aplicação, integração backend, E2E/Maestro e QA físico: NOT RUN. Apenas checagem estática limitada de segredos e SVG executada. CI: observar checks da PR, sem disparar builds; ausência de execução não é PASS.
+UI/UX, responsividade, acessibilidade, performance, segurança de aplicação, integração backend, E2E/Maestro e QA físico: NOT RUN. Apenas checagem estática limitada de segredos e SVG executada. CI observado: GitGuardian Security Checks PASS no commit de importação af433269c7ee7387e550ef67afec1fbae117ef8825d50584b77c19efa8784773; nenhum build de aplicação disparado. Esse check não é revisão independente nem auditoria completa.
 
 ## Decisões e riscos
 Preservar V0.4 (blogs dos anos 2000, soft skeuomorphism, cores dessaturadas, overlays, controles arredondados, ícones sem rótulos e arte em dithering). Java controla domínio e autorização. Originais históricos mantidos; aprovações posteriores não liberam automaticamente bibliotecas, Identity ou execução. Sem licença atribuída, domínio adicionado ou fornecedor contratado.
