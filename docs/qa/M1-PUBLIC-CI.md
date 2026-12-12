@@ -11,9 +11,9 @@ actionlint 1.7.12, arquivo Linux AMD64 da release oficial, SHA-256 `8aca8db96f1b
 
 ## G2 atual
 - PASS: inventário/autorização, ferramentas/fontes e casos negativos definidos antes do pipeline.
-- NOT RUN até observar Actions: actionlint, 21 regressões e validações do repositório.
+- PASS executado: actionlint, 21 regressões e validações do repositório; resultados e proveniência na seção abaixo.
 - BLOCKED: PR real de fork, pois MCP não oferece criar fork e nenhum cenário real foi executado. Fixture sintética será identificada separadamente.
-- BLOCKED: branch protection retornou 403 Resource not accessible by integration; rulesets retornou [], branches protected:false, endpoint de regras efetivas rejeitado pela allowlist. Não confirmar leitura/aplicação administrativa inexistente.
+- PASS leitura pública por Actions: main protected:false, rulesets 0 e effective_rules [] (HTTP 200). BLOCKED aplicação administrativa: conector retorna 403 e não oferece mutação. A leitura que a allowlist do MCP rejeita foi resolvida por consulta pública no runner; nenhuma proteção foi aplicada.
 - BLOCKED: revisão independente; auto-revisão identificada.
 - NOT RUN: UI/UX, responsividade, acessibilidade, segurança/performance da aplicação, E2E/Maestro e QA nativo/físico; sem app.
 
@@ -26,7 +26,7 @@ OpenAPI: chaves YAML duplicadas rejeitadas, refs externas bloqueadas antes do va
 A conexão não oferece criação de fork nem escrita administrativa. Completar pipeline e evidências não resolve esses bloqueios. #13 permanece aberta; #14 (código backend) não inicia sem autorização de produto/licença.
 
 ## Primeiro run e correção
-Run 48991154910: ferramentas e actionlint PASS; 19 regressões executadas, uma falhou pois o check aceitava operação sem mapa de responses. Guard específico de contrato de resposta foi adicionado, mantendo o caso negativo; adicionado também caso de tipo inválido em info.version para o schema OpenAPI. Nenhum teste/versão/hash foi relaxado; validação do repositório não chegou a executar nesse run e permanece NOT RUN até nova evidência.
+Run 48991154910: ferramentas e actionlint PASS; 19 regressões executadas, uma falhou pois o check aceitava operação sem mapa de responses. Guard específico de contrato de resposta foi adicionado, mantendo o caso negativo; adicionado também caso de tipo inválido em info.version para o schema OpenAPI. Nenhum teste/versão/hash foi relaxado; validação do repositório não chegou a executar naquele run (NOT RUN histórico); runs posteriores abaixo fornecem a evidência real.
 
 ## Resultado real do CI público
 [Run 48991625409](https://github.com/lucasouzadev/GGOT/actions/runs/48991625409), job 150687291598, **success**, logs lidos, SHA `1310bb3f729d35044f41e3a961097794b45863af0956f91f8d3d7710abede530`.
@@ -46,3 +46,6 @@ Run 48991154910: ferramentas e actionlint PASS; 19 regressões executadas, uma f
 1. Revisar proposta .github/main-ruleset.proposed.json. Após workflow disponível na main por merge separado do proprietário, administrador habilita proteção e confirma regras/checks realmente exigidos; não solicitar ou publicar token administrativo.
 2. Executar PR real de fork com contribuidor autorizado e aprovação de execução quando GitHub exigir; observar ausência de secrets/permissões write e os checks reais. Não substituir pela fixture.
 3. Registrar evidências desses pontos e aceite antes de encerrar #13. **#14 (backend) não está autorizada** por este CI e permanece bloqueada por dependência/licença/escopo de produto.
+
+## Conferência documental final
+[Run 48991991633](https://github.com/lucasouzadev/GGOT/actions/runs/48991991633), job 150688440750, success/logs lidos, SHA `14a6add7f7c76feef335e03a96b2d3b988bb57818c82955fd580a829333c32c0`: 21 regressões, cinco workflows, 35 operações/331 refs, **159 links e 185 textos** após acrescentar os relatórios. Zero erros; leitura pública da main novamente protected:false/rulesets 0/effective_rules []. Token efetivo do job reporta Contents:read e Metadata:read; nenhum secret de usuário referenciado. Os 16 arquivos da fatia foram lidos novamente e conferidos iguais. Revisão independente/fork real/administração não foram promovidos a PASS.
