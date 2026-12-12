@@ -158,7 +158,7 @@ class NativeQaPolicyTests(unittest.TestCase):
                       workflow_errors(workflow, workflow_path="m1-native-smoke.yml"))
 
 if __name__ == "__main__":
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(PublicCIRegressions)
+    suite = unittest.defaultTestLoader.loadTestsFromModule(__import__(__name__))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     report = {"tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
               "synthetic_fork_policy_regression": True, "real_fork_pr": "NOT RUN"}
