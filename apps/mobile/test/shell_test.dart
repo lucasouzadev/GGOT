@@ -64,6 +64,33 @@ void main() {
     expect(calls, 2);
   });
 
+  testWidgets('overlay actions remain reachable above keyboard insets at 200% text',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 760);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 240);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetViewInsets);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(const GgotApp(preview: true));
+
+    final action = find.text('Ver coleção');
+    for (var attempt = 0;
+        attempt < 8 && action.hitTestable().evaluate().isEmpty;
+        attempt++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -110));
+      await tester.pumpAndSettle();
+    }
+    expect(action.hitTestable(), findsOneWidget);
+    expect(tester.getBottomRight(action).dy, lessThanOrEqualTo(520));
+    await tester.tap(action.hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.text('Sua coleção está vazia.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('paper and action colors meet AA for normal text', () {
     double contrast(Color first, Color second) {
       final a = first.computeLuminance();
