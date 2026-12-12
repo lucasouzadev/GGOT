@@ -11,7 +11,7 @@ actionlint 1.7.12, arquivo Linux AMD64 da release oficial, SHA-256 `8aca8db96f1b
 
 ## G2 atual
 - PASS: inventário/autorização, ferramentas/fontes e casos negativos definidos antes do pipeline.
-- NOT RUN até observar Actions: actionlint, 19 regressões e validações do repositório.
+- NOT RUN até observar Actions: actionlint, 20 regressões e validações do repositório.
 - BLOCKED: PR real de fork, pois MCP não oferece criar fork e nenhum cenário real foi executado. Fixture sintética será identificada separadamente.
 - BLOCKED: branch protection retornou 403 Resource not accessible by integration; rulesets retornou [], branches protected:false, endpoint de regras efetivas rejeitado pela allowlist. Não confirmar leitura/aplicação administrativa inexistente.
 - BLOCKED: revisão independente; auto-revisão identificada.
@@ -24,3 +24,6 @@ OpenAPI: chaves YAML duplicadas rejeitadas, refs externas bloqueadas antes do va
 ## Main — proposta concreta, não aplicada
 .github/main-ruleset.proposed.json propõe exigir PR/check Public CI / policy-and-contracts, resolução de conversas e impedir delete/force push. Zero reviews GitHub obrigatórios enquanto não há revisor elegível além do autor, mantendo aceite humano AGENTS; nenhuma mudança dessa política foi aplicada. Revisar com o proprietário e aplicar com acesso administrativo após workflow estar na main; não anunciar proteção antes de ler estado efetivo e testar rejeição.
 A conexão não oferece criação de fork nem escrita administrativa. Completar pipeline e evidências não resolve esses bloqueios. #13 permanece aberta; #14 (código backend) não inicia sem autorização de produto/licença.
+
+## Primeiro run e correção
+Run 48991154910: ferramentas e actionlint PASS; 19 regressões executadas, uma falhou pois o check aceitava operação sem mapa de responses. Guard específico de contrato de resposta foi adicionado, mantendo o caso negativo; adicionado também caso de tipo inválido em info.version para o schema OpenAPI. Nenhum teste/versão/hash foi relaxado; validação do repositório não chegou a executar nesse run e permanece NOT RUN até nova evidência.

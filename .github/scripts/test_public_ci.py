@@ -92,9 +92,14 @@ class PublicCIRegressions(unittest.TestCase):
         with self.assertRaises(CheckFailure):
             validate_contract(spec)
 
-    def test_invalid_openapi_semantics_are_rejected(self):
+    def test_missing_response_contract_is_rejected(self):
         spec = {"openapi": "3.1.0", "info": {"title": "Synthetic", "version": "0"},
                 "paths": {"/synthetic": {"get": {"operationId": "synthetic"}}}}
+        with self.assertRaises(CheckFailure):
+            validate_contract(spec)
+
+    def test_invalid_openapi_info_type_is_rejected(self):
+        spec = {"openapi": "3.1.0", "info": {"title": "Synthetic", "version": 123}, "paths": {}}
         with self.assertRaises(CheckFailure):
             validate_contract(spec)
 

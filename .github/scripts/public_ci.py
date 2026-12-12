@@ -156,6 +156,8 @@ def validate_contract(spec):
     for item in spec.get("paths", {}).values():
         for method, operation in item.items():
             if method.lower() in {"get", "put", "post", "delete", "patch", "options", "head", "trace"}:
+                if not isinstance(operation.get("responses"), dict) or not operation["responses"]:
+                    raise CheckFailure("Operation response contract is required")
                 operation_ids.append(operation.get("operationId"))
     if any(not value for value in operation_ids) or len(set(operation_ids)) != len(operation_ids):
         raise CheckFailure("Missing or duplicate operationId")
