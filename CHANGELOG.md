@@ -68,3 +68,9 @@
 - #11 aceita no escopo toolchain e escolha dos identificadores; pré-flight Actions e PRs #38/#39 vinculados. Propostas e verificações legais/nativas futuras preservadas.
 - #12 avança pelo dry-run em cópia descartável no GitHub Actions: profile standard com --public-ci como diagnóstico, snapshots antes/depois e relatório sanitizado.
 - Nenhuma instalação final, hook, código de produto, build, deploy ou merge nesta fatia; resultado Actions pendente até observação.
+
+## M1-T03 — dry-run observado
+- Run 48970483731 success; logs lidos: exit 0, cópia descartável intacta (94 entradas), 89 writes previstos, 1 merge, 1 keep AGENTS, 0 SKIP. Nenhum arquivo de kit instalado ou hook executado.
+- Perfil public-ci omite quatro skills obrigatórias de QA/segurança; proposta standard sem o flag requer geração/revisão autorizadas, nove arquivos adicionais identificados estaticamente.
+- Relatório sanitizado, plano por lotes e handoff atualizados; #12 permanece aberta, instalação e G2 instalado NOT RUN.
+- Preflight 48970483513 também success, doctor com avisos preservados. Nenhum app, build, deploy, licença ou merge nesta entrega.
