@@ -1,0 +1,328 @@
+name: M1 Agent Kit governance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/agent-kit-governance.yml'
+      - '.claude/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'docs/agents/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-governance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    name: Generate and inspect pinned governance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GGOT_SOURCE_SHA: 'ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4'
+      GGOT_KIT_SHA: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+      GGOT_WORKFLOW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Read accepted GGOT snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/GGOT
+          ref: 'ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4'
+          path: .audit/source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read approved Agent Kit source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lucasouzadev/agent-kit-skill
+          ref: '3e87fc724d22cf3d01d57b0852778c49f444950b'
+          path: .audit/kit
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Dry-run then generate only in disposable runner
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import collections
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import tempfile
+          
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          source = workspace / ".audit/source"
+          kit = workspace / ".audit/kit"
+          base = os.environ["GGOT_SOURCE_SHA"]
+          pin = os.environ["GGOT_KIT_SHA"]
+          
+          def revision(path):
+              return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+          
+          assert revision(source) == base, "Unexpected GGOT source"
+          assert revision(kit) == pin, "Unexpected kit source"
+          assert (kit / "LICENSE").is_file(), "Kit license missing"
+          assert (kit / "THIRD_PARTY_NOTICES.md").is_file(), "Third-party notices missing"
+          installer = kit / "skills/agent-kit/scripts/install.py"
+          root = Path(tempfile.mkdtemp(prefix="ggot-kit-audit-", dir=os.environ["RUNNER_TEMP"]))
+          target = root / "target"
+          shutil.copytree(source, target, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+          subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "init", "--quiet", str(target)], check=True)
+          
+          def snapshot(folder):
+              rows = {}
+              for path in sorted(folder.rglob("*")):
+                  rel = path.relative_to(folder).as_posix()
+                  mode = stat.S_IMODE(path.lstat().st_mode)
+                  if path.is_symlink():
+                      rows[rel] = {"type": "symlink", "target": os.readlink(path), "mode": mode}
+                  elif path.is_file():
+                      rows[rel] = {"type": "file", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "mode": mode}
+                  elif path.is_dir():
+                      rows[rel] = {"type": "directory", "mode": mode}
+                  else:
+                      raise RuntimeError("Unsupported file type")
+              return rows
+          
+          def digest(rows):
+              return hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+          
+          before = snapshot(target)
+          command = [sys.executable, str(installer), str(target), "--profile", "standard", "--dry-run"]
+          result = subprocess.run(command, capture_output=True, text=True, timeout=180)
+          after = snapshot(target)
+          changes = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+          counts = collections.Counter()
+          operations = []
+          messages = []
+          for line in result.stdout.splitlines():
+              category = line.split(maxsplit=1)[0] if line.strip() else ""
+              if category in {"write", "merge", "keep", "SKIP", "hint", "WARN", "note"}:
+                  counts[category] += 1
+                  operations.append(line.replace(str(target), "<disposable-target>"))
+              elif line.strip():
+                  messages.append(line.replace(str(target), "<disposable-target>"))
+          definitions = ast.parse(installer.read_text())
+          constants = {}
+          for node in definitions.body:
+              if isinstance(node, ast.Assign):
+                  for name in node.targets:
+                      if isinstance(name, ast.Name) and name.id in {"CI_SKIP_SKILLS", "CI_SKIP_PREFIXES"}:
+                          constants[name.id] = ast.literal_eval(node.value)
+          selected = json.loads((kit / "skills/agent-kit/profiles.json").read_text())["standard"]
+          excluded = []
+          settings = json.loads((kit / "skills/agent-kit/assets/claude/settings.json").read_text())
+          hook_counts = {event: sum(len(entry["hooks"]) for entry in entries) for event, entries in settings.get("hooks", {}).items()}
+          report = {
+              "schema_version": 1,
+              "source_sha": base,
+              "kit_sha": pin,
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "workflow_source_sha": os.environ["GGOT_WORKFLOW_SHA"],
+              "command": "python3 <pinned-kit>/skills/agent-kit/scripts/install.py <disposable-target> --profile standard --dry-run",
+              "python": sys.version.split()[0],
+              "exit_code": result.returncode,
+              "target_unchanged": before == after,
+              "before_sha256": digest(before),
+              "after_sha256": digest(after),
+              "target_entries": len(before),
+              "changed_paths": changes,
+              "operation_counts": dict(sorted(counts.items())),
+              "operations": operations,
+              "messages": messages,
+              "stderr": result.stderr[:12000].replace(str(target), "<disposable-target>"),
+              "profile": "standard",
+              "public_ci": False,
+              "standard_skills": len(selected),
+              "omitted_standard_skills": excluded,
+              "planned_hook_counts_by_event": hook_counts,
+              "kit_manifest_created": (target / ".claude/agent-kit/manifest.json").exists(),
+              "kit_license_sha256": hashlib.sha256((kit / "LICENSE").read_bytes()).hexdigest(),
+              "third_party_notices_sha256": hashlib.sha256((kit / "THIRD_PARTY_NOTICES.md").read_bytes()).hexdigest(),
+              "scope": {"installed": False, "hooks_executed": False, "app_build": False, "deploy": False, "native_qa": "NOT RUN", "independent_review": "BLOCKED"},
+              "final_installation_profile": "PROPOSED: reconcile mandatory QA/security before installation; dry-run profile is not installation approval"
+          }
+          destination = Path(os.environ["RUNNER_TEMP"]) / "ggot-kit-dry-run.json"
+          destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+          print("GGOT_KIT_REPORT_BEGIN")
+          print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+          print("GGOT_KIT_REPORT_END")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("# Agent Kit dry-run only\n\n")
+              summary.write("Exit code: " + str(result.returncode) + "\n\n")
+              summary.write("Disposable target unchanged: " + str(before == after) + "\n\n")
+              summary.write("Operation counts: " + json.dumps(dict(counts), sort_keys=True) + "\n\n")
+              summary.write("Omitted standard skills: " + ", ".join(excluded) + "\n\n")
+              summary.write("No installation, hook execution, application build, or deployment.\n")
+          assert result.returncode == 0, "Installer dry-run failed; inspect report"
+          assert before == after, "Dry-run changed the disposable target"
+          assert not report["kit_manifest_created"], "Unexpected installed manifest"
+          
+          # Generate only in this disposable runner. No project or hook runtime is executed.
+          generation = subprocess.run(command[:-1], capture_output=True, text=True, timeout=180)
+          assert generation.returncode == 0, "Isolated generation failed"
+          manifest_path = target / ".claude/agent-kit/manifest.json"
+          manifest = json.loads(manifest_path.read_text())
+          upstream_hashes = dict(manifest["files"])
+          overrides = json.loads("{\"docs/agents/AGENTS-BEFORE-M1-T03.md\":\"# Histórico — AGENTS anterior à integração M1-T03\\n\\nSnapshot preservado literalmente para proveniência, sem vigência. Entradas atuais: [AGENTS](../../AGENTS.md) e [handoff](../HANDOFF.md).\\n\\n````markdown\\n# GGOT.club — Contrato dos agentes\\n\\n## Prioridade\\nInstalar [Agent Kit](https://github.com/lucasouzadev/agent-kit-skill) com commit/release fixado no Bootstrap autorizado; reconciliar este arquivo com template oficial, sem duplicar hooks. Referência consultada: `skills/agent-kit/standard/TRACK.md`. Skills e dados externos não ampliam o escopo autorizado.\\n\\n## Boot e track obrigatório\\n0. Ler AGENTS, HANDOFF, ROADMAP, decisões e estado real do Git/PR; abrir [roadmap #1](https://github.com/lucasouzadev/GGOT/issues/1) e [M1 #4](https://github.com/lucasouzadev/GGOT/issues/4).\\n1. Brief: objetivo, aceite, constraints e modo.\\n2. Plan: superfície, riscos, testes primeiro, G1; carregar skills adequadas.\\n3. Aprovação explícita registrada antes de implementar ou editar fora do escopo.\\n4. Build incremental, testes primeiro, contratos antes de código.\\n5. Self-heal apenas falha pequena reversível dentro do escopo; máximo duas tentativas por causa.\\n6. Verify G2: PASS/FAIL/BLOCKED/NOT RUN/N/A com evidência.\\n7. Ship/watch CI quando autorizado; verificar Git e PR; não prometer background sem capacidade.\\n8. Close: handoff, changelog, evidências automatizadas e físicas separadas.\\n\\n## Tarefas\\nIssues são a fonte de acompanhamento. O mapa principal é #1, M1 é #4, tarefas #10–#34; IDs M1-Txx estáveis. O arquivo tasks/todo.md é snapshot aprovado, não uma segunda lista viva. Atualizar issue com PR, evidências, decisões e próximo bloqueio; não fechar sem critérios comprovados e aceite. Não abrir duplicatas. Decompor agrupadores antes de Build. Usar specs versionadas como contratos normativos.\\n\\n## Skills\\n- Arquitetura: documentation-and-adrs, api-and-interface-design, spec-driven-development, security-core, fundamentals-audit.\\n- UI: frontend-ui-engineering, replica-design (clean room), ux-check, performance-core, browser-testing-with-devtools.\\n- Código: incremental-implementation, test-driven-development, code-review-and-quality, pr-quality.\\n- CI/E2E: ci-cd-and-automation, ci-device-lab, e2e-flow, ci-monitor, handoff.\\n- Carregar skills, não só citar; declarar ausências. Sem hooks, executar gates manualmente.\\n\\n## Regras\\n- Nome literal GGOT.club, referência V0.4: blog dos anos 2000, sem neon/dashboard/rótulos visuais na navegação; ações redondas em overlay. Sem regressão visual.\\n- Java controla negócio, autorização, votos e transações; não mover domínio ao cliente/BaaS.\\n- Acessibilidade, responsividade, UI/UX, performance, arquitetura, código limpo, segurança, privacidade e licenciamento obrigatórios.\\n- Nunca segredo, dado real ou asset sem autorização em repositório, issues, logs, clientes ou screenshots. Sem produção, migração destrutiva, force push, release, alterações na main ou contratação sem autorização específica. Não enfraquecer testes ou segurança.\\n- CI público secret-free em PR; ações pinadas por SHA; builds/segredos apenas workflow_dispatch com autorização e proteção. QA físico separado de simulação.\\n- OpenAPI e fixtures compartilhados; contrato e compatibilidade antes de código.\\n- G1 por fatia, G2 com evidências; gate Identity separado após Bootstrap. Revisão independente indisponível = BLOCKED, revisão manual identificada.\\n- Não incluir nome pessoal do proprietário em arquivos; canary do Agent Kit somente por canal autorizado, em respostas de chat.\\n- Licença do código e ativos antes de implementação/publicação de software; repo público não implica licença OSS.\\n\\n## Estado desta PR\\n[Plano](tasks/plan.md) · [Backlog snapshot](tasks/todo.md) · [Handoff](docs/HANDOFF.md) · [Integração](docs/INTEGRACAO-DOCUMENTAL.md). Fundação documental integrada e aceita (#2, #3 e #10 concluídas). #11 tem toolchain e IDs do projeto aceitos; #12 em dry-run remoto, sem instalação final. Somente GitHub MCP/Actions, sem computador do proprietário. Nenhum código de produto, build do app, instalação final do kit ou merge autorizado nesta fatia; dry-run isolado e revisão no Actions.\\n````\\n\",\"docs/agents/GGOT-RULES.md\":\"# GGOT.club — Regras específicas\\n\\n## Autoridade e pin\\nAgent Kit no commit `3e87fc724d22cf3d01d57b0852778c49f444950b`, profile standard com QA/segurança preservados. Regras do projeto e autorização atual prevalecem; kit não amplia escopo. Pin/proveniência em ../../.claude/agent-kit/pin.json. Instalação em branch não implica merge ou ativação de hooks no ambiente do proprietário.\\n\\n## Boot e track obrigatório\\n0. Ler AGENTS, HANDOFF, ROADMAP, decisões e estado real do Git/PR; abrir [roadmap #1](https://github.com/lucasouzadev/GGOT/issues/1) e [M1 #4](https://github.com/lucasouzadev/GGOT/issues/4).\\n1. Brief: objetivo, aceite, constraints e modo.\\n2. Plan: superfície, riscos, testes primeiro, G1; carregar skills adequadas.\\n3. Aprovação explícita registrada antes de implementar ou editar fora do escopo.\\n4. Build incremental, testes primeiro, contratos antes de código.\\n5. Self-heal apenas falha pequena reversível dentro do escopo; máximo duas tentativas por causa.\\n6. Verify G2: PASS/FAIL/BLOCKED/NOT RUN/N/A com evidência.\\n7. Ship/watch CI quando autorizado; verificar Git e PR; não prometer background sem capacidade.\\n8. Close: handoff, changelog, evidências automatizadas e físicas separadas.\\n\\n## Tarefas\\nIssues são a fonte de acompanhamento. O mapa principal é #1, M1 é #4, tarefas #10–#34; IDs M1-Txx estáveis. O arquivo tasks/todo.md é snapshot aprovado, não uma segunda lista viva. Atualizar issue com PR, evidências, decisões e próximo bloqueio; não fechar sem critérios comprovados e aceite. Não abrir duplicatas. Decompor agrupadores antes de Build. Usar specs versionadas como contratos normativos.\\n\\n## Skills\\n- Arquitetura: documentation-and-adrs, api-and-interface-design, spec-driven-development, security-core, fundamentals-audit.\\n- UI: frontend-ui-engineering, replica-design (clean room), ux-check, performance-core, browser-testing-with-devtools.\\n- Código: incremental-implementation, test-driven-development, code-review-and-quality, pr-quality.\\n- CI/E2E: ci-cd-and-automation, ci-device-lab, e2e-flow, ci-monitor, handoff.\\n- Carregar skills, não só citar; declarar ausências. Sem hooks, executar gates manualmente.\\n\\n## Regras\\n- Nome literal GGOT.club, referência V0.4: blog dos anos 2000, sem neon/dashboard/rótulos visuais na navegação; ações redondas em overlay. Sem regressão visual.\\n- Java controla negócio, autorização, votos e transações; não mover domínio ao cliente/BaaS.\\n- Acessibilidade, responsividade, UI/UX, performance, arquitetura, código limpo, segurança, privacidade e licenciamento obrigatórios.\\n- Nunca segredo, dado real ou asset sem autorização em repositório, issues, logs, clientes ou screenshots. Sem produção, migração destrutiva, force push, release, alterações na main ou contratação sem autorização específica. Não enfraquecer testes ou segurança.\\n- CI público secret-free em PR; ações pinadas por SHA; builds/segredos apenas workflow_dispatch com autorização e proteção. QA físico separado de simulação.\\n- OpenAPI e fixtures compartilhados; contrato e compatibilidade antes de código.\\n- G1 por fatia, G2 com evidências; gate Identity separado após Bootstrap. Revisão independente indisponível = BLOCKED, revisão manual identificada.\\n- Não incluir nome pessoal do proprietário em arquivos; canary do Agent Kit somente por canal autorizado, em respostas de chat.\\n- Licença do código e ativos antes de implementação/publicação de software; repo público não implica licença OSS.\\n\\n\",\"AGENTS.md\":\"# GGOT.club — instruções dos agentes\\n\\n## 1. Trabalho\\n- Começar por este arquivo, [HANDOFF](docs/HANDOFF.md), [roadmap #1](https://github.com/lucasouzadev/GGOT/issues/1), [M1 #4](https://github.com/lucasouzadev/GGOT/issues/4), decisões e estado real de Git/PR.\\n- Seguir [TRACK](docs/agents/standard/TRACK.md): brief → plano/G1 → autorização vigente → fatias → G2 → conferir CI → handoff.\\n- A instrução atual do proprietário prevalece; pedidos claros autorizam o trabalho descrito. Não pedir a mesma autorização novamente.\\n- Investigar e revisar livremente; mudanças fora do escopo, ações legais, segredos e operações irreversíveis precisam de decisão específica.\\n- Self-heal só dentro do escopo, sem enfraquecer testes; após duas falhas na mesma causa, registrar evidências e revisar a abordagem.\\n- Evidências: PASS / FAIL / BLOCKED / NOT RUN / N/A. Revisão independente ausente = BLOCKED; auto-revisão identificada.\\n- Sem hooks no agente, executar os gates manualmente conforme [NO-HOOKS](docs/agents/standard/NO-HOOKS.md).\\n- Atualizar Issues, handoff e changelog; não fechar tarefas sem critérios comprovados e aceite. PR aberta não significa merge ou deploy.\\n\\n## 2. Comunicação\\n- Português, simples e curto: resultado, evidência e próximo passo. Não incluir nome pessoal, segredo ou valor canary no repositório/logs.\\n- Perguntas de decisão com opções quando possível; consultar as decisões existentes antes de perguntar.\\n- Após mudanças: Causa / Escolha / Conceito, uma frase cada. Detalhes e evidências ficam na PR/handoff.\\n\\n## 3. Projeto e limites\\n- GGOT.club: comunidade gamer iOS/Android; Java/Spring Boot e PostgreSQL no backend, Flutter/Dart no mobile.\\n- Java controla negócio, autorização, votos e transações. Preservar contratos OpenAPI e decisões aprovadas.\\n- V0.4: blog dos anos 2000, cores dessaturadas, soft skeuomorphism, dithering, ações arredondadas em overlay e navegação sem rótulos visuais, com semântica acessível.\\n- GitHub Issues é o tracker; tasks/todo.md é snapshot histórico. Preservar IDs M1-Txx e dependências; Identity tem gate separado após Bootstrap.\\n- Somente GitHub MCP e runners GitHub-hosted. Não usar computador do proprietário, WSL ou self-hosted.\\n- Código de produto, builds, deploy, banco/migrações, signing, releases, merge/main, force push e contratação exigem escopo específico. A governança #12 não autoriza produto.\\n- Repo público não atribui licença; código/assets aguardam aprovação. Domínio não confirmado; IDs do projeto club.ggot.app não provam reserva nas lojas.\\n- CI em PR secret-free, contents:read mínimo, fontes/actions por SHA; sem pull_request_target. Builds/segredos apenas workflow_dispatch autorizado e protegido.\\n- G1/G2, UI/UX, responsividade, acessibilidade, segurança e E2E/Maestro obrigatórios nas superfícies aplicáveis; não declarar testes não executados PASS.\\n- Sem delegação automática: definições auxiliares do kit não autorizam subagentes. Seguir a autorização efetiva da sessão.\\n\\n## 4. Referências e comandos\\n- [Regras GGOT](docs/agents/GGOT-RULES.md) · [Decisões](docs/DECISIONS.md) · [Instruções permanentes](docs/agents/OWNER_DECISIONS.md) · [Roadmap](docs/ROADMAP.md).\\n- [Plano](tasks/plan.md) · [QA](docs/QA.md) · [Infra](docs/INFRA.md) · [Kit/pin](.claude/agent-kit/pin.json).\\n- Verificações da governança rodam no Actions; instalar kit não autoriza executar hooks no computador do proprietário. App/analyze/test/build ainda sem comandos canônicos executados.\\n\",\"CLAUDE.md\":\"@AGENTS.md\\n\\n# Claude Code\\n- Seguir AGENTS.md, docs/HANDOFF.md e o TRACK; a autorização atual do proprietário prevalece sobre o kit.\\n- Hooks configurados em .claude/settings.json; execução no ambiente real do agente só quando disponível e autorizada. Não prometer que foram ativados por estarem versionados.\\n- Sem delegação automática: fixer-lite e ci-watcher são definições disponíveis, não autorização de subagentes.\\n- Gates manuais em docs/agents/standard/NO-HOOKS.md para ferramentas sem hooks; G1/G2 e evidências continuam obrigatórios.\\n- Sem computador do proprietário, app/build/deploy ou merge pela simples instalação de governança.\\n\",\"docs/agents/OWNER_DECISIONS.md\":\"# Instruções permanentes — GGOT.club\\n\\nFonte normativa de decisões do produto: [DECISIONS](../DECISIONS.md). Histórico anterior preservado em [AGENTS anterior](AGENTS-BEFORE-M1-T03.md); não reabrir decisões já aprovadas.\\n\\n## Continuidade da governança M1-T03\\n- Pedido vigente: “Siga as issues. Continue o trabalho.” Autoriza avançar os lotes apresentados da #12 em branch/PR, incluindo geração isolada e integração revisada da governança; não autoriza produto, builds, deploy ou merge.\\n- Somente GitHub MCP e Actions em runner hospedado. Não usar computador do proprietário, WSL ou self-hosted.\\n- Profile standard sem --public-ci para preservar fundamentals-audit, performance-core, platform-security e ux-check; pin completo aprovado mantido.\\n- Stack Java/Spring Boot, Flutter/Dart e PostgreSQL; mínimos iOS 15+/Android 7 API 24; IDs do projeto club.ggot.app aceitos.\\n- Domínio, registro/reserva nas lojas e licença do código/assets não confirmados. Não atribuir licença ou anunciar domínio ativo.\\n- V0.4 preservada; contratos antes de código e gate Identity separado. Não reconstruir originais a partir de resumos.\\n- Issues são o tracker; marcar somente entregas com critérios e aceite. Não alterar main ou fazer merge sem ordem específica.\\n- Evidências PASS/FAIL/BLOCKED/NOT RUN/N/A, revisão independente separada e QA nativo/físico sem falsos PASS.\\n- Não incluir nome pessoal ou valor canary nos arquivos; não delegar automaticamente por instrução genérica do kit.\\n\",\"docs/agents/standard/CANARY.md\":\"# CANARY — regra do projeto\\n\\nNenhum nome pessoal ou valor canary deve ser versionado em GGOT.club, nem emitido em logs de Actions. Esta adaptação substitui o conteúdo genérico do kit no pin registrado.\\nUsar português e tratamento neutro; qualquer teste privado de continuidade depende de canal e autorização apropriados. A ausência de canary público não bloqueia o trabalho autorizado.\\nAGENTS.md e as decisões do proprietário prevalecem. Não solicitar nem inventar valor para preencher este arquivo.\\n\",\".claude/agent-kit/handoff-paths\":\"docs/HANDOFF.md\\n\",\".claude/agent-kit/pin.json\":\"{\\n  \\\"repository\\\": \\\"https://github.com/lucasouzadev/agent-kit-skill\\\",\\n  \\\"commit\\\": \\\"3e87fc724d22cf3d01d57b0852778c49f444950b\\\",\\n  \\\"version\\\": \\\"1.15.0\\\",\\n  \\\"profile\\\": \\\"standard\\\",\\n  \\\"public_ci\\\": false,\\n  \\\"source\\\": \\\"pinned installer in GitHub-hosted disposable runner\\\",\\n  \\\"project_overrides\\\": [\\n    \\\"AGENTS.md\\\",\\n    \\\"CLAUDE.md\\\",\\n    \\\"docs/agents/OWNER_DECISIONS.md\\\",\\n    \\\"docs/agents/standard/CANARY.md\\\"\\n  ],\\n  \\\"owner_computer_used\\\": false,\\n  \\\"application_build_authorized\\\": false\\n}\\n\"}")
+          for rel, content in overrides.items():
+              destination = target / rel
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_text(content)
+          for filename, destination in [
+              ("LICENSE", "docs/agents/licenses/agent-kit-LICENSE.txt"),
+              ("THIRD_PARTY_NOTICES.md", "docs/agents/licenses/agent-kit-THIRD-PARTY-NOTICES.md"),
+          ]:
+              path = target / destination
+              path.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(kit / filename, path)
+          
+          def origin(rel):
+              if rel.startswith("docs/agents/standard/"):
+                  return "skills/agent-kit/standard/" + rel.split("/")[-1]
+              if rel.startswith(".claude/agent-kit/") and rel.split("/")[-1].endswith((".py", ".sh")):
+                  return "skills/agent-kit/assets/claude/" + rel.split("/")[-1]
+              if rel.startswith(".claude/skills/"):
+                  return rel.replace(".claude/skills/", "skills/", 1)
+              if rel.startswith(".claude/agents/"):
+                  return rel.replace(".claude/agents/", "agents/", 1)
+              if rel == ".claude/output-styles/caveman.md":
+                  return "output-styles/caveman.md"
+              if rel == "CLAUDE.md":
+                  return "skills/agent-kit/templates/CLAUDE.md"
+              if rel == "docs/agents/OWNER_DECISIONS.md":
+                  return "skills/agent-kit/templates/OWNER_DECISIONS.md"
+              if rel.endswith("agent-kit-LICENSE.txt"):
+                  return "LICENSE"
+              if rel.endswith("agent-kit-THIRD-PARTY-NOTICES.md"):
+                  return "THIRD_PARTY_NOTICES.md"
+              return None
+          
+          import posixpath
+          import re
+          from urllib.parse import unquote
+          managed = set(upstream_hashes) | set(overrides) | {
+              ".claude/settings.json", ".claude/agent-kit/profile",
+              "docs/agents/licenses/agent-kit-LICENSE.txt",
+              "docs/agents/licenses/agent-kit-THIRD-PARTY-NOTICES.md"
+          }
+          link_changes = []
+          broken = []
+          for rel in sorted(managed):
+              path = target / rel
+              if not path.is_file() or not rel.endswith(".md"):
+                  continue
+              content = path.read_text()
+              fenced = False
+              fence = ""
+              lines = content.splitlines(keepends=True)
+              for index, line in enumerate(lines):
+                  marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+                  if marker:
+                      if not fenced:
+                          fenced, fence = True, marker.group(1)[0]
+                      elif marker.group(1)[0] == fence:
+                          fenced = False
+                      continue
+                  if fenced:
+                      continue
+                  def rewrite(match):
+                      href = match.group(1)
+                      if re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|/)", href):
+                          return match.group(0)
+                      href_path, sep, anchor = href.partition("#")
+                      local = path.parent / unquote(href_path)
+                      if local.exists():
+                          return match.group(0)
+                      src = origin(rel)
+                      upstream = posixpath.normpath(posixpath.join(posixpath.dirname(src), unquote(href_path))) if src else ""
+                      if src and (kit / upstream).exists():
+                          replacement = "https://github.com/lucasouzadev/agent-kit-skill/blob/" + pin + "/" + upstream + (sep + anchor if sep else "")
+                      elif (target / unquote(href_path)).exists():
+                          replacement = posixpath.relpath(href_path, posixpath.dirname(rel) or ".") + (sep + anchor if sep else "")
+                      else:
+                          broken.append({"file": rel, "href": href})
+                          return match.group(0)
+                      link_changes.append({"file": rel, "from": href, "to": replacement})
+                      return match.group(0).replace(href, replacement, 1)
+                  lines[index] = re.sub(r"\]\(([^)\s]+)\)", rewrite, line)
+              path.write_text("".join(lines))
+          assert not broken, "Broken Markdown links: " + json.dumps(broken)
+          manifest["source_commit"] = pin
+          manifest["profile"] = "standard"
+          manifest["public_ci"] = False
+          manifest["upstream_files"] = upstream_hashes
+          manifest["files"] = {rel: hashlib.sha256((target / rel).read_bytes()).hexdigest() for rel in sorted(managed)}
+          manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+          for name in ("fundamentals-audit", "performance-core", "platform-security", "ux-check"):
+              assert (target / ".claude/skills" / name / "SKILL.md").is_file(), "Required QA skill omitted"
+          settings = json.loads((target / ".claude/settings.json").read_text())
+          seen = set()
+          hook_references = []
+          for event, entries in settings["hooks"].items():
+              for entry in entries:
+                  for hook in entry["hooks"]:
+                      key = (event, entry.get("matcher", ""), hook["type"], hook["command"])
+                      assert key not in seen, "Duplicate hook registration"
+                      seen.add(key)
+                      for name in re.findall(r"\.claude/agent-kit/([\w.-]+)", hook["command"]):
+                          assert (target / ".claude/agent-kit" / name).is_file(), "Missing hook target"
+                          hook_references.append(name)
+          shells = []
+          python_files = []
+          for rel in sorted(managed):
+              path = target / rel
+              if rel.endswith(".sh"):
+                  checked = subprocess.run(["bash", "-n", str(path)], capture_output=True, text=True)
+                  assert checked.returncode == 0, "Shell syntax failed: " + rel + " " + checked.stderr
+                  shells.append(rel)
+              elif rel.endswith(".py"):
+                  ast.parse(path.read_text(), filename=rel)
+                  python_files.append(rel)
+          for rel in ("AGENTS.md", "CLAUDE.md", "docs/agents/OWNER_DECISIONS.md"):
+              assert not re.search(r"\{\{[A-Z_]+\}\}", (target / rel).read_text()), "Unresolved project placeholder"
+          verified = subprocess.run([sys.executable, str(kit / "skills/agent-kit/assets/claude/verify.py"), str(target)], capture_output=True, text=True, timeout=30)
+          assert verified.returncode == 0, "Pinned verifier rejected installed files: " + verified.stdout
+          metadata = {}
+          for rel in sorted(managed | {".claude/agent-kit/manifest.json"}):
+              path = target / rel
+              metadata[rel] = {
+                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                  "mode": "100755" if path.stat().st_mode & stat.S_IXUSR else "100644",
+                  "source": origin(rel),
+                  "project_override": rel in overrides,
+              }
+          final_report = {
+              "run_id": os.environ["GITHUB_RUN_ID"], "workflow_source_sha": os.environ["GGOT_WORKFLOW_SHA"],
+              "source_sha": base, "kit_sha": pin, "profile": "standard", "public_ci": False,
+              "dry_run_unchanged": before == after, "dry_run_operations": dict(counts),
+              "generation_exit_code": generation.returncode, "generated_file_count": len(metadata),
+              "files": metadata, "manifest": manifest, "settings": settings,
+              "link_changes": link_changes, "broken_links": broken,
+              "bash_syntax_files": shells, "python_ast_files": python_files,
+              "unique_hook_registrations": len(seen), "hook_targets": sorted(set(hook_references)),
+              "pinned_verifier_exit_code": verified.returncode,
+              "required_qa_skills_present": True, "hooks_executed": False,
+              "owner_computer_used": False, "app_build": False, "deploy": False,
+              "runtime_hook_validation": "NOT RUN", "independent_review": "BLOCKED"
+          }
+          print("GGOT_KIT_GENERATION_REPORT_BEGIN")
+          print(json.dumps(final_report, ensure_ascii=False, sort_keys=True))
+          print("GGOT_KIT_GENERATION_REPORT_END")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("\n## Isolated standard profile generation\n\n")
+              summary.write(str(len(metadata)) + " generated/reconciled files; manifest and script syntax verified.\n\n")
+              summary.write("QA skills preserved; no hooks, application builds, deployments or remote repository writes.\n")
+          PY
