@@ -1,0 +1,22 @@
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+key.properties
+
+# Local tooling, caches and generated outputs
+__pycache__/
+*.py[cod]
+.venv/
+.dart_tool/
+build/
+.toolchain/
+.verify/
+.audit/

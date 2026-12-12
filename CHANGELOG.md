@@ -86,3 +86,15 @@
 - Run 48972148486 success, logs lidos no SHA 8bbd9dcb71f8d1765e44f1667d3ab26290af583899988cc06df6f17012e989ef: 107 hashes do manifest, 10 bash -n, 11 AST Python, 11 hooks únicos/PreCompact auto e manual, 25 links inline e verifier fixado exit 0.
 - 114 arquivos remotos conferidos iguais; quatro skills QA preservadas. Relatório instalado versionado; main intacta e nenhuma execução de hook no ambiente do proprietário.
 - #12 pronta para revisão/aceite da integração na PR #40; não fechada antecipadamente. Próxima #13, CI público. Nenhum produto/build/deploy/merge.
+
+## M1-T03 aceita / M1-T04 CI público
+- Proprietário aprovou a #12 e avanço à #13; issue encerrada e checklist M1 marcado, PR #40 ainda sem merge.
+- CI público com mínimo privilégio, action/source pins, lock completo de ferramentas, actionlint e regressões negativas; sem app/build/deploy.
+- Requisitos de main preparados como proposta, não aplicados: conexão 403 para branch protection e sem criação de fork; #13 mantém esses bloqueios explícitos.
+- Lock de 19 wheels/hash e actionlint comprovado no Actions; execução dos checks pendente até observar. Handoff/G1 atualizados na PR empilhada #41.
+
+## M1-T04 — checks observados e bloqueios confirmados
+- Public CI 48991625409 success no SHA 1310bb3f729d35044f41e3a961097794b45863af0956f91f8d3d7710abede530: actionlint, 21 regressões, cinco workflows, OpenAPI 35 operações/331 refs, 155 links e varredura limitada em 184 textos. Sem app/build/deploy.
+- Primeiro run identificou falta de guard de contrato responses; critério mantido e cobertura ampliada para tipo inválido de schema e secrets globais.
+- Actions confirmou publicamente main protected:false, rulesets 0 e effective_rules []; nenhuma autenticação/mutação administrativa. Proposta de ruleset fixa contexto real e GitHub Actions ID 15368, sem aplicar proteção.
+- #12 aceita/encerrada; #13 continua aberta por PR real de fork e proteção administrativa/decisão do proprietário. Evidências e handoff atualizados; sem merge.

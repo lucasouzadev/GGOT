@@ -1,0 +1,83 @@
+{
+  "automated_checks": {
+    "app_build": false,
+    "commit_sha": "14a6add7f7c76feef335e03a96b2d3b988bb57818c82955fd580a829333c32c0",
+    "context": {
+      "event": "pull_request",
+      "privileged_operations_enabled": false,
+      "pull_request_fork": false
+    },
+    "deploy": false,
+    "independent_review": "BLOCKED",
+    "main_protection": "BLOCKED: administration unavailable to connector; no write attempted",
+    "markdown": {
+      "first_party_heading_anchors": 0,
+      "relative_links": 159
+    },
+    "native_qa": "NOT RUN",
+    "openapi": {
+      "local_references": 331,
+      "operations": 35
+    },
+    "real_fork_run": "NOT RUN",
+    "result": "PASS",
+    "run_id": "48991991633",
+    "secret_scan_scope": "bounded patterns, tracked UTF-8 text <= 2 MB; not a full security audit",
+    "text_files_secret_scanned": 185,
+    "workflow_files": 5
+  },
+  "regression_tests": {
+    "errors": 0,
+    "failures": 0,
+    "real_fork_pr": "NOT RUN",
+    "synthetic_fork_policy_regression": true,
+    "tests": 21
+  },
+  "main_metadata": {
+    "administrative_protection": "BLOCKED: connector lacks administration; proposal not applied",
+    "authentication_used": false,
+    "mutation_attempted": false,
+    "observations": {
+      "branch": {
+        "http": 200,
+        "protected": false
+      },
+      "effective_rules": {
+        "http": 200,
+        "rules": []
+      },
+      "rulesets": {
+        "count": 0,
+        "http": 200
+      }
+    },
+    "protection_applied": false,
+    "run_id": "48991991633"
+  },
+  "provenance": {
+    "run_url": "https://github.com/lucasouzadev/GGOT/actions/runs/48991991633",
+    "job_id": 150688440750,
+    "logs_read_via": "GitHub MCP",
+    "source_commit": "14a6add7f7c76feef335e03a96b2d3b988bb57818c82955fd580a829333c32c0",
+    "files_readback_equal": 16
+  },
+  "issue_status": "BLOCKED: administrative protection/owner decision and real fork PR not completed",
+  "history": [
+    {
+      "run": 48991154910,
+      "status": "failure",
+      "detail": "19 regressions, one failed: missing response contract was not rejected; repository checks skipped."
+    },
+    {
+      "run": 48991322684,
+      "status": "success",
+      "detail": "Explicit response-contract guard and schema type case; 20 regressions passed."
+    },
+    {
+      "run": 48991433080,
+      "status": "success",
+      "detail": "Workflow-level secret references also rejected; 21 regressions passed."
+    }
+  ],
+  "earlier_verified_run": 48991625409
+}
