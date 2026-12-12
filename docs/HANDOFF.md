@@ -1,23 +1,23 @@
-# Handoff — M1-T02 / matriz e pin aprovados
+# Handoff — M1-T02 / validação via GitHub Actions
 
 ## Objetivo e autorização
-Concluir #11 (toolchain e identificadores) do GGOT.club. Matriz de versões/pin da PR #38 aprovada explicitamente pelo proprietário: “Aprovo”. Mínimos iOS 15+ e Android 7/API 24 já aprovados. Identificador `club.ggot.app` permanece candidato e domínio não confirmado, por escolha do proprietário.
-Aprovação não inclui instalação do kit, código de produção, builds, deploy, release, licença ou alterações de sistema. Nenhuma aprovação adicional foi inferida.
+Validar matriz/pin aprovados da #11 em **GitHub Actions**, conforme instrução explícita do proprietário: não utilizar seu computador. Não executar comandos, preparar SDKs, instalar pacotes ou usar WSL/runner self-hosted no computador do proprietário. Pedidos anteriores de ambiente local foram substituídos.
+Aprovação cobre preparação de ferramentas e preflight versões/doctor/daemon. Sem aplicativo, builds distribuíveis, deploy, release, signing ou kit instalado.
 
-## Estado Git e issues
-- Main base verificada: `03ce96919375f2e3377ca783f32685a7ef694e530588ad3dbf8df009abfbcbd8`; PR #38 confirmada merged pelo proprietário.
-- #10 closed/completed e checkbox do M1 marcado; #11 open, com aceite das versões/pin registrado. #1/#4 abertos; #12 não iniciada.
-- Atualização de aprovação na branch documental `docs/m1-toolchain-proposal`; PR/SHA da continuidade nas issues. Merge desta atualização NOT RUN; produção N/A.
+## Git e continuidade
+- Main base: `03ce96919375f2e3377ca783f32685a7ef694e530588ad3dbf8df009abfbcbd8`; PR #38 merged.
+- PR #39 aberta na branch `docs/m1-toolchain-proposal`; incluir nela workflow/evidências para evitar PR paralela da mesma tarefa.
+- #10 closed e marcada no M1; #11 open, versões/pin e SO mínimos aprovados. IDs/domínio candidatos. #12 não iniciada.
 
-## Decisões
-[ADR-010](adr/010-toolchain.md) e [DECISIONS](DECISIONS.md): Temurin 21.0.13.1+2; Boot 4.2.0; Maven 3.9.16; Flutter 3.50.2/Dart 3.14.2; PostgreSQL 18.7; Compose 5.8.1; kit SHA `3e87fc724d22cf3d01d57b0852778c49f444950b` aprovados para a matriz.
-Isso não comprova runtime, dependências complementares ou SDKs instalados. Sem licença atribuída, domínio, fornecedor, signing ou ID registrado. V0.4 e papel do Java preservados; Identity mantém gate separado.
+## Execução remota
+[Workflow](../.github/workflows/toolchain-preflight.yml): Ubuntu 24.04 hospedado pelo GitHub; permissões read-only; sem secrets, persistência de credenciais ou pull_request_target. Actions oficiais por SHA, checkout somente de fontes públicas fixadas Flutter/kit, timeout de 25 minutos e concorrência por PR.
+Verificar Java/Maven/Flutter/Dart/Compose, Docker do runner e PostgreSQL por comando sem servidor/rede/volume. Kit apenas lido no pin, sem instalador. Logs/summary registram checksums/digest. `flutter doctor -v` é diagnóstico separado; aviso não é aceite nativo.
 
-## Evidências atuais
-[Evidências #11](qa/M1-TOOLCHAIN-EVIDENCE.md): fontes e aprovação PASS documental; inventário somente leitura encontrou JDK 27.0.1.1 funcional no Windows e Ubuntu no WSL. Java 27 não é o Temurin 21 aprovado. Não foram localizados Java/Maven/Flutter/Dart/Docker no PATH do Ubuntu; Windows não localizou Flutter/Maven/Docker nos caminhos conferidos.
-As falhas iniciais de consulta com acesso restrito não comprovam uma instalação Java quebrada. Não se alterou o sistema para obter o inventário.
-G1 de execução BLOCKED por ambiente e IDs. Instalação, downloads/checksums locais, doctor/daemon, integração executável, aplicação, UI/UX, responsividade, acessibilidade, E2E/Maestro e QA físico NOT RUN. Revisão independente BLOCKED.
+## Evidências e limites
+[ADR-010](adr/010-toolchain.md) contém versões aprovadas; [G1/G2](qa/M1-TOOLCHAIN-EVIDENCE.md) recebe URL/SHA/resultado real de cada run. Workflow preparado não é run concluído.
+Inventários Windows/WSL anteriores são históricos, não critérios atuais. Nenhuma investigação local adicional autorizada.
+UI/UX, responsividade, acessibilidade, app/backend/DB, integração, E2E/Maestro, QA físico e builds do aplicativo NOT RUN. Spring Boot em aplicação NOT RUN. Revisão independente BLOCKED.
 
-## Próximo passo
-Obter autorização de preparação isolada: distribuições oficiais JDK/Maven/Flutter em pasta separada com checksum, ambiente Docker apropriado e consultas de versão/doctor/daemon, sem build ou aplicação. Apresentar previamente qualquer necessidade de alteração global/sistema.
-Confirmar namespace/ID disponível antes de encerrar #11; domínio segue sem confirmação. Depois da #11 completa, apresentar #12 para dry-run/instalação do kit, com escopo próprio. Não marcar #11 concluída só pelo aceite ou merge de documentação. Issues continuam o acompanhamento vivo.
+## Próximo passo exato
+Publicar workflow na PR #39 e observar run `pull_request` real. Falha exige leitura de logs antes da correção, máximo duas tentativas por causa; não relaxar versões, checksums, permissões ou segurança. Avisos doctor devem ficar BLOCKED específico.
+Comprovar comandos remotos e atualizar #11 com URL/SHA/saídas; respeitar critérios de IDs. Não encerrar #11 só por merge/job verde; depois apresentar #12. Main não alterada nesta atuação.

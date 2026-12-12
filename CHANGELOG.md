@@ -43,3 +43,8 @@
 - Proprietário aprovou versões/pin da PR #38, já mesclada; D29 e ADR-010 atualizados sem alterar os valores aprovados.
 - Preflight retificado: JDK 27.0.1.1 existente funciona quando chamado diretamente com o acesso necessário; a falha restrita anterior não prova instalação Java quebrada. Ubuntu existente não localizou a toolchain pelo PATH.
 - #11 segue aberta: ambiente com versões aprovadas e identificação disponível ainda pendentes. Sem instalações, downloads, builds, código, mudança de sistema ou licença atribuída.
+
+## M1-T02 — preflight remoto — 2026-12-12
+- Proprietário determinou GitHub Actions, sem uso do computador; proposta local/WSL substituída.
+- Preflight versões/checksums/doctor na mesma PR #39, runner hospedado/read-only, sem secrets, app ou builds/deploy.
+- IDs, licença, QA nativo e critérios restantes preservados. Runs/logs serão registrados após observação, não presumidos pelo workflow.

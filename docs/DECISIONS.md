@@ -35,3 +35,5 @@ D26 APPROVED: entrega documental #10 aceita pelo proprietário, PR #37 mesclada 
 D27 APPROVED: mínimos iOS 15+ e Android 7.0/API 24, por resposta explícita nesta retomada.
 D28 OPEN: titularidade do domínio ainda não confirmada; `club.ggot.app` fica somente candidato, sem reserva, disponibilidade comprovada ou site publicado.
 D29 APPROVED — 12/12/2026: proprietário respondeu “Aprovo” à matriz de versões e pin da PR #38, conforme [ADR-010](adr/010-toolchain.md). Aprovação limitada a essa matriz e pin; compatibilidade executável permanece pendente. Não aprova bibliotecas extras, licença, Identity ou instalação.
+
+D30 APPROVED — 12/12/2026: proprietário determinou GitHub Actions para validação, sem utilizar seu computador. Autorizado preparar ferramentas aprovadas em runner hospedado e executar preflight versões/doctor/daemon, sem builds/aplicação/deploy ou kit instalado. Proposta de instalação local/WSL revogada. IDs e licença permanecem pendentes.

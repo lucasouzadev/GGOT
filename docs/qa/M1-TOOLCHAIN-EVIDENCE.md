@@ -46,3 +46,9 @@ A tarefa permanece aberta. Próxima #12 (governança) só depois da #11; nenhuma
 - BLOCKED: SDKs aprovados e Docker isolado ainda não preparados; ID segue candidato por decisão do proprietário. Nenhum download, instalação, alteração de PATH, virtualização, pacotes WSL, hooks ou código nesta atualização.
 - NOT RUN: versões aprovadas em conjunto, doctor, daemon e checksums dos downloads; builds/app/E2E/Maestro continuam não executados.
 - Próximo: autorizar preparação isolada do ambiente descrita no ADR; aprovação de versões não foi ampliada silenciosamente para mudanças de sistema ou implementação.
+
+## Destino aprovado: GitHub Actions
+O proprietário substituiu preparo local por GitHub Actions e vedou uso do computador. Inventários locais acima são históricos; não haverá nova leitura/instalação/execução local. Autorizado preparar versões aprovadas somente no runner GitHub-hosted.
+G1: preflight sem código de app, secrets, builds distribuíveis, banco ativo ou deploy; Ubuntu 24.04, timeout de 25 minutos, permissions read-only e actions por SHA. SDK CLI pode inicializar suas próprias ferramentas; não é build de app. PostgreSQL só `--version`, sem rede/volume/servidor.
+Workflow `.github/workflows/toolchain-preflight.yml`, acionado por PR com arquivos relevantes ou manualmente após disponibilidade na branch padrão. Não é pipeline geral #13 nem instalação kit #12.
+G2 inicial: Actions NOT RUN até observar run real; validação de sintaxe pelo GitHub. Auto-revisão: sem secrets, pull_request_target, escrita de repo, credenciais persistidas ou comandos de build/deploy; ações/fontes pinadas; checksums Maven/Compose; digest PostgreSQL. Doctor separado pode indicar BLOCKED mesmo com job de versões verde. IDs/licença não são resolvidos pelo workflow.
