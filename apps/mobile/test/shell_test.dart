@@ -46,6 +46,26 @@ void main() {
     }
   });
 
+  testWidgets('native smoke selectors expose the status and destination labels', (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(const GgotApp());
+      final status = find.bySemanticsIdentifier('health-status-unconfigured');
+      expect(status, findsOneWidget);
+      expect(tester.getSemantics(status).label, 'Servidor não configurado');
+
+      for (final tab in Destination.values) {
+        await tester.tap(find.byKey(ValueKey(tab.name)));
+        await tester.pumpAndSettle();
+        final emptyState = find.bySemanticsIdentifier('destination-empty-${tab.name}');
+        expect(emptyState, findsOneWidget);
+        expect(tester.getSemantics(emptyState).label, tab.emptyMessage);
+      }
+    } finally {
+      semantics.dispose();
+    }
+  });
+
   testWidgets('offline and retry show only the real health result', (tester) async {
     final probe = Completer<HealthState>();
     var calls = 0;

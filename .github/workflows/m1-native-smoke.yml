@@ -33,6 +33,14 @@ jobs:
           path: ${{ runner.temp }}/ggot-native/evidence/comunidade-vazio.png
           if-no-files-found: error
           retention-days: 7
+      - name: Save screenshot after a smoke failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m1-android-smoke-failure
+          path: ${{ runner.temp }}/ggot-native/evidence/smoke-failure.png
+          if-no-files-found: ignore
+          retention-days: 7
   ios:
     if: github.ref == 'refs/heads/main' && vars.M1_NATIVE_QA_ENABLED == 'true'
     runs-on: macos-15
@@ -58,4 +66,12 @@ jobs:
           name: m1-ios-comunidade
           path: ${{ runner.temp }}/ggot-native/evidence/comunidade-vazio.png
           if-no-files-found: error
+          retention-days: 7
+      - name: Save screenshot after a smoke failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m1-ios-smoke-failure
+          path: ${{ runner.temp }}/ggot-native/evidence/smoke-failure.png
+          if-no-files-found: ignore
           retention-days: 7

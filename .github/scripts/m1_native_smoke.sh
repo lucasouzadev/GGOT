@@ -48,7 +48,17 @@ python3 ../../.claude/agent-kit/e2e_preflight.py --flows .maestro
 "$flutter" pub get --enforce-lockfile
 
 if [[ "$platform" == android ]]; then
-  test -r /dev/kvm && test -w /dev/kvm || { echo 'Hosted Android runner lacks KVM access.'; exit 1; }
+  if [[ ! -c /dev/kvm ]]; then
+    echo 'The GitHub-hosted runner did not expose /dev/kvm.' >&2
+    exit 1
+  fi
+  if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+    sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+  fi
+  if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+    echo 'The runner user still cannot access /dev/kvm.' >&2
+    exit 1
+  fi
   sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK is unavailable}}"
   tools="$sdk/cmdline-tools/latest/bin"
   system_image='system-images;android-34;google_apis;x86_64'
@@ -98,7 +108,18 @@ PY
   xcrun simctl install "$device" build/ios/iphonesimulator/Runner.app
 fi
 
-"$maestro" --device "$device" test --test-output-dir "$work/maestro-output" .maestro/bootstrap.yaml
+if "$maestro" --device "$device" test --test-output-dir "$work/maestro-output" .maestro/bootstrap.yaml; then
+  : # Save the screenshot taken by the flow below.
+else
+  status=$?
+  if [[ "$platform" == android ]]; then
+    "$adb" -s "$device" shell screencap -p /data/local/tmp/ggot-smoke-failure.png &&
+      "$adb" -s "$device" pull /data/local/tmp/ggot-smoke-failure.png "$work/evidence/smoke-failure.png" || true
+  else
+    xcrun simctl io "$device" screenshot "$work/evidence/smoke-failure.png" || true
+  fi
+  exit "$status"
+fi
 capture="$(find "$work/maestro-output" "$app/.maestro" -type f -name 'comunidade-vazio.png' -print -quit)"
 test -n "$capture"
 cp "$capture" "$work/evidence/comunidade-vazio.png"
