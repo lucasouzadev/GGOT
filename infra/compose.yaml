@@ -4,9 +4,9 @@ services:
     environment:
       POSTGRES_DB: ggot
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${GGOT_DB_ADMIN_PASSWORD:?Set GGOT_DB_ADMIN_PASSWORD}
-      GGOT_DB_APP_PASSWORD: ${GGOT_DB_APP_PASSWORD:?Set GGOT_DB_APP_PASSWORD}
-      GGOT_DB_MIGRATOR_PASSWORD: ${GGOT_DB_MIGRATOR_PASSWORD:?Set GGOT_DB_MIGRATOR_PASSWORD}
+      POSTGRES_PASSWORD: ${GGOT_DB_ADMIN_PASSWORD:?}
+      GGOT_DB_APP_PASSWORD: ${GGOT_DB_APP_PASSWORD:?}
+      GGOT_DB_MIGRATOR_PASSWORD: ${GGOT_DB_MIGRATOR_PASSWORD:?}
     volumes:
       - postgres-data:/var/lib/postgresql
       - ./postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
