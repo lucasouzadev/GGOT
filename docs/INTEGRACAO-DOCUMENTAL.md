@@ -2,7 +2,7 @@
 
 Aprovada em 10/12/2026: publicação exclusivamente documental e criação das issues, sem iniciar código.
 
-Pacote aprovado: GGOT.club-M1-planejamento.zip, 49 arquivos, SHA-256 `2c7717db9ca1b853ddb495726b7a1811a22375ac9a5a50abd48197fda7239fe5`. O ZIP foi verificado localmente. Nesta PR, 8 dos 49 caminhos originais estão presentes; documentos de acompanhamento foram adaptados ao GitHub. O conector não lê o conteúdo interno do ZIP; não substituir documentos ausentes por resumos nem declarar integração completa.
+Pacote aprovado: GGOT.club-M1-planejamento.zip, 49 arquivos, SHA-256 `2c7717db9ca1b853ddb495726b7a1811a22375ac9a5a50abd48197fda7239fe5`. O histórico anterior registra a verificação local do ZIP; o artefato não está disponível nesta retomada para repetir a verificação. Na main e na branch documental, 8 dos 49 caminhos originais estão presentes; documentos de acompanhamento foram adaptados ao GitHub. O conector não lê o conteúdo interno do ZIP; não substituir documentos ausentes por resumos nem declarar integração completa.
 
 ## Pendentes — 41 arquivos originais
 - [ ] `docs/ACCESS-LIFECYCLE.md`
@@ -54,4 +54,6 @@ Pacote aprovado: GGOT.club-M1-planejamento.zip, 49 arquivos, SHA-256 `2c7717db9c
 - [ ] Atualizar README, handoff e status da issue #10.
 - [ ] Proprietário revisa PR; sem autorização de implementação.
 
-O plano e o backlog referenciam arquivos ainda ausentes. Por isso, **PR em rascunho; integralidade e links BLOCKED**. Nenhuma implementação.
+O plano e o backlog referenciam arquivos ainda ausentes. A [PR #35](https://github.com/lucasouzadev/GGOT/pull/35) já foi mesclada antes desta retomada; isso não concluiu a integração. **Integralidade BLOCKED; checagem parcial de links FAIL.** Nenhuma implementação.
+
+A PR documental de continuidade deve permanecer em rascunho até receber e validar o pacote integral. Ver [evidências da retomada](qa/M1-RETOMADA.md): 10 de 27 links Markdown relativos na main apontam para destinos ausentes. Próxima ação: receber o ZIP aprovado ou patch original, conferir origem/integridade e transferir os 41 arquivos sem substituí-los por resumos.
