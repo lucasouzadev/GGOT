@@ -43,6 +43,16 @@ jobs:
           flutter pub get --enforce-lockfile
           flutter analyze
           flutter test
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        if: ${{ hashFiles('apps/mobile/android/app/build.gradle.kts') != '' }}
+        with:
+          repository: lucasouzadev/GGOT
+          ref: '2e8565bae982aacfb4c1d49dd43edf6ac231d7aed25203c3ca1abbcd9002d57e'
+          path: .m1-backend
+          persist-credentials: false
+      - name: Exercise Flutter readiness against Spring and PostgreSQL
+        if: ${{ hashFiles('apps/mobile/android/app/build.gradle.kts') != '' }}
+        run: bash .github/scripts/mobile_live_health.sh
   reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 6
