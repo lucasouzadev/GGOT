@@ -64,21 +64,40 @@ if [[ "$platform" == android ]]; then
   system_image='system-images;android-34;google_apis;x86_64'
   "$tools/sdkmanager" "$system_image"
   printf 'no\n' | "$tools/avdmanager" create avd --force --name ggot-m1 --package "$system_image"
-  "$sdk/emulator/emulator" -avd ggot-m1 -port 5554 -no-window -no-audio -no-snapshot \
-    -gpu swiftshader_indirect > "$work/emulator.log" 2>&1 &
+  emulator="$sdk/emulator/emulator"
+  adb="$sdk/platform-tools/adb"
+  device=emulator-5554
+  boot_log="$work/emulator.log"
+  "$emulator" -version
+  "$emulator" -accel-check
+  "$adb" start-server
+
+  echo 'Starting Android API 34 emulator.'
+  "$emulator" -avd ggot-m1 -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim \
+    -gpu swiftshader > "$boot_log" 2>&1 &
   emulator_pid=$!
   trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
-  device=emulator-5554
-  adb="$sdk/platform-tools/adb"
-  ready=0
-  for ((attempt=0; attempt<120; attempt++)); do
-    if [[ "$("$adb" -s "$device" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then
-      ready=1
+
+  boot_deadline=$((SECONDS + 480))
+  boot_completed=
+  while ((SECONDS < boot_deadline)) && kill -0 "$emulator_pid" 2>/dev/null; do
+    boot_completed="$(timeout 5s "$adb" -s "$device" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+    if [[ "$boot_completed" == 1 ]]; then
       break
     fi
     sleep 3
   done
-  test "$ready" = 1
+  if [[ "$boot_completed" != 1 ]]; then
+    if kill -0 "$emulator_pid" 2>/dev/null; then
+      echo 'Android emulator did not finish booting within eight minutes.' >&2
+    else
+      echo 'Android emulator exited before it finished booting.' >&2
+    fi
+    timeout 5s "$adb" devices -l >&2 || true
+    tail -n 80 "$boot_log" >&2
+    exit 1
+  fi
+  echo 'Android emulator boot completed.'
   "$adb" -s "$device" shell input keyevent 82
   "$flutter" build apk --debug --no-pub
   "$adb" -s "$device" install build/app/outputs/flutter-apk/app-debug.apk
