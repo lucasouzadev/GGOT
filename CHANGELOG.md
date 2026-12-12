@@ -62,3 +62,9 @@
 - Doctor executado com avisos preservados; distinguir consulta diagnóstica do preparo nativo. Linux desktop não é alvo, SDK Android permanece sem aceite automático de termos.
 - #12 decomposta em inventário/dry-run remoto, revisão, integração autorizada e G2; execução do instalador e hooks NOT RUN.
 - Handoff, roadmap, ADR e regras de retomada sincronizados. Workflow do preflight preservado; sem computador do proprietário, código de produto, app/build/deploy ou merge.
+
+## M1-T02 aceita / M1-T03 diagnóstico remoto
+- Proprietário aprovou `club.ggot.app` como applicationId Android e bundle ID iOS do projeto. Não confirma domínio ou registro/reserva/disponibilidade nas lojas; sem LICENSE atribuído.
+- #11 aceita no escopo toolchain e escolha dos identificadores; pré-flight Actions e PRs #38/#39 vinculados. Propostas e verificações legais/nativas futuras preservadas.
+- #12 avança pelo dry-run em cópia descartável no GitHub Actions: profile standard com --public-ci como diagnóstico, snapshots antes/depois e relatório sanitizado.
+- Nenhuma instalação final, hook, código de produto, build, deploy ou merge nesta fatia; resultado Actions pendente até observação.

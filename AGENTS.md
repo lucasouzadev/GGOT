@@ -36,4 +36,4 @@ Issues são a fonte de acompanhamento. O mapa principal é #1, M1 é #4, tarefas
 - Licença do código e ativos antes de implementação/publicação de software; repo público não implica licença OSS.
 
 ## Estado desta PR
-[Plano](tasks/plan.md) · [Backlog snapshot](tasks/todo.md) · [Handoff](docs/HANDOFF.md) · [Integração](docs/INTEGRACAO-DOCUMENTAL.md). Fundação documental integrada e aceita (#2, #3 e #10 concluídas). #11 aguarda confirmação de IDs; #12 tem plano, sem execução. Somente GitHub MCP/Actions, sem computador do proprietário. Nenhum código de produto, build do app, instalação do kit ou merge autorizado.
+[Plano](tasks/plan.md) · [Backlog snapshot](tasks/todo.md) · [Handoff](docs/HANDOFF.md) · [Integração](docs/INTEGRACAO-DOCUMENTAL.md). Fundação documental integrada e aceita (#2, #3 e #10 concluídas). #11 tem toolchain e IDs do projeto aceitos; #12 em dry-run remoto, sem instalação final. Somente GitHub MCP/Actions, sem computador do proprietário. Nenhum código de produto, build do app, instalação final do kit ou merge autorizado nesta fatia; dry-run isolado e revisão no Actions.
