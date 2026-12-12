@@ -48,3 +48,10 @@
 - Proprietário determinou GitHub Actions, sem uso do computador; proposta local/WSL substituída.
 - Preflight versões/checksums/doctor na mesma PR #39, runner hospedado/read-only, sem secrets, app ou builds/deploy.
 - IDs, licença, QA nativo e critérios restantes preservados. Runs/logs serão registrados após observação, não presumidos pelo workflow.
+
+## M1-T02 — resultado Actions — 2026-12-12
+- Run 48967334019 concluído com success no GitHub-hosted runner; logs inspecionados, sem uso do computador do proprietário.
+- Versões aprovadas de Java/Maven/Flutter/Dart/Compose/PostgreSQL conferidas; Docker daemon acessível, kit no pin sem instalação.
+- Duas falhas históricas de identificação Java/Flutter corrigidas sem relaxar versões ou checksums.
+- Flutter doctor BLOCKED por avisos de canal, licenças Android e bibliotecas Linux desktop; nenhum aceite de licenças automático.
+- Evidências, hashes/digest e próximos critérios registrados; #11 continua aberta por doctor/IDs e aceite, sem código/app/build/deploy.

@@ -52,3 +52,26 @@ O proprietário substituiu preparo local por GitHub Actions e vedou uso do compu
 G1: preflight sem código de app, secrets, builds distribuíveis, banco ativo ou deploy; Ubuntu 24.04, timeout de 25 minutos, permissions read-only e actions por SHA. SDK CLI pode inicializar suas próprias ferramentas; não é build de app. PostgreSQL só `--version`, sem rede/volume/servidor.
 Workflow `.github/workflows/toolchain-preflight.yml`, acionado por PR com arquivos relevantes ou manualmente após disponibilidade na branch padrão. Não é pipeline geral #13 nem instalação kit #12.
 G2 inicial: Actions NOT RUN até observar run real; validação de sintaxe pelo GitHub. Auto-revisão: sem secrets, pull_request_target, escrita de repo, credenciais persistidas ou comandos de build/deploy; ações/fontes pinadas; checksums Maven/Compose; digest PostgreSQL. Doctor separado pode indicar BLOCKED mesmo com job de versões verde. IDs/licença não são resolvidos pelo workflow.
+
+## Resultado executado no GitHub Actions
+Run observado: [48967334019](https://github.com/lucasouzadev/GGOT/actions/runs/48967334019); job 150610002518; commit de execução `553b8ec4dee47d7d7d234a52148b8f91540205428b663bab314a0f9483b76897`. Conclusão do job: **success**. Logs lidos via GitHub MCP; nenhum comando executado no computador do proprietário após a determinação.
+
+| Critério | Estado | Evidência real |
+|---|---|---|
+| Temurin 21.0.13.1+2 | PASS | Java runtime confirmou build exato; arquivo Linux conferido por SHA-256 antes de extrair |
+| Maven 3.9.16 | PASS | CLI confirmou versão e JDK 21; SHA-512 da distribuição conferido |
+| Flutter 3.50.2 / Dart 3.14.2 | PASS | CLI confirmou versões e frameworkRevision 7ba05ddf9b7af365a5d690bd7c42718d74a17a75; tag oficial aponta para o mesmo commit |
+| Compose 5.8.1 / Docker daemon | PASS | CLI Compose exata e docker version com servidor acessível; checksum Compose conferido |
+| PostgreSQL 18.7 | PASS versão | Comando --version, sem servidor/rede/volume; digest registrado no JSON |
+| Agent Kit | PASS pin | Checkout no SHA aprovado; nenhum instalador/hook executado |
+| Flutter doctor | BLOCKED | Exit 0, mas avisos foram lidos e classificados; não transformados em PASS |
+| Spring Boot em aplicação, builds, E2E/Maestro e QA nativo | NOT RUN | Nenhuma aplicação gerada ou executada |
+| IDs/domínio/licença | BLOCKED para os gates correspondentes | Não resolvidos pela execução remota |
+
+Doctor registrou três categorias: checkout fixado/detached identificado como user-branch; licenças Android SDK não aceitas; bibliotecas Linux desktop ausentes. Linux desktop não é alvo deste projeto mobile. O pin e a versão Flutter foram confirmados, mas o aviso do canal não foi apagado. Não foram aceitas licenças Android automaticamente. iOS requer validação nativa separada, não fornecida por este job Linux.
+
+Digest PostgreSQL executado: `postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328`. Maven SHA-512 verificado: `831a8591fe20c8243b1dbe7d71e3244f31d1665b0804b2e825e38cbbe5ce0cafb8338851f90780735568773e0a6cd07bbec107cda0b896b008b861075358b6f6`. Relatório sanitizado e campos de execução em [M1-TOOLCHAIN-ACTIONS.json](M1-TOOLCHAIN-ACTIONS.json).
+
+Falhas históricas, com logs inspecionados antes de corrigir: run 48966800234 rejeitou versão Java de quatro partes no setup-java; mantida a versão e utilizado arquivo Temurin exato com checksum. Run 48966957305 falhou na identificação Flutter em checkout sem tags; buscada a tag oficial e conferida contra o SHA aprovado. Nenhuma versão, checksum ou verificação foi relaxada. O run final passou nos checks de versão.
+
+Próximos critérios da #11: tratar os avisos relevantes do doctor/aceite de licenças Android com decisão explícita, confirmar namespace/ID disponível e revisão/aceite. Não marcar #11 concluída somente por job verde. A aprovação de executar Actions não autoriza código do produto, build, deploy ou instalação do kit.
