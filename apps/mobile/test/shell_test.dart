@@ -26,13 +26,19 @@ void main() {
       expect(tester.getSize(button).width, greaterThanOrEqualTo(48));
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
     }
-    await tester.scrollUntilVisible(find.text('Ver coleção'), 100);
-    await tester.tap(find.text('Ver coleção'));
+    final action = find.text('Ver coleção');
+    for (var attempt = 0; attempt < 8 && action.hitTestable().evaluate().isEmpty; attempt++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -120));
+      await tester.pumpAndSettle();
+    }
+    expect(action.hitTestable(), findsOneWidget);
+    await tester.tap(action.hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Sua coleção está vazia.'), findsOneWidget);
     await tester.tap(find.byTooltip('Voltar'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Uma noite em Vale de Bruma'), -100);
+    await tester.fling(find.byType(ListView), const Offset(0, 500), 900);
+    await tester.pumpAndSettle();
     expect(find.text('Uma noite em Vale de Bruma'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
