@@ -63,3 +63,6 @@ jobs:
       - name: Verify public CI policy, secret patterns, Markdown and OpenAPI
         shell: bash
         run: python .github/scripts/public_ci.py
+      - name: Read public main metadata without administration or mutation
+        shell: bash
+        run: python .github/scripts/read_main_metadata.py
