@@ -62,6 +62,9 @@ if [[ "$platform" == android ]]; then
   sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK is unavailable}}"
   tools="$sdk/cmdline-tools/latest/bin"
   system_image='system-images;android-34;google_apis;x86_64'
+  # QEMU links libpulse.so.0 even with emulator audio disabled.
+  sudo apt-get -o Acquire::Retries=3 update
+  sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libpulse0
   "$tools/sdkmanager" "$system_image"
   printf 'no\n' | "$tools/avdmanager" create avd --force --name ggot-m1 --package "$system_image"
   emulator="$sdk/emulator/emulator"
