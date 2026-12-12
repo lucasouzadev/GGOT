@@ -1,22 +1,20 @@
-# Handoff — M1-T03 / dry-run concluído, instalação pendente
+# Handoff — M1-T03 / governança integrada para revisão
 
 ## Escopo vigente
-Somente GitHub MCP e Actions em runner hospedado. Não usar computador do proprietário, WSL ou self-hosted. Fatia autorizada: diagnóstico do instalador com --dry-run e evidências. Sem instalação final, hooks, código de produto, build do app, banco, deploy, signing, subagentes ou merge.
-Proprietário confirmou IDs Android/iOS `club.ggot.app` para o projeto. Escolha aprovada; disponibilidade/reserva nas lojas e domínio não comprovados. Sem site anunciado, LICENSE atribuído ou aprovação implícita de Identity.
+Somente GitHub MCP e Actions em runner hospedado; sem computador do proprietário, WSL ou self-hosted. Pedido “Siga as issues. Continue o trabalho.” autoriza continuar os lotes da #12: gerar/revisar/integrar governança em branch. Não autoriza produto, app/build, banco, deploy, signing, subagentes, main ou merge.
+IDs do projeto club.ggot.app aprovados, sem domínio ou reserva nas lojas comprovados. Licença GGOT e Identity continuam pendentes.
 
-## Estado Git e acompanhamento
-- Main base `ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4`; PR #39 merged fora da atuação do agente.
-- PR #40 aberta/draft, branch `docs/m1-agent-kit-dry-run`; fonte do workflow `9689f09fa461d2d1f2b0aecf50dff55049de720b4ea1c07c2a4e00a6276f2dab`. Commit final e checks nas issues.
-- #2/#3/#10/#11 closed/completed. #11 aceita no escopo toolchain/IDs de projeto; verificações das lojas continuam antes de registro/distribuição.
-- #12 aberta: dry-run concluído e revisado, instalação/manifest/hooks finais NOT RUN. #13 e produto não iniciados.
+## Estado remoto
+Main base `ba942322e48fedd767264e367f1500b45c43038eb55f2d7e0b81965b985278b4`; PR #40 aberta/draft, branch `docs/m1-agent-kit-dry-run`. SHA final e checks nas issues.
+#2/#3/#10/#11 completed. #12: 108 arquivos gerados/reconciliados e preparados para integração; árvore publicada aguarda verificação real e aceite. #13 ainda não implementada.
+AGENTS anterior preservado em docs/agents/AGENTS-BEFORE-M1-T03.md; regras ativas em AGENTS.md e docs/agents/GGOT-RULES.md. Pin standard completo, QA/segurança preservados; CLAUDE sem delegação automática.
 
-## Evidência G1/G2
-[Run 48970483731](https://github.com/lucasouzadev/GGOT/actions/runs/48970483731), job 150619916038: success; logs lidos. Kit 1.15.0 no pin `3e87fc724d22cf3d01d57b0852778c49f444950b`.
-PASS: exit 0; snapshot 94 entradas idêntico antes/depois, zero alterações; 89 write previstos, 1 merge, 1 keep AGENTS e 0 SKIP. Nenhum manifest instalado ou hook executado.
-BLOCKED perfil: public-ci omite fundamentals-audit/performance-core/platform-security/ux-check. Proposta: profile standard sem public-ci para preservar QA, mas geração/instalação desse perfil ainda NOT RUN. Detalhes, riscos, inventário e lotes em [evidências](qa/M1-AGENT-KIT-DRY-RUN.md) e [JSON](qa/M1-AGENT-KIT-DRY-RUN.json).
-[Run preflight 48970483513](https://github.com/lucasouzadev/GGOT/actions/runs/48970483513): success, logs lidos; doctor conserva avisos e bloqueio nativo, sem termos Android aceitos. Revisão independente BLOCKED; auto-revisão identificada.
-App, UI/UX, responsividade, acessibilidade, segurança/performance do aplicativo, E2E/Maestro e QA físico NOT RUN. Só existem documentação, wireframe estático e workflows; nenhum app implementado.
+## G1/G2 e resultados
+[Geração 48971898253](https://github.com/lucasouzadev/GGOT/actions/runs/48971898253), job 150624379558: success e logs lidos. Dry-run intacto, 98 writes previstos/1 merge/1 keep; 108 arquivos após reconciliação, todos com hashes conferidos para transferência.
+10 bash -n, 11 AST Python, verifier fixado exit 0, 11 registros de hooks sem duplicatas/eventos ausentes, alvos e links inline existentes. Skills fundamentals-audit/performance-core/platform-security/ux-check presentes. Corrigida omissão PreCompact manual no merge genérico do instalador; histórico preservado.
+[Evidência](qa/M1-AGENT-KIT-INTEGRATION.md) e [JSON](qa/M1-AGENT-KIT-INTEGRATION.json).
+Workflow governance-check verifica a árvore da própria PR com manifest e verifier do pin; resultado NOT RUN até observar. Hooks reais do ambiente do agente NOT RUN. Revisão independente BLOCKED; auto-revisão identificada.
+Nenhuma aplicação, UI/UX, responsividade, acessibilidade, segurança/performance do app, E2E/Maestro ou QA nativo/físico executados. Avisos do kit/terceiros em docs/agents/licenses; sem LICENSE de GGOT.
 
 ## Próximo passo exato
-Apresentar lotes para autorização: gerar perfil standard sem public-ci em cópia efêmera, revisar diff, integrar em lotes sem hooks e validar manifest/JSON/links/gates manuais. Não executar geração/instalação por interpretar sucesso do dry-run como autorização. Manter licença GGOT pendente e preservar avisos do kit/terceiros antes de redistribuir. #12 só fecha após critérios completos e aceite.
-Telas documentadas: Comunidade, Explorar, Coleção, Notificações e Perfil; Editor/Awards futuros. Próxima trilha visual #18 (arquivar referência/gate V), #19 scaffold, #20 primitives, #21 shell, #22 health/rede e #23 device lab/Maestro, respeitando dependências e autorização de produto.
+Observar governance-check do commit integrado, ler logs, conferir readback remoto e registrar PASS/FAIL com SHA. Resolver falhas pequenas sem enfraquecer checks. Atualizar #12 e pedir aceite da integração; só encerrar com critérios/aceite reais. Após #12, seguir #13, CI público e regras de main, sem inferir autorização para código do app.

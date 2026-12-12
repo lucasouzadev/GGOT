@@ -74,3 +74,10 @@
 - Perfil public-ci omite quatro skills obrigatórias de QA/segurança; proposta standard sem o flag requer geração/revisão autorizadas, nove arquivos adicionais identificados estaticamente.
 - Relatório sanitizado, plano por lotes e handoff atualizados; #12 permanece aberta, instalação e G2 instalado NOT RUN.
 - Preflight 48970483513 também success, doctor com avisos preservados. Nenhum app, build, deploy, licença ou merge nesta entrega.
+
+## M1-T03 — integração da governança para revisão
+- Continuidade autorizada pelo pedido de seguir as issues; profile standard completo, sem public-ci, preserva QA/segurança.
+- 108 arquivos gerados/reconciliados no Actions, hashes conferidos para transferência; AGENTS anterior preservado, regras atuais linkadas e CLAUDE sem delegação automática.
+- Manifest/pin, handoff-paths, avisos do kit/terceiros e settings únicos; canary adaptado sem nome/valor pessoal e sem atribuir licença ao projeto.
+- Detectada omissão do PreCompact manual no merge do instalador; settings canônicos preservam auto/manual, 11 registros únicos. Sintaxe e verifier no sandbox passaram.
+- Workflow específico valida a árvore publicada; resultado pendente até observar run real. Revisão independente e runtime do agente não executados; sem app/build/deploy/merge.
