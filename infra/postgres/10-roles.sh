@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+psql -X --quiet -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<'SQL'
+\getenv app_password GGOT_DB_APP_PASSWORD
+\getenv migrator_password GGOT_DB_MIGRATOR_PASSWORD
+CREATE ROLE ggot_app LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE ROLE ggot_migrator LOGIN PASSWORD :'migrator_password' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+REVOKE ALL ON DATABASE ggot FROM PUBLIC;
+GRANT CONNECT ON DATABASE ggot TO ggot_app, ggot_migrator;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+CREATE SCHEMA ggot AUTHORIZATION ggot_migrator;
+GRANT USAGE ON SCHEMA ggot TO ggot_app;
+SQL

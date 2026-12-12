@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_DB: ggot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${GGOT_DB_ADMIN_PASSWORD:?Set GGOT_DB_ADMIN_PASSWORD}
+      GGOT_DB_APP_PASSWORD: ${GGOT_DB_APP_PASSWORD:?Set GGOT_DB_APP_PASSWORD}
+      GGOT_DB_MIGRATOR_PASSWORD: ${GGOT_DB_MIGRATOR_PASSWORD:?Set GGOT_DB_MIGRATOR_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [database]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "ggot"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+networks:
+  database:
+    internal: true
+volumes:
+  postgres-data:
