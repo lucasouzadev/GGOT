@@ -16,7 +16,7 @@ import time
 import traceback
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
-from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from uuid import UUID
 
 import jwt
@@ -56,7 +56,7 @@ class LocalRedirects(HTTPRedirectHandler):
 
 
 def browser():
-    return build_opener(HTTPCookieProcessor(CookieJar()), LocalRedirects())
+    return build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()), LocalRedirects())
 
 
 def request(url, *, opener=None, method=None, form=None, payload=None, bearer=None):
@@ -118,7 +118,7 @@ def start_sandbox(stack, admin_password):
     network = "ggot-oidc-proof"
     for image in (KEYCLOAK_IMAGE, MAILPIT_IMAGE):
         docker("pull", image)
-    docker("network", "create", "--internal", network)
+    docker("network", "create", network)
     stack.callback(docker, "network", "rm", network)
 
     docker("run", "--detach", "--name", "ggot-oidc-mail", "--network", network,
@@ -134,15 +134,21 @@ def start_sandbox(stack, admin_password):
     stack.callback(docker, "rm", "--force", "ggot-oidc-idp")
 
     deadline = time.monotonic() + 90
+    last_probe = "not run"
     while time.monotonic() < deadline:
         try:
             status, _, _ = request(f"{IDP}/realms/master/.well-known/openid-configuration")
             if status == 200:
                 return
-        except (TimeoutError, URLError):
-            pass
+            last_probe = f"HTTP {status}"
+        except (TimeoutError, URLError) as error:
+            last_probe = type(error).__name__
         time.sleep(2)
-    raise CheckFailed("Keycloak did not become ready")
+    docker_state = subprocess.check_output(
+        ["docker", "inspect", "--format", "{{.State.Status}} (exit {{.State.ExitCode}})", "ggot-oidc-idp"],
+        text=True,
+    ).strip()
+    raise CheckFailed(f"Keycloak did not become ready ({docker_state}, {last_probe})")
 
 
 def get_admin_token(admin_password):
