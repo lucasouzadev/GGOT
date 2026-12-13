@@ -9,20 +9,23 @@ from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 import json
 import os
+from pathlib import Path
 import secrets
+import ssl
 import struct
 import subprocess
+import tempfile
 import time
 import traceback
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
-from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
 from uuid import UUID
 
 import jwt
 
 
-IDP = "http://127.0.0.1:18080"
+IDP = "https://127.0.0.1:18443"
 MAIL = "http://127.0.0.1:18025"
 REALM = "ggot-sandbox"
 ISSUER = f"{IDP}/realms/{REALM}"
@@ -49,14 +52,16 @@ def check(condition, message):
 class LocalRedirects(HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, msg, headers, target):
         parts = urlsplit(target)
-        if (parts.scheme, parts.netloc) != ("http", "127.0.0.1:18080"):
+        if (parts.scheme, parts.netloc) != ("https", "127.0.0.1:18443"):
             # Capture the registered redirect without sending the code to an HTTP server.
             return None
         return super().redirect_request(request, fp, code, msg, headers, target)
 
 
 def browser():
-    return build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()), LocalRedirects())
+    trust = ssl.create_default_context(cafile=os.environ["OIDC_SANDBOX_CERTIFICATE"])
+    return build_opener(ProxyHandler({}), HTTPSHandler(context=trust),
+                        HTTPCookieProcessor(CookieJar()), LocalRedirects())
 
 
 def request(url, *, opener=None, method=None, form=None, payload=None, bearer=None):
@@ -115,6 +120,17 @@ def docker(*arguments, env=None):
 
 
 def start_sandbox(stack, admin_password):
+    tls_dir = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="ggot-oidc-tls-")))
+    cert = tls_dir / "cert.pem"
+    key = tls_dir / "key.pem"
+    subprocess.run(
+        ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+         "-subj", "/CN=ggot-oidc-sandbox", "-addext", "subjectAltName=IP:127.0.0.1",
+         "-keyout", str(key), "-out", str(cert)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    key.chmod(0o644)  # The container reads this key through a read-only mount.
+    os.environ["OIDC_SANDBOX_CERTIFICATE"] = str(cert)
     network = "ggot-oidc-proof"
     for image in (KEYCLOAK_IMAGE, MAILPIT_IMAGE):
         docker("pull", image)
@@ -128,9 +144,13 @@ def start_sandbox(stack, admin_password):
     env = dict(os.environ, KC_BOOTSTRAP_ADMIN_USERNAME="sandbox-admin",
                KC_BOOTSTRAP_ADMIN_PASSWORD=admin_password)
     docker("run", "--detach", "--name", "ggot-oidc-idp", "--network", network,
-           "--publish", "127.0.0.1:18080:8080", "--env", "KC_BOOTSTRAP_ADMIN_USERNAME",
-           "--env", "KC_BOOTSTRAP_ADMIN_PASSWORD", KEYCLOAK_IMAGE,
-           "start-dev", f"--hostname={IDP}", env=env)
+           "--publish", "127.0.0.1:18443:8443", "--env", "KC_BOOTSTRAP_ADMIN_USERNAME",
+           "--env", "KC_BOOTSTRAP_ADMIN_PASSWORD",
+           "--volume", f"{cert}:/opt/keycloak/conf/sandbox-cert.pem:ro",
+           "--volume", f"{key}:/opt/keycloak/conf/sandbox-key.pem:ro", KEYCLOAK_IMAGE,
+           "start-dev", f"--hostname={IDP}", "--http-enabled=false",
+           "--https-certificate-file=/opt/keycloak/conf/sandbox-cert.pem",
+           "--https-certificate-key-file=/opt/keycloak/conf/sandbox-key.pem", env=env)
     stack.callback(docker, "rm", "--force", "ggot-oidc-idp")
 
     deadline = time.monotonic() + 90
