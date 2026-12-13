@@ -14,7 +14,7 @@ import struct
 import subprocess
 import time
 import traceback
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from uuid import UUID
@@ -141,7 +141,7 @@ def start_sandbox(stack, admin_password):
             if status == 200:
                 return
             last_probe = f"HTTP {status}"
-        except (TimeoutError, URLError) as error:
+        except OSError as error:
             last_probe = type(error).__name__
         time.sleep(2)
     docker_state = subprocess.check_output(
