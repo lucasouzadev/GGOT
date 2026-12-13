@@ -104,3 +104,9 @@
 - Estrutura inicial Spring Boot e liveness sem detalhes.
 - PostgreSQL isolado em Compose e papéis separados para aplicação e migração.
 - Migrações Flyway, recuperação de readiness e contrato operacional verificados no Actions.
+
+## M1 — E03 e transição para E04 — 2026-12-12
+
+- Shell entregue pela [PR #45](https://github.com/lucasouzadev/GGOT/pull/45). Testes Flutter de navegação, teclado, texto a 200% e integração de readiness passaram no [Actions](https://github.com/lucasouzadev/GGOT/actions/runs/49005176610).
+- O [smoke nativo](https://github.com/lucasouzadev/GGOT/actions/runs/49041728614) passou no iOS e falhou no Android antes do boot. A correção da [PR #50](https://github.com/lucasouzadev/GGOT/pull/50) passou no Public CI. Smoke Android após a correção está NOT RUN.
+- O proprietário autorizou avançar sem repetir a validação nativa pendente nesta etapa. #21 e #23 seguem abertas. A preparação da #24 avança com [plano de prova OIDC](docs/qa/M1-E04-OIDC-PLAN.md) pendente de aprovação específica do Gate I.
