@@ -20,7 +20,6 @@ import traceback
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
-from uuid import UUID
 
 import jwt
 
@@ -363,13 +362,16 @@ def prove(admin_password, password, authenticator):
     print(f"PASS refresh rotation and previous-token rejection; newer token HTTP {status}", flush=True)
 
     _, recent = login(password, authenticator)
-    sid = str(UUID(jwt.decode(recent["id_token"], key, **policy)["sid"]))
-    subject = str(UUID(claims["sub"]))
+    recent_claims = jwt.decode(recent["id_token"], key, **policy)
+    sid = recent_claims["sid"]
+    subject = recent_claims["sub"]
+    check(isinstance(sid, str) and sid and subject == claims["sub"], "Invalid sandbox session identity")
     admin = get_admin_token(admin_password)
-    sessions = api(f"{ADMIN}/users/{subject}/sessions", bearer=admin)
+    sessions_url = f"{ADMIN}/users/{quote(subject, safe='')}/sessions"
+    sessions = api(sessions_url, bearer=admin)
     check(any(session["id"] == sid for session in sessions), "ID token sid did not identify a provider session")
-    api(f"{ADMIN}/sessions/{sid}", 204, method="DELETE", bearer=admin)
-    sessions = api(f"{ADMIN}/users/{subject}/sessions", bearer=admin)
+    api(f"{ADMIN}/sessions/{quote(sid, safe='')}", 204, method="DELETE", bearer=admin)
+    sessions = api(sessions_url, bearer=admin)
     check(all(session["id"] != sid for session in sessions), "Provider session was not removed")
     check(refresh(recent["refresh_token"], 400).get("error") == "invalid_grant",
           "The revoked session could still use its refresh token")
