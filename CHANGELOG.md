@@ -110,3 +110,8 @@
 - Shell entregue pela [PR #45](https://github.com/lucasouzadev/GGOT/pull/45). Testes Flutter de navegação, teclado, texto a 200% e integração de readiness passaram no [Actions](https://github.com/lucasouzadev/GGOT/actions/runs/49005176610).
 - O [smoke nativo](https://github.com/lucasouzadev/GGOT/actions/runs/49041728614) passou no iOS e falhou no Android antes do boot. A correção da [PR #50](https://github.com/lucasouzadev/GGOT/pull/50) passou no Public CI. Smoke Android após a correção está NOT RUN.
 - O proprietário autorizou avançar sem repetir a validação nativa pendente nesta etapa. #21 e #23 seguem abertas. A preparação da #24 avança com [plano de prova OIDC](docs/qa/M1-E04-OIDC-PLAN.md) pendente de aprovação específica do Gate I.
+
+## M1 — prova OIDC em sandbox — 2026-12-12
+
+- Gate I aprovado para a prova descartável da #24. A [PR #52](https://github.com/lucasouzadev/GGOT/pull/52) usa Keycloak e Mailpit fixados por digest, com contas fictícias.
+- A [execução](https://github.com/lucasouzadev/GGOT/actions/runs/49054782813) confirmou PKCE, claims e expiração, sessão e revogação no IdP, rotação do refresh e recuperação com novo login e MFA. A sessão local e o provedor de produção seguem fora da prova.
