@@ -1,6 +1,7 @@
 package app.ggot.backend.database;
 
 import java.sql.SQLException;
+import javax.sql.DataSource;
 import org.flywaydb.core.Flyway;
 import org.postgresql.ds.PGSimpleDataSource;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,12 +23,15 @@ class DatabaseConfiguration {
     }
 
     @Bean
-    HealthIndicator databaseHealthIndicator(
-            Flyway migration,
+    DataSource applicationDataSource(
             @Value("${ggot.database.url}") String url,
             @Value("${ggot.database.app-user}") String user,
             @Value("${ggot.database.app-password}") String password) {
-        var source = dataSource(url, user, password);
+        return dataSource(url, user, password);
+    }
+
+    @Bean
+    HealthIndicator databaseHealthIndicator(Flyway migration, DataSource source) {
         return () -> {
             try (var connection = source.getConnection();
                  var statement = connection.prepareStatement(
