@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'health.dart';
+import 'identity.dart';
 import 'retro.dart';
 
 void main() {
@@ -11,12 +12,18 @@ void main() {
     readHealth: origin == null || configured.isEmpty
         ? null
         : HealthClient(origin).read,
+    identity: IdentitySession.fromConfiguration(
+      issuer: const String.fromEnvironment('GGOT_OIDC_ISSUER'),
+      clientId: const String.fromEnvironment('GGOT_OIDC_CLIENT_ID'),
+      apiOrigin: const String.fromEnvironment('GGOT_IDENTITY_ORIGIN'),
+    ),
     preview: kDebugMode && const bool.fromEnvironment('GGOT_DEMO'),
   ));
 }
 
 class GgotApp extends StatelessWidget {
-  const GgotApp({super.key, this.readHealth, this.preview = false});
+  const GgotApp({super.key, this.readHealth, this.identity, this.preview = false});
+  final IdentitySession? identity;
   final ReadHealth? readHealth;
   final bool preview;
 
@@ -29,7 +36,7 @@ class GgotApp extends StatelessWidget {
       scaffoldBackgroundColor: Retro.canvas,
       colorScheme: ColorScheme.fromSeed(seedColor: Retro.blue, surface: Retro.paper),
     ),
-    home: Shell(readHealth: readHealth, preview: kDebugMode && preview),
+    home: Shell(readHealth: readHealth, identity: identity, preview: kDebugMode && preview),
   );
 }
 
@@ -47,7 +54,8 @@ enum Destination {
 }
 
 class Shell extends StatefulWidget {
-  const Shell({super.key, this.readHealth, required this.preview});
+  const Shell({super.key, this.readHealth, this.identity, required this.preview});
+  final IdentitySession? identity;
   final ReadHealth? readHealth;
   final bool preview;
 
@@ -185,7 +193,9 @@ class _ShellState extends State<Shell> {
               key: const Key('destination-title'),
               style: const TextStyle(fontFamily: 'serif', fontSize: 27, color: Retro.ink)),
             const SizedBox(height: 8),
-            if (widget.preview && current == Destination.community) ...[
+            if (current == Destination.profile && widget.identity != null)
+              IdentityPanel(session: widget.identity!)
+            else if (widget.preview && current == Destination.community) ...[
               const Text('Diário de jogo · Lia', style: TextStyle(color: Retro.muted)),
               const Text('Uma noite em Vale de Bruma',
                 style: TextStyle(fontFamily: 'serif', fontSize: 21, color: Retro.ink)),
