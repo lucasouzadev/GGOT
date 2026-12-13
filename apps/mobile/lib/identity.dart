@@ -205,9 +205,9 @@ class _IdentityPanelState extends State<IdentityPanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_working)
-          const Semantics(liveRegion: true, child: Text('Verificando sessão…'))
+          Semantics(liveRegion: true, child: const Text('Verificando sessão…'))
         else if (_failed)
-          const Semantics(liveRegion: true, child: Text('Não foi possível abrir sua conta.'))
+          Semantics(liveRegion: true, child: const Text('Não foi possível abrir sua conta.'))
         else if (_name case final name?)
           Semantics(liveRegion: true, child: Text(name)),
         if (!_working && _name == null)
