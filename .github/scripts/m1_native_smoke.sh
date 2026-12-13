@@ -66,8 +66,20 @@ if [[ "$platform" == android ]]; then
   sudo apt-get -o Acquire::Retries=3 update
   sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libpulse0
   "$tools/sdkmanager" "$system_image"
-  printf 'no\n' | "$tools/avdmanager" create avd --force --name ggot-m1 --package "$system_image"
+  avd_name=ggot-m1
+  export ANDROID_USER_HOME="$work/android-user"
+  export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+  mkdir -p "$ANDROID_AVD_HOME"
+  printf 'no\n' | "$tools/avdmanager" create avd --force --name "$avd_name" \
+    --package "$system_image" --path "$ANDROID_AVD_HOME/$avd_name.avd"
+
   emulator="$sdk/emulator/emulator"
+  avds="$("$emulator" -list-avds)"
+  if [[ ! -f "$ANDROID_AVD_HOME/$avd_name.ini" ]] || ! grep -Fxq "$avd_name" <<< "$avds"; then
+    echo "Android emulator cannot locate $avd_name in $ANDROID_AVD_HOME." >&2
+    "$tools/avdmanager" list avd >&2
+    exit 1
+  fi
   adb="$sdk/platform-tools/adb"
   device=emulator-5554
   boot_log="$work/emulator.log"
@@ -76,7 +88,7 @@ if [[ "$platform" == android ]]; then
   "$adb" start-server
 
   echo 'Starting Android API 34 emulator.'
-  "$emulator" -avd ggot-m1 -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim \
+  "$emulator" -avd "$avd_name" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim \
     -gpu swiftshader > "$boot_log" 2>&1 &
   emulator_pid=$!
   trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
