@@ -1,0 +1,26 @@
+name: M1 OIDC sandbox
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/m1-oidc-sandbox.yml'
+      - '.github/scripts/m1_oidc_sandbox.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install the distribution JWT verifier
+        shell: bash
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends python3-jwt python3-cryptography
+      - name: Run the disposable provider proof
+        shell: bash
+        run: /usr/bin/python3 .github/scripts/m1_oidc_sandbox.py
