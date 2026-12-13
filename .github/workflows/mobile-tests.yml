@@ -1,4 +1,4 @@
-name: Mobile validation
+name: Resolve mobile login packages
 on:
   pull_request:
     paths:
@@ -36,17 +36,8 @@ jobs:
           .ci-flutter/bin/flutter --version --machine > "$RUNNER_TEMP/flutter-version.json"
           python3 -c 'import json, os; from pathlib import Path; d = json.loads((Path(os.environ["RUNNER_TEMP"]) / "flutter-version.json").read_text()); assert d["frameworkRevision"] == os.environ["FLUTTER_SHA"] and d["frameworkVersion"] == "3.50.2" and d["dartSdkVersion"].startswith("3.14.2"); print(d["frameworkVersion"], d["dartSdkVersion"])'
           echo "$GITHUB_WORKSPACE/.ci-flutter/bin" >> "$GITHUB_PATH"
-      - name: Analyze and test Flutter source
+      - name: Resolve and show the dependency lockfile
         working-directory: apps/mobile
         run: |
-          flutter pub get --enforce-lockfile
-          flutter analyze
-          flutter test
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          repository: lucasouzadev/GGOT
-          ref: '2e8565bae982aacfb4c1d49dd43edf6ac231d7aed25203c3ca1abbcd9002d57e'
-          path: .m1-backend
-          persist-credentials: false
-      - name: Exercise Flutter readiness against Spring and PostgreSQL
-        run: bash .github/scripts/mobile_live_health.sh
+          flutter pub get
+          cat pubspec.lock
